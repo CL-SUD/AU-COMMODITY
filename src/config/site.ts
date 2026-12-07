@@ -1,3 +1,6 @@
+// Set by next.config.ts; non-empty only on a GitHub Pages project site.
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export interface NavLink {
   label: string;
   href: string;
@@ -115,7 +118,7 @@ export const SITE_CONFIG = {
       "Structured physical doré and bullion supply chains engineered for transparency, verified assay, and institutional settlement.",
     ctaLabel: "Explore our operations",
     ctaHref: "#what-we-do",
-    imagePath: "/images/hero-bullion.jpg",
+    imagePath: `${BASE_PATH}/images/hero-bullion.jpg`,
     imageAlt:
       "Institutional cast and minted fine gold bullion bars in low-key vault custody",
   },
@@ -210,7 +213,7 @@ export const SITE_CONFIG = {
       { label: "REFINERY SETTLEMENT", value: "Fire Assay (999.9)" },
     ],
     // Uses bullion detail crop by default; replace with a dedicated assay photo when desired.
-    imagePath: "/images/hero-bullion.jpg",
+    imagePath: `${BASE_PATH}/images/hero-bullion.jpg`,
     imageAlt:
       "Precision gold doré and bullion verification station inside an institutional assay room",
   },
