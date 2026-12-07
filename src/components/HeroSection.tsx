@@ -42,7 +42,7 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-white/12"
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-6 py-24 md:py-28 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-6 py-24 md:py-28 lg:grid-cols-[minmax(0,1fr)_auto]">
         <EditorialReveal>
           <p className="text-xs font-medium tracking-[0.2em] text-[#D4B46A] uppercase">
             {hero.eyebrow}
@@ -65,7 +65,7 @@ export function HeroSection() {
           </div>
         </EditorialReveal>
 
-        <EditorialReveal delay={0.15} className="lg:justify-self-end">
+        <EditorialReveal delay={0.15} className="min-w-0 lg:justify-self-end">
           <GoldPriceTicker />
         </EditorialReveal>
       </div>
