@@ -1,6 +1,15 @@
 // Set by next.config.ts; non-empty only on a GitHub Pages project site.
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
+export interface TradeFlowStep {
+  index: number;
+  step: string;
+  parties: string;
+  documents: string;
+  /** Steps where the physical gold moves or is handled; highlighted in gold. */
+  physical?: boolean;
+}
+
 export interface NavLink {
   label: string;
   href: string;
@@ -73,6 +82,7 @@ export const SITE_CONFIG = {
     { label: "Supply Chain & Assay", href: "#sourcing-assay" },
     { label: "Compliance", href: "#compliance" },
     { label: "Corridors", href: "#corridors" },
+    { label: "Trade Flow", href: "#trade-flow" },
   ] satisfies NavLink[],
   drawerLinks: [
     {
@@ -101,6 +111,12 @@ export const SITE_CONFIG = {
     },
     {
       index: "05",
+      label: "Trade Flow",
+      subtitle: "Ghana to Hong Kong, step by step",
+      href: "#trade-flow",
+    },
+    {
+      index: "06",
       label: "Counterparty Inquiry",
       subtitle: "Institutional onboarding & commercial desk allocation",
       href: "#counterparty-inquiry",
@@ -273,6 +289,82 @@ export const SITE_CONFIG = {
         cadence: "T+0 / T+1 DESK",
       },
     ] satisfies OperationalNode[],
+  },
+  tradeFlow: {
+    eyebrow: "GOLD TRADE FLOW · 10KG ILLUSTRATIVE",
+    headlineLead: "Ghana to Hong Kong,",
+    headlineAccent: "funded by Meridian.",
+    volumeKg: 10,
+    settlement: "USDT",
+    footnote: "Illustrative structure · Not an offer",
+    steps: [
+      {
+        index: 1,
+        step: "Purchase order and proof of funds",
+        parties: "Meridian → Buyer of record",
+        documents:
+          "PO for 10kg, purity, price basis and delivery point. USDT wallet proof of funds. Meridian KYC pack.",
+      },
+      {
+        index: 2,
+        step: "Back-to-back order",
+        parties: "Buyer of record → Supplier",
+        documents:
+          "Sale and purchase agreement between the buyer of record and the supplier, matching Meridian's PO terms.",
+      },
+      {
+        index: 3,
+        step: "Bullion prepared",
+        parties: "Supplier, Ghana",
+        documents:
+          "Bars cast and numbered. Assay certificate (weight, fineness). Certificate of origin.",
+        physical: true,
+      },
+      {
+        index: 4,
+        step: "Title on paper",
+        parties: "Supplier → Buyer of record",
+        documents:
+          "Commercial invoice and bill of sale to the buyer of record, with onward title to Meridian.",
+      },
+      {
+        index: 5,
+        step: "Agent on standby",
+        parties: "Verification agent, Accra",
+        documents:
+          "Access to vault or refinery agreed in advance. Chain-of-custody log opens.",
+      },
+      {
+        index: 6,
+        step: "On-site verification",
+        parties: "Verification agent at supplier",
+        documents:
+          "Witnessed weighing and independent assay. Bars sealed. Ghana export permit sighted.",
+        physical: true,
+      },
+      {
+        index: 7,
+        step: "Payment",
+        parties: "Meridian → Supplier",
+        documents:
+          "USDT at spot less agreed discount, released only after step 6 sign-off.",
+      },
+      {
+        index: 8,
+        step: "Hand-carry export",
+        parties: "Verification agent, Accra → HK",
+        documents:
+          "Ghana export customs declaration. Insured transit. Hong Kong arrival declaration.",
+        physical: true,
+      },
+      {
+        index: 9,
+        step: "Liquidation and proceeds",
+        parties: "HK buyer → Meridian",
+        documents:
+          "Buyer re-assays, pays spot less dealer spread. Proceeds to Meridian in USDT or USD.",
+      },
+    ] satisfies TradeFlowStep[],
   },
   inquiry: {
     eyebrow: "INSTITUTIONAL COUNTERPARTY DESK",
