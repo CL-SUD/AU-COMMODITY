@@ -2,6 +2,7 @@ import Image from "next/image";
 import { SITE_CONFIG } from "@/config/site";
 import { EditorialLink } from "./EditorialLink";
 import { EditorialReveal } from "./EditorialReveal";
+import { GoldPriceTicker } from "./GoldPriceTicker";
 
 export function HeroSection() {
   const { hero } = SITE_CONFIG;
@@ -41,7 +42,7 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-white/12"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 md:py-28">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-6 py-24 md:py-28 lg:grid-cols-[minmax(0,1fr)_auto]">
         <EditorialReveal>
           <p className="text-xs font-medium tracking-[0.2em] text-[#D4B46A] uppercase">
             {hero.eyebrow}
@@ -62,6 +63,10 @@ export function HeroSection() {
               tone="light"
             />
           </div>
+        </EditorialReveal>
+
+        <EditorialReveal delay={0.15} className="lg:justify-self-end">
+          <GoldPriceTicker />
         </EditorialReveal>
       </div>
     </section>
