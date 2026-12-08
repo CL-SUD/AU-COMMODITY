@@ -13,7 +13,7 @@ export function ComplianceSection() {
       id="compliance"
       className="border-b border-white/12 bg-[#0B1320] py-28 text-white"
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-site px-6">
         <EditorialReveal>
           <div className="grid grid-cols-1 items-end gap-8 border-b border-white/12 pb-12 lg:grid-cols-12">
             <div className="lg:col-span-7">

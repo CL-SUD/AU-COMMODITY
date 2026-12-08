@@ -13,7 +13,7 @@ export function UpdatesInsightsStrip() {
       aria-label="Updates and Market Insights"
       className="border-b border-gray-200 bg-white"
     >
-      <div className="mx-auto max-w-7xl px-6 py-5">
+      <div className="mx-auto max-w-site px-6 py-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10">
           <p className="shrink-0 text-[11px] font-semibold tracking-[0.2em] text-[#A8823A] uppercase">
             {updatesStrip.label}

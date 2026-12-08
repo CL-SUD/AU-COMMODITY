@@ -79,7 +79,7 @@ export function OperationalSnapshot() {
       aria-label="Key Operational Metrics"
       className="border-b border-[#E5E7EB] bg-white"
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-site px-6">
         <div className="grid grid-cols-1 divide-y divide-[#E5E7EB] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {SITE_CONFIG.metrics.map((metric, idx) => (
             <div

@@ -37,7 +37,7 @@ export function TradeFlowSection() {
       id="trade-flow"
       className="border-b border-[#E5E7EB] bg-[#F5F6F8] py-20 md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-site px-6">
         <EditorialReveal>
           <p className="text-xs font-semibold tracking-[0.2em] text-[#A8823A] uppercase">
             {tradeFlow.eyebrow}

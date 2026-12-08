@@ -13,7 +13,7 @@ export function WhatWeDoSection() {
       id="what-we-do"
       className="border-b border-[#E5E7EB] bg-[#F5F6F8] py-20 md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-site px-6">
         {/* Asymmetric Trafigura-style top split */}
         <EditorialReveal>
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">

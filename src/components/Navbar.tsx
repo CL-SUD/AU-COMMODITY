@@ -48,7 +48,7 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-50 h-20 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
+        <div className="mx-auto flex h-full max-w-site items-center justify-between px-6">
           <a
             href="#"
             className="flex items-center gap-3 text-[#111827] transition-opacity duration-[250ms] ease-out hover:opacity-85"
@@ -132,7 +132,7 @@ export function Navbar() {
           >
             {/* Top drawer bar */}
             <div className="h-20 border-b border-white/12">
-              <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
+              <div className="mx-auto flex h-full max-w-site items-center justify-between px-6">
                 <div className="flex items-center gap-3">
                   <BrandMark tone="light" className="h-7 w-7 shrink-0" />
                   <span className="text-sm font-semibold tracking-[0.2em] text-white uppercase">
@@ -153,7 +153,7 @@ export function Navbar() {
             </div>
 
             {/* Numbered 01–05 navigation items */}
-            <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-6 py-12 md:py-16">
+            <div className="mx-auto flex w-full max-w-site flex-1 flex-col justify-between px-6 py-12 md:py-16">
               <nav
                 aria-label="Full-Screen Index Navigation"
                 onMouseLeave={() => setHoveredIndex(null)}

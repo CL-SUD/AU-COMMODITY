@@ -91,7 +91,7 @@ export function CounterpartyInquirySection() {
       id="counterparty-inquiry"
       className="border-b border-[#E5E7EB] bg-[#F5F6F8] py-20 md:py-24"
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-site px-6">
         <EditorialReveal>
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-3xl">

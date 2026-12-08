@@ -10,7 +10,7 @@ export function SourcingAssaySection() {
       id="sourcing-assay"
       className="border-b border-[#E5E7EB] bg-white py-20 md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-site px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[11fr_9fr] lg:gap-16">
           {/* Left 55%: Sharp architectural 4:3 frame with slow 1.03x hover zoom */}
           <EditorialReveal>

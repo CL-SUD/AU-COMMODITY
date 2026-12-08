@@ -12,6 +12,10 @@
   --color-gold: #A8823A;
   --color-gold-hero: #D4B46A;
   --color-divider: #E5E7EB;
+
+  /* Page width, matched to carpenthree.com: 1440px of content plus the
+     24px (px-6) gutter on each side. Used as `max-w-site`. */
+  --container-site: 1488px;
 }
 
 html {
