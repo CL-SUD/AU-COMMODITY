@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_CONFIG } from "@/config/site";
+import { withBase } from "@/lib/paths";
 import "./globals.css";
 
 const inter = Inter({
@@ -30,6 +31,15 @@ export const metadata: Metadata = {
   title: `${SITE_CONFIG.company.shortName} | Institutional Physical Gold & Bullion Supply Chains`,
   description:
     "Structured physical doré and bullion supply chains engineered for transparency, verified assay, OECD-aligned governance, and institutional settlement.",
+  // Declared here, not as src/app file conventions, so every page links them
+  // with the GitHub Pages base path. Regenerate with `npm run favicons`.
+  icons: {
+    icon: [
+      { url: withBase("/favicon.ico"), sizes: "48x48" },
+      { url: withBase("/icon.svg"), type: "image/svg+xml" },
+    ],
+    apple: withBase("/apple-icon.png"),
+  },
 };
 
 export default function RootLayout({

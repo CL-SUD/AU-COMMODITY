@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "images": "node scripts/size-images.mjs"
+    "images": "node scripts/size-images.mjs",
+    "favicons": "node scripts/make-favicons.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.0.0",
