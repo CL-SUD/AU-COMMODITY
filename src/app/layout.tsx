@@ -9,17 +9,19 @@ const inter = Inter({
   display: "swap",
 });
 
+// Inter, Plus Jakarta Sans and Newsreader are variable fonts: leaving out
+// `weight` loads one file per style that covers every weight.
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-jakarta",
   display: "swap",
 });
 
+// Only used for a few lines below the fold, so it isn't preloaded.
 const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["400", "500"],
   style: ["normal", "italic"],
+  preload: false,
   variable: "--font-newsreader",
   display: "swap",
 });
@@ -41,6 +43,10 @@ export default function RootLayout({
       className={`${inter.variable} ${plusJakartaSans.variable} ${newsreader.variable}`}
     >
       <body className="min-h-screen bg-white text-[#111827] antialiased selection:bg-[#0B1320] selection:text-white">
+        {/* Without JavaScript, show scroll-reveal content straight away. */}
+        <noscript>
+          <style>{`.reveal,.reveal-item{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         {children}
       </body>
     </html>

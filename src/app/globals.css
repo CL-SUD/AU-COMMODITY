@@ -18,6 +18,70 @@
   --container-site: 1488px;
 }
 
+/* Scroll reveals (see EditorialReveal.tsx). Only opacity and transform
+   animate, so the work stays on the GPU and scrolling stays smooth. */
+.reveal,
+.reveal-group > .reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal[data-revealed],
+.reveal-group[data-revealed] > .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+.reveal-group > .reveal-item:nth-child(2) { transition-delay: 80ms; }
+.reveal-group > .reveal-item:nth-child(3) { transition-delay: 160ms; }
+.reveal-group > .reveal-item:nth-child(4) { transition-delay: 240ms; }
+.reveal-group > .reveal-item:nth-child(n + 5) { transition-delay: 320ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-group > .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Index drawer: slides open with a clip-path wipe. */
+.nav-drawer {
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.4s;
+}
+.nav-drawer[data-open] {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-drawer .drawer-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-drawer[data-open] .drawer-item {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-drawer,
+  .nav-drawer[data-open],
+  .nav-drawer .drawer-item {
+    transition: none;
+    transform: none;
+  }
+  .nav-drawer[data-open] { clip-path: none; }
+  .nav-drawer .drawer-item { opacity: 1; }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;

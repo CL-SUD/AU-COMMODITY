@@ -1,18 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Lock, Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { withBase } from "@/lib/paths";
 import { BrandMark } from "./BrandMark";
 import { EditorialLink } from "./EditorialLink";
-
-const DRAWER_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<string | null>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const [loginNoteOpen, setLoginNoteOpen] = useState(false);
+
+  // The client portal isn't built yet: the button shows a short notice.
+  useEffect(() => {
+    if (!loginNoteOpen) return;
+    const id = window.setTimeout(() => setLoginNoteOpen(false), 3500);
+    return () => window.clearTimeout(id);
+  }, [loginNoteOpen]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -47,27 +52,27 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 h-20 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-50 h-20 border-b border-[#E5E7EB] bg-white md:bg-white/95 md:backdrop-blur-sm">
         <div className="mx-auto flex h-full max-w-site items-center justify-between px-6">
           <a
-            href="#"
+            href={withBase("/")}
             className="flex items-center gap-3 text-[#111827] transition-opacity duration-[250ms] ease-out hover:opacity-85"
             aria-label={`${SITE_CONFIG.company.shortName} Home`}
           >
             <BrandMark tone="dark" className="h-7 w-7 shrink-0" />
-            <span className="text-sm font-semibold tracking-[0.2em] text-[#111827] uppercase">
+            <span className="text-sm font-semibold tracking-[0.2em] text-[#111827] uppercase sm:whitespace-nowrap">
               {SITE_CONFIG.company.name}
             </span>
           </a>
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-8 lg:flex"
+            className="hidden items-center gap-8 xl:flex"
           >
             {SITE_CONFIG.navLinks.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={withBase(item.href)}
                 className="group relative py-1 text-sm font-medium text-[#4B5563] transition-colors duration-300 ease-out hover:text-[#111827]"
               >
                 <span>{item.label}</span>
@@ -79,8 +84,8 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-5">
-            <div className="hidden lg:block">
+          <div className="flex items-center gap-3 sm:gap-5">
+            <div className="hidden xl:block">
               <EditorialLink
                 href={SITE_CONFIG.cta.href}
                 label={SITE_CONFIG.cta.navLabel}
@@ -88,6 +93,29 @@ export function Navbar() {
                 tone="dark"
                 className="pt-1 text-xs font-semibold tracking-[0.12em] uppercase"
               />
+            </div>
+
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setLoginNoteOpen((open) => !open)}
+                aria-expanded={loginNoteOpen}
+                aria-controls="client-login-note"
+                className="inline-flex h-10 items-center gap-2 whitespace-nowrap bg-[#0B1320] px-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase transition-colors duration-[250ms] ease-out hover:bg-[#A8823A]"
+              >
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="sm:hidden">Login</span>
+                <span className="hidden sm:inline">Client Login</span>
+              </button>
+              <p
+                id="client-login-note"
+                role="status"
+                className={`absolute top-full right-0 mt-2 w-56 border border-[#E5E7EB] bg-white px-4 py-3 text-xs leading-relaxed text-[#4B5563] shadow-sm transition-opacity duration-[250ms] ease-out ${
+                  loginNoteOpen ? "opacity-100" : "pointer-events-none opacity-0"
+                }`}
+              >
+                {loginNoteOpen ? "Client portal launching soon." : ""}
+              </p>
             </div>
 
             <button
@@ -105,33 +133,18 @@ export function Navbar() {
         </div>
       </header>
 
-      <AnimatePresence>
-        {drawerOpen && (
-          <motion.div
-            id="institutional-nav-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site Navigation Index"
-            initial={
-              prefersReducedMotion
-                ? { opacity: 1 }
-                : { clipPath: "inset(0 0 100% 0)" }
-            }
-            animate={
-              prefersReducedMotion
-                ? { opacity: 1 }
-                : { clipPath: "inset(0 0 0% 0)" }
-            }
-            exit={
-              prefersReducedMotion
-                ? { opacity: 0 }
-                : { clipPath: "inset(0 0 100% 0)" }
-            }
-            transition={{ duration: 0.4, ease: DRAWER_EASE }}
-            className="fixed inset-0 z-[60] flex flex-col bg-[#0B1320] text-white"
-          >
+      <div
+        id="institutional-nav-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site Navigation Index"
+        aria-hidden={!drawerOpen}
+        inert={!drawerOpen}
+        data-open={drawerOpen ? "" : undefined}
+        className="nav-drawer fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-[#0B1320] text-white"
+      >
             {/* Top drawer bar */}
-            <div className="h-20 border-b border-white/12">
+            <div className="h-20 shrink-0 border-b border-white/12">
               <div className="mx-auto flex h-full max-w-site items-center justify-between px-6">
                 <div className="flex items-center gap-3">
                   <BrandMark tone="light" className="h-7 w-7 shrink-0" />
@@ -164,20 +177,17 @@ export function Navbar() {
                   const isDimmed = hoveredIndex !== null && !isActive;
 
                   return (
-                    <motion.div
+                    <div
                       key={item.index}
-                      initial={
-                        prefersReducedMotion ? false : { opacity: 0, y: 18 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: 0.4,
-                        ease: DRAWER_EASE,
-                        delay: prefersReducedMotion ? 0 : 0.14 + idx * 0.06,
+                      className="drawer-item"
+                      style={{
+                        transitionDelay: drawerOpen
+                          ? `${0.14 + idx * 0.06}s`
+                          : "0s",
                       }}
                     >
                       <a
-                        href={item.href}
+                        href={withBase(item.href)}
                         onMouseEnter={() => setHoveredIndex(item.index)}
                         onFocus={() => setHoveredIndex(item.index)}
                         onBlur={() => setHoveredIndex(null)}
@@ -217,7 +227,7 @@ export function Navbar() {
                           &rarr;
                         </span>
                       </a>
-                    </motion.div>
+                    </div>
                   );
                 })}
               </nav>
@@ -232,9 +242,7 @@ export function Navbar() {
                 </a>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </div>
     </>
   );
 }

@@ -1,14 +1,49 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-const WEIGHTED_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const VIEWPORT_CONFIG = { once: true, amount: 0.15 } as const;
+/*
+ * Scroll reveals without an animation library. One shared
+ * IntersectionObserver flags elements with `data-revealed` as they enter the
+ * viewport, and CSS in globals.css (`.reveal`, `.reveal-group`) runs the fade
+ * and rise on the compositor. Reduced-motion users and no-JS visitors see
+ * the content straight away.
+ */
+
+let observer: IntersectionObserver | null = null;
+
+function observe(el: Element) {
+  if (typeof IntersectionObserver === "undefined") {
+    el.setAttribute("data-revealed", "");
+    return () => {};
+  }
+  observer ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute("data-revealed", "");
+          observer?.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.15 },
+  );
+  observer.observe(el);
+  return () => observer?.unobserve(el);
+}
+
+function useReveal<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    if (ref.current) return observe(ref.current);
+  }, []);
+  return ref;
+}
 
 interface EditorialRevealProps {
   children: ReactNode;
   className?: string;
+  /** Seconds before this block starts to fade in. */
   delay?: number;
 }
 
@@ -17,75 +52,33 @@ export function EditorialReveal({
   className = "",
   delay = 0,
 }: EditorialRevealProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const ref = useReveal<HTMLDivElement>();
+  const style: CSSProperties | undefined = delay
+    ? { transitionDelay: `${delay}s` }
+    : undefined;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={VIEWPORT_CONFIG}
-      transition={{
-        duration: 0.55,
-        ease: WEIGHTED_EASE,
-        delay,
-      }}
-      className={className}
-    >
+    <div ref={ref} className={`reveal ${className}`} style={style}>
       {children}
-    </motion.div>
+    </div>
   );
 }
-
-const staggerContainerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.08,
-    },
-  },
-};
-
-const staggerItemVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.55,
-      ease: WEIGHTED_EASE,
-    },
-  },
-};
 
 interface EditorialStaggerGridProps {
   children: ReactNode;
   className?: string;
 }
 
+/** Reveals its `EditorialStaggerItem` children one after another. */
 export function EditorialStaggerGrid({
   children,
   className = "",
 }: EditorialStaggerGridProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
+  const ref = useReveal<HTMLDivElement>();
   return (
-    <motion.div
-      variants={staggerContainerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={VIEWPORT_CONFIG}
-      className={className}
-    >
+    <div ref={ref} className={`reveal-group ${className}`}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -98,15 +91,5 @@ export function EditorialStaggerItem({
   children,
   className = "",
 }: EditorialStaggerItemProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div variants={staggerItemVariants} className={className}>
-      {children}
-    </motion.div>
-  );
+  return <div className={`reveal-item ${className}`}>{children}</div>;
 }

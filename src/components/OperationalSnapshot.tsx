@@ -1,74 +1,79 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
 import { SITE_CONFIG } from "@/config/site";
 
-const COUNT_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const DURATION_MS = 1200;
 
-function AnimatedFineness() {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
-  const prefersReducedMotion = useReducedMotion();
-  const [fineness, setFineness] = useState(999.9);
-  const [karat, setKarat] = useState(24);
+/** Matches the site's cubic-bezier(0.22, 1, 0.36, 1) closely enough. */
+const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
+
+/**
+ * Returns a 0..1 progress value that runs once, the first time `ref` scrolls
+ * into view. Starts and stays at 1 for reduced-motion users or without
+ * IntersectionObserver, so the final figures always show.
+ */
+function useCountUp<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [progress, setProgress] = useState(1);
 
   useEffect(() => {
-    if (!inView || prefersReducedMotion) return;
+    const el = ref.current;
+    if (
+      !el ||
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
 
-    const c1 = animate(0, 999.9, {
-      duration: 1.2,
-      ease: COUNT_EASE,
-      onUpdate: (latest) => setFineness(latest),
-      onComplete: () => setFineness(999.9),
-    });
-
-    const c2 = animate(0, 24, {
-      duration: 1.2,
-      ease: COUNT_EASE,
-      onUpdate: (latest) => setKarat(Math.round(latest)),
-      onComplete: () => setKarat(24),
-    });
+    let frame = 0;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        const start = performance.now();
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / DURATION_MS);
+          setProgress(easeOutQuart(t));
+          if (t < 1) frame = requestAnimationFrame(tick);
+        };
+        setProgress(0);
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
 
     return () => {
-      c1.stop();
-      c2.stop();
+      io.disconnect();
+      cancelAnimationFrame(frame);
     };
-  }, [inView, prefersReducedMotion]);
+  }, []);
+
+  return { ref, progress };
+}
+
+function AnimatedFineness() {
+  const { ref, progress } = useCountUp<HTMLSpanElement>();
 
   return (
     <span ref={ref} className="inline-flex items-baseline">
       <span className="inline-block min-w-[5ch]">
-        {fineness.toFixed(1)}
+        {(999.9 * progress).toFixed(1)}
       </span>
       <span className="mx-1.5">/</span>
-      <span className="inline-block min-w-[3ch]">{karat}K</span>
+      <span className="inline-block min-w-[3ch]">{Math.round(24 * progress)}K</span>
     </span>
   );
 }
 
 function AnimatedPercentage() {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
-  const prefersReducedMotion = useReducedMotion();
-  const [pct, setPct] = useState(100);
-
-  useEffect(() => {
-    if (!inView || prefersReducedMotion) return;
-
-    const controls = animate(0, 100, {
-      duration: 1.2,
-      ease: COUNT_EASE,
-      onUpdate: (latest) => setPct(Math.round(latest)),
-      onComplete: () => setPct(100),
-    });
-
-    return () => controls.stop();
-  }, [inView, prefersReducedMotion]);
+  const { ref, progress } = useCountUp<HTMLSpanElement>();
 
   return (
     <span ref={ref} className="inline-block min-w-[4.5ch]">
-      {pct}%
+      {Math.round(100 * progress)}%
     </span>
   );
 }

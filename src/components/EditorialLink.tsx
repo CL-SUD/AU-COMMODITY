@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { withBase } from "@/lib/paths";
 
 interface EditorialLinkProps {
   href: string;
@@ -28,7 +29,7 @@ export function EditorialLink({
 
   return (
     <a
-      href={href}
+      href={withBase(href)}
       onClick={onClick}
       className={`group relative inline-flex items-center gap-3 pb-2 text-sm font-medium tracking-[0.04em] transition-colors duration-300 ease-out ${textColor} ${className}`}
     >

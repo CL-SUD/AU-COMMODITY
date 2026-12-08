@@ -42,12 +42,12 @@ export function TradeFlowSection() {
           <p className="text-xs font-semibold tracking-[0.2em] text-[#A8823A] uppercase">
             {tradeFlow.eyebrow}
           </p>
-          <h2 className="mt-4 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-semibold tracking-[-0.02em] text-[#111827] md:text-5xl">
+          <h1 className="mt-4 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-semibold tracking-[-0.02em] text-[#111827] md:text-5xl">
             {tradeFlow.headlineLead}{" "}
             <span className="font-[family-name:var(--font-serif)] font-normal italic">
               {tradeFlow.headlineAccent}
             </span>
-          </h2>
+          </h1>
         </EditorialReveal>
 
         {/* Key figures */}
@@ -280,12 +280,12 @@ function FlowDiagram({ spotValue }: { spotValue: string | null }) {
       className="h-auto w-full min-w-[720px]"
       style={{ fontFamily: "var(--font-sans)" }}
     >
-      <title id="trade-flow-title">Gold trade flow, Ghana to Hong Kong</title>
+      <title id="trade-flow-title">Gold trade flow, from gold sourcing countries to Hong Kong</title>
       <desc id="trade-flow-desc">
-        Meridian orders through a buyer of record, which orders from the Ghana
-        supplier. The supplier prepares 10kg of bullion and passes title to the
+        Meridian orders through a buyer of record, which orders from a supplier in a
+        gold sourcing country. The supplier prepares 10kg of bullion and passes title to the
         buyer of record. A verification agent checks the gold on site, Meridian
-        pays the supplier in USDT, the agent hand-carries the gold from Accra to a
+        pays the supplier in USDT, the agent hand-carries the gold from the origin country to a
         Hong Kong buyer, and the Hong Kong buyer pays the proceeds to Meridian.
       </desc>
 
@@ -349,10 +349,10 @@ function FlowDiagram({ spotValue }: { spotValue: string | null }) {
       />
 
       {/* Parties */}
-      <Party x={left} y={top} label="Supplier" name="Licensed supplier" sub="Ghana" />
+      <Party x={left} y={top} label="Supplier" name="Licensed supplier" sub="Gold sourcing country" />
       <Party x={mid} y={top} label="Buyer on paper" name="Buyer of record" sub="Supplier affiliated" />
       <Party x={right} y={top} label="End buyer · Funder" name="Meridian" sub="Singapore" tone="dark" />
-      <Party x={left} y={bottom} label="On site · Ghana" name="Verification agent" sub="Verifies, escorts" tone="strong" />
+      <Party x={left} y={bottom} label="On site · Origin" name="Verification agent" sub="Verifies, escorts" tone="strong" />
       <Party x={right} y={bottom} label="Liquidator" name="HK buyer" sub="Hong Kong" />
 
       {/* Annotations */}
@@ -360,7 +360,7 @@ function FlowDiagram({ spotValue }: { spotValue: string | null }) {
         {spotValue ? `≈ ${spotValue} less discount` : "Spot value less discount"}
       </text>
       <text x={735} y={494} textAnchor="middle" fontSize="15" fill={MUTED}>
-        Accra → Hong Kong
+        Origin → Hong Kong
       </text>
 
       {/* Step badges, drawn last so they sit on top of the lines */}

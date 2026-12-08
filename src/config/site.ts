@@ -78,54 +78,54 @@ export const SITE_CONFIG = {
     copyrightYear: "2026",
   },
   navLinks: [
-    { label: "What We Do", href: "#what-we-do" },
-    { label: "Supply Chain & Assay", href: "#sourcing-assay" },
-    { label: "Compliance", href: "#compliance" },
-    { label: "Corridors", href: "#corridors" },
-    { label: "Trade Flow", href: "#trade-flow" },
+    { label: "What We Do", href: "/#what-we-do" },
+    { label: "Supply Chain & Assay", href: "/#sourcing-assay" },
+    { label: "Compliance", href: "/#compliance" },
+    { label: "Corridors", href: "/#corridors" },
+    { label: "Trade Flow", href: "/trade-flow/" },
   ] satisfies NavLink[],
   drawerLinks: [
     {
       index: "01",
       label: "What We Do",
       subtitle: "Direct origin aggregation & physical supply chains",
-      href: "#what-we-do",
+      href: "/#what-we-do",
     },
     {
       index: "02",
       label: "Sourcing & Assay",
       subtitle: "Pre-shipment XRF verification & 999.9 fire-assay outturn",
-      href: "#sourcing-assay",
+      href: "/#sourcing-assay",
     },
     {
       index: "03",
       label: "Compliance & Governance",
       subtitle: "OECD Annex II, AML/KYC & specie risk controls",
-      href: "#compliance",
+      href: "/#compliance",
     },
     {
       index: "04",
       label: "Global Corridors",
       subtitle: "West African export gateways to Asian refining hubs",
-      href: "#corridors",
+      href: "/#corridors",
     },
     {
       index: "05",
       label: "Trade Flow",
-      subtitle: "Ghana to Hong Kong, step by step",
-      href: "#trade-flow",
+      subtitle: "Sourcing countries to Hong Kong, step by step",
+      href: "/trade-flow/",
     },
     {
       index: "06",
       label: "Counterparty Inquiry",
       subtitle: "Institutional onboarding & commercial desk allocation",
-      href: "#counterparty-inquiry",
+      href: "/#counterparty-inquiry",
       isInquiry: true,
     },
   ] satisfies DrawerLink[],
   cta: {
     navLabel: "Counterparty Inquiry",
-    href: "#counterparty-inquiry",
+    href: "/#counterparty-inquiry",
   },
   hero: {
     eyebrow: "PHYSICAL PRECIOUS METALS • SOURCING & EXPORT",
@@ -292,7 +292,7 @@ export const SITE_CONFIG = {
   },
   tradeFlow: {
     eyebrow: "GOLD TRADE FLOW · 10KG ILLUSTRATIVE",
-    headlineLead: "Ghana to Hong Kong,",
+    headlineLead: "From gold sourcing countries to Hong Kong,",
     headlineAccent: "funded by Meridian.",
     volumeKg: 10,
     settlement: "USDT",
@@ -315,7 +315,7 @@ export const SITE_CONFIG = {
       {
         index: 3,
         step: "Bullion prepared",
-        parties: "Supplier, Ghana",
+        parties: "Supplier, sourcing country",
         documents:
           "Bars cast and numbered. Assay certificate (weight, fineness). Certificate of origin.",
         physical: true,
@@ -330,7 +330,7 @@ export const SITE_CONFIG = {
       {
         index: 5,
         step: "Agent on standby",
-        parties: "Verification agent, Accra",
+        parties: "Verification agent, at origin",
         documents:
           "Access to vault or refinery agreed in advance. Chain-of-custody log opens.",
       },
@@ -339,7 +339,7 @@ export const SITE_CONFIG = {
         step: "On-site verification",
         parties: "Verification agent at supplier",
         documents:
-          "Witnessed weighing and independent assay. Bars sealed. Ghana export permit sighted.",
+          "Witnessed weighing and independent assay. Bars sealed. Origin-country export permit sighted.",
         physical: true,
       },
       {
@@ -352,9 +352,9 @@ export const SITE_CONFIG = {
       {
         index: 8,
         step: "Hand-carry export",
-        parties: "Verification agent, Accra → HK",
+        parties: "Verification agent, origin → HK",
         documents:
-          "Ghana export customs declaration. Insured transit. Hong Kong arrival declaration.",
+          "Origin-country export customs declaration. Insured transit. Hong Kong arrival declaration.",
         physical: true,
       },
       {

@@ -7,10 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "images": "node scripts/size-images.mjs"
   },
   "dependencies": {
-    "framer-motion": "^15.0.1",
     "lucide-react": "^1.0.0",
     "next": "^16.5.0",
     "react": "^19.2.0",

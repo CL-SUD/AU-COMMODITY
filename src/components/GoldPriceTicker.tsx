@@ -60,7 +60,7 @@ export function GoldPriceTicker() {
     <aside
       aria-label="Spot gold price"
       aria-live="polite"
-      className="w-full max-w-md border border-white/12 bg-[#0B1320]/70 backdrop-blur-sm"
+      className="w-full max-w-md border border-white/12 bg-[#0B1320]/85 md:bg-[#0B1320]/70 md:backdrop-blur-sm"
     >
       <div className="flex items-center justify-between border-b border-white/12 px-4 py-4 sm:px-6">
         <p className="text-xs font-medium tracking-[0.2em] text-[#D4B46A] uppercase">

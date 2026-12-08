@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/paths";
 import { SITE_CONFIG } from "@/config/site";
 import { BrandMark } from "./BrandMark";
 
@@ -36,7 +37,7 @@ export function Footer() {
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={withBase(link.href)}
                     className="text-sm text-gray-300 transition-colors duration-[250ms] ease-out hover:text-white"
                   >
                     {link.label}
@@ -45,7 +46,7 @@ export function Footer() {
               ))}
               <li>
                 <a
-                  href="#counterparty-inquiry"
+                  href={withBase("/#counterparty-inquiry")}
                   className="text-sm text-gray-300 transition-colors duration-[250ms] ease-out hover:text-white"
                 >
                   Counterparty Inquiry
@@ -66,7 +67,7 @@ export function Footer() {
                 </p>
                 <a
                   href={`mailto:${company.deskEmail}`}
-                  className="mt-1 inline-block text-white transition-colors duration-[250ms] ease-out hover:text-[#D4B46A]"
+                  className="mt-1 inline-block max-w-full break-all text-white transition-colors duration-[250ms] ease-out hover:text-[#D4B46A]"
                 >
                   {company.deskEmail}
                 </a>
@@ -77,7 +78,7 @@ export function Footer() {
                 </p>
                 <a
                   href={`mailto:${company.complianceEmail}`}
-                  className="mt-1 inline-block text-white transition-colors duration-[250ms] ease-out hover:text-[#D4B46A]"
+                  className="mt-1 inline-block max-w-full break-all text-white transition-colors duration-[250ms] ease-out hover:text-[#D4B46A]"
                 >
                   {company.complianceEmail}
                 </a>

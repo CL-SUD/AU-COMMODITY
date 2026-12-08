@@ -43,7 +43,9 @@ export function HeroSection() {
       />
 
       <div className="relative z-10 mx-auto grid w-full max-w-site grid-cols-[minmax(0,1fr)] items-center gap-12 px-6 py-24 md:py-28 lg:grid-cols-[minmax(0,1fr)_auto]">
-        <EditorialReveal>
+        {/* Not wrapped in a reveal: the headline is the largest paint on
+            phones and must show without waiting for JavaScript. */}
+        <div>
           <p className="text-xs font-medium tracking-[0.2em] text-[#D4B46A] uppercase">
             {hero.eyebrow}
           </p>
@@ -63,7 +65,7 @@ export function HeroSection() {
               tone="light"
             />
           </div>
-        </EditorialReveal>
+        </div>
 
         <EditorialReveal delay={0.15} className="min-w-0 lg:justify-self-end">
           <GoldPriceTicker />

@@ -6,7 +6,6 @@ import { HeroSection } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
 import { OperationalSnapshot } from "@/components/OperationalSnapshot";
 import { SourcingAssaySection } from "@/components/SourcingAssaySection";
-import { TradeFlowSection } from "@/components/TradeFlowSection";
 import { UpdatesInsightsStrip } from "@/components/UpdatesInsightsStrip";
 import { WhatWeDoSection } from "@/components/WhatWeDoSection";
 
@@ -22,7 +21,6 @@ export default function HomePage() {
         <SourcingAssaySection />
         <ComplianceSection />
         <CorridorsSection />
-        <TradeFlowSection />
         <CounterpartyInquirySection />
       </main>
       <Footer />
