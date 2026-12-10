@@ -15,6 +15,13 @@ export interface NavLink {
   href: string;
 }
 
+export interface HeroStage {
+  index: string;
+  label: string;
+  imagePath: string;
+  imageAlt: string;
+}
+
 export interface DrawerLink {
   index: string;
   label: string;
@@ -127,9 +134,29 @@ export const SITE_CONFIG = {
       "Structured physical doré and bullion supply chains engineered for transparency, verified assay, and institutional settlement.",
     ctaLabel: "Explore our operations",
     ctaHref: "#what-we-do",
-    imagePath: `${BASE_PATH}/images/hero-bullion.jpg`,
-    imageAlt:
-      "Institutional cast and minted fine gold bullion bars in low-key vault custody",
+    stages: [
+      {
+        index: "01",
+        label: "ORIGIN",
+        imagePath: `${BASE_PATH}/images/hero-01-origin.jpg`,
+        imageAlt:
+          "Underground Liebherr mining rig operating at responsible gold origin",
+      },
+      {
+        index: "02",
+        label: "REFINING",
+        imagePath: `${BASE_PATH}/images/hero-02-refining.jpg`,
+        imageAlt:
+          "Foundry molten gold pour during institutional refining",
+      },
+      {
+        index: "03",
+        label: "VAULT",
+        imagePath: `${BASE_PATH}/images/hero-03-vault.jpg`,
+        imageAlt:
+          "Stacked Meridian 999.9 cast gold bullion bars in vault custody",
+      },
+    ] satisfies HeroStage[],
   },
   updatesStrip: {
     label: "UPDATES & MARKET INSIGHTS",

@@ -118,6 +118,57 @@
   }
 }
 
+/* 3-stage cinematic hero slideshow: 1.8s cross-fade, Ken Burns zoom, 7s progress bar. */
+@keyframes heroCrossFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroKenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes heroStageProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-fade-in {
+  animation: heroCrossFadeIn 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 8.8s linear forwards;
+  will-change: transform;
+}
+
+.hero-stage-progress {
+  transform-origin: left center;
+  animation: heroStageProgress 7s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-in,
+  .hero-ken-burns,
+  .hero-stage-progress {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;

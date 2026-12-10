@@ -1,45 +1,165 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { SITE_CONFIG } from "@/config/site";
 import { EditorialLink } from "./EditorialLink";
 import { EditorialReveal } from "./EditorialReveal";
 import { GoldPriceTicker } from "./GoldPriceTicker";
 
+const STAGE_DURATION_MS = 7000;
+
+interface SlideshowState {
+  activeIndex: number;
+  prevIndex: number | null;
+  epochs: [number, number, number];
+  hasTransitioned: boolean;
+}
+
+function subscribeReducedMotion(callback: () => void) {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export function HeroSection() {
   const { hero } = SITE_CONFIG;
+  const stages = hero.stages;
+
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false,
+  );
+
+  const [slideState, setSlideState] = useState<SlideshowState>({
+    activeIndex: 0,
+    prevIndex: null,
+    epochs: [0, 0, 0],
+    hasTransitioned: false,
+  });
+
+  const displayActiveIndex = prefersReducedMotion ? 0 : slideState.activeIndex;
+  const displayPrevIndex = prefersReducedMotion ? null : slideState.prevIndex;
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    const timer = window.setTimeout(() => {
+      setSlideState((prev) => {
+        const nextIndex = (prev.activeIndex + 1) % stages.length;
+        const nextEpochs: [number, number, number] = [...prev.epochs] as [
+          number,
+          number,
+          number,
+        ];
+        nextEpochs[nextIndex] += 1;
+        return {
+          activeIndex: nextIndex,
+          prevIndex: prev.activeIndex,
+          epochs: nextEpochs,
+          hasTransitioned: true,
+        };
+      });
+    }, STAGE_DURATION_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    slideState.activeIndex,
+    slideState.epochs,
+    prefersReducedMotion,
+    stages.length,
+  ]);
+
+  const handleSelectStage = (targetIndex: number) => {
+    if (prefersReducedMotion || targetIndex === slideState.activeIndex) return;
+    setSlideState((prev) => {
+      const nextEpochs: [number, number, number] = [...prev.epochs] as [
+        number,
+        number,
+        number,
+      ];
+      nextEpochs[targetIndex] += 1;
+      return {
+        activeIndex: targetIndex,
+        prevIndex: prev.activeIndex,
+        epochs: nextEpochs,
+        hasTransitioned: true,
+      };
+    });
+  };
 
   return (
     <section
       aria-label="Institutional Overview"
-      className="relative flex min-h-[80vh] w-full items-center overflow-hidden bg-[#0B1320]"
+      className="relative flex min-h-[80vh] w-full items-center overflow-hidden bg-[#050505]"
     >
-      {/* Full-bleed vault & bullion background image */}
-      <Image
-        src={hero.imagePath}
-        alt={hero.imageAlt}
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center md:object-right"
-      />
+      {/* 3-stage stacked corridor lifecycle background layers */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        {stages.map((stage, idx) => {
+          const isActive = idx === displayActiveIndex;
+          const isPrev = idx === displayPrevIndex;
+          const isVisible = isActive || isPrev;
 
-      {/* Directional institutional navy-slate lighting scrim */}
+          return (
+            <div
+              key={stage.index}
+              className={`absolute inset-0 overflow-hidden ${
+                isActive && slideState.hasTransitioned && !prefersReducedMotion
+                  ? "hero-fade-in"
+                  : ""
+              }`}
+              style={{
+                zIndex: isActive ? 2 : isPrev ? 1 : 0,
+                opacity: isVisible ? 1 : 0,
+              }}
+            >
+              <div
+                className={`relative h-full w-full ${
+                  isVisible && !prefersReducedMotion ? "hero-ken-burns" : ""
+                }`}
+              >
+                <Image
+                  src={stage.imagePath}
+                  alt={stage.imageAlt}
+                  fill
+                  priority={idx === 0}
+                  loading="eager"
+                  sizes="100vw"
+                  className="object-cover object-[right_center]"
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Directional #050505 contrast overlay + bottom vignette */}
       <div
         aria-hidden="true"
-        className="absolute inset-0"
+        className="pointer-events-none absolute inset-0 z-[3]"
         style={{
           background:
-            "linear-gradient(90deg, rgba(11,19,32,0.97) 0%, rgba(11,19,32,0.9) 42%, rgba(11,19,32,0.58) 75%, rgba(11,19,32,0.38) 100%)",
+            "linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0.88) 42%, rgba(5, 5, 5, 0.35) 75%, rgba(5, 5, 5, 0.2) 100%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#0B1320]/80 via-transparent to-[#0B1320]/35"
+        className="pointer-events-none absolute inset-0 z-[4]"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(5, 5, 5, 0.28) 0%, rgba(5, 5, 5, 0) 28%, rgba(5, 5, 5, 0) 68%, #050505 100%)",
+        }}
       />
 
       {/* Subtle architectural hairline frame accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-white/12"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-px bg-white/12"
       />
 
       <div className="relative z-10 mx-auto grid w-full max-w-site grid-cols-[minmax(0,1fr)] items-center gap-12 px-6 py-24 md:py-28 lg:grid-cols-[minmax(0,1fr)_auto]">
@@ -64,6 +184,62 @@ export function HeroSection() {
               label={hero.ctaLabel}
               tone="light"
             />
+          </div>
+
+          {/* Minimal corridor lifecycle stage progress indicator */}
+          <div
+            role="group"
+            aria-label="Corridor lifecycle stage"
+            className="mt-10 flex flex-wrap items-center gap-6 sm:gap-8"
+          >
+            {stages.map((stage, idx) => {
+              const isActive = idx === displayActiveIndex;
+
+              return (
+                <button
+                  key={stage.index}
+                  type="button"
+                  onClick={() => handleSelectStage(idx)}
+                  aria-pressed={isActive}
+                  className="group relative pb-2.5 text-left text-xs tracking-widest uppercase transition-colors duration-[250ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4B46A]"
+                >
+                  <span className="tabular-data flex items-center gap-2">
+                    <span
+                      className={
+                        isActive
+                          ? "font-semibold text-[#D4B46A]"
+                          : "font-medium text-gray-500 transition-colors duration-[250ms] ease-out group-hover:text-gray-300"
+                      }
+                    >
+                      {stage.index}
+                    </span>
+                    <span
+                      className={
+                        isActive
+                          ? "font-medium text-white"
+                          : "font-medium text-gray-400 transition-colors duration-[250ms] ease-out group-hover:text-white"
+                      }
+                    >
+                      {stage.label}
+                    </span>
+                  </span>
+
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-px bg-white/15"
+                  />
+                  {isActive && (
+                    <span
+                      key={`progress-${stage.index}-${slideState.epochs[idx]}`}
+                      aria-hidden="true"
+                      className={`absolute inset-x-0 bottom-0 h-px bg-[#D4B46A] ${
+                        prefersReducedMotion ? "" : "hero-stage-progress"
+                      }`}
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
 
