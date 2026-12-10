@@ -185,13 +185,12 @@ export const SITE_CONFIG = {
   ] satisfies MetricItem[],
   whatWeDo: {
     eyebrow: "WHAT WE DO",
-    headline:
-      "Bringing resilience and discipline to physical gold supply chains.",
+    headline: "Realizing value through global cooperation in physical gold.",
     thesis:
-      "Physical liquidity begins with verifiable provenance, disciplined export governance, and seamless refinery execution.",
+      "Realizing value begins at the source—powered by transparent trade corridors and direct regional settlement.",
     paragraphs: [
-      "We operate structured physical precious metals corridors connecting licensed upstream producers and regional aggregators directly with accredited refining centers. Every consignment is governed by standardized export documentation, independent pre-shipment verification, and end-to-end vault-to-refinery custody.",
-      "By integrating origin due diligence, insured armored air-freight logistics, and institutional treasury settlement under one commercial framework, we eliminate intermediary opacity and ensure predictable, audit-ready delivery for institutional counterparties.",
+      "We operate structured precious metals corridors that link licensed upstream producers across the globe directly to accredited refineries and regional settlement centers. Each consignment is governed by clear export compliance, independent pre-shipment verification, and end-to-end custody.",
+      "Integrating due diligence, secure air-freight logistics, and regional treasury settlement into one unified framework eliminates middleman friction and unlocks predictable, transparent value realization at the source.",
     ],
     pillarsEyebrow: "SUPPLY CHAIN & ASSAY",
     pillars: [
