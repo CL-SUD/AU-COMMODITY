@@ -23,13 +23,6 @@ export interface DrawerLink {
   isInquiry?: boolean;
 }
 
-export interface MarketBriefItem {
-  date: string;
-  category: string;
-  title: string;
-  href: string;
-}
-
 export interface MetricItem {
   value: string;
   label: string;
@@ -140,26 +133,6 @@ export const SITE_CONFIG = {
   },
   updatesStrip: {
     label: "UPDATES & MARKET INSIGHTS",
-    items: [
-      {
-        date: "04 DEC 2026",
-        category: "TECHNICAL PROTOCOL",
-        title: "Assay & Refining Standards",
-        href: "#sourcing-assay",
-      },
-      {
-        date: "26 NOV 2026",
-        category: "OPERATIONAL BRIEF",
-        title: "Corridor Logistics Update",
-        href: "#corridors",
-      },
-      {
-        date: "14 NOV 2026",
-        category: "GOVERNANCE NOTE",
-        title: "Compliance Framework",
-        href: "#compliance",
-      },
-    ] satisfies MarketBriefItem[],
   },
   metrics: [
     {

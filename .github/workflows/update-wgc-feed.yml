@@ -1,0 +1,44 @@
+name: Update WGC Gold Focus Feed
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: wgc-feed
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-feed:
+    name: Fetch latest World Gold Council Gold Focus briefs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Fetch Gold Focus articles
+        run: node scripts/fetch-wgc.mjs
+
+      - name: Commit and push updated feed if changed
+        run: |
+          if git diff --quiet -- data/wgc-updates.json && [ -z "$(git ls-files --others --exclude-standard -- data/wgc-updates.json)" ]; then
+            echo "No changes to data/wgc-updates.json."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/wgc-updates.json
+          git commit -m "chore(feed): update WGC Gold Focus insights"
+          git push origin main

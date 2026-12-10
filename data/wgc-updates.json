@@ -1,0 +1,65 @@
+{
+  "source": "World Gold Council — Gold Focus",
+  "feedUrl": "https://www.gold.org/goldhub/gold-focus",
+  "updatedAt": "2026-12-10T06:23:16.092Z",
+  "items": [
+    {
+      "title": "Weekly Markets Monitor: From bits to bullion",
+      "date": "07 DEC 2026",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/12/weekly-markets-monitor-bits-bullion",
+      "category": "MARKET MONITOR",
+      "highlights": [
+        "Equity markets ended the week flat following an AI sell-off towards end of the week, on concerns over OpenAI revenue and Jensen Huang’s Senate hearing.",
+        "Global equity markets were a mixed bag last week. US equities were flat. European and Japanese stocks gained while in Hong Kong, they fell. Bond yields rose, while Brent slid and the dollar ended the week higher.",
+        "Last week saw a possible rotation from crypto to gold, according to Vanda Research, as Bitcoin led a cryptocurrency sell-off following an encryption security scare."
+      ]
+    },
+    {
+      "title": "You asked, we answered — What is gold's optimal portfolio weight in various macro environments?",
+      "date": "04 DEC 2026",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/12/you-asked-we-answered-what-golds-optimal-portfolio-weight-various-macro",
+      "category": "ANALYST COMMENTARY",
+      "author": "Jeremy De Pessemier",
+      "highlights": [
+        "Risk-off: Weakness in AI-related assets develops into a broader correction. Growth expectations fall, spreads widen further and investors seek defensive assets.",
+        "QT-style environment: Growth remains resilient and inflation reaccelerates, forcing the Fed to become more hawkish again. Yields rise and financial conditions tighten.",
+        "QE-style environment: Peak Fed hawkishness is behind us. Inflation moderates, yields decline and risky assets perform well as spreads narrow."
+      ]
+    },
+    {
+      "title": "Central bank gold buying marches on in October",
+      "date": "03 DEC 2026",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/12/central-bank-gold-buying-marches-october",
+      "category": "CENTRAL BANK BRIEF",
+      "author": "Marissa Salim",
+      "highlights": [
+        "The National Bank of Poland (NBP) continued its gold accumulation streak, with 17t purchased in October. Poland tops the scoreboard when it comes to y-t-d gold purchases, buying 140t so far this year.",
+        "The People’s Bank of China (PBoC) continues its buying streak, purchasing 26t in October. China has added 129t to its gold reserves y-t-d, second to Poland.",
+        "The Central Bank of Uzbekistan bought 7t in October; its y-t-d gold purchases stand at 63t. Uzbekistan’s gold now stands at 91% of total reserves, or about 454t."
+      ]
+    },
+    {
+      "title": "Weekly Markets Monitor: Dollar done…for now?",
+      "date": "30 NOV 2026",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/11/weekly-markets-monitor-dollar-done...-now",
+      "category": "MARKET MONITOR",
+      "highlights": [
+        "Equity markets rebounded in a shortened Thanksgiving week, with AI stocks recovering after Jensen Huang was reinstated as Nvidia CEO.",
+        "Major global equity markets rebounded during thin holiday trading last week, while bond yields were broadly flat. Oil posted a strong week, with Brent surging on supply concerns in the Middle East, and the dollar was modestly…",
+        "Bounce signals for gold are building: the dollar (DXY) looks increasingly stretched relative to rate fundamentals (differentials are a key driver of the dollar), potentially reflecting recent safe-haven demand."
+      ]
+    },
+    {
+      "title": "Gold's Role in an AI-Driven Economy: Direct and Indirect Effects",
+      "date": "23 NOV 2026",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/11/golds-role-ai-driven-economy-direct-and-indirect-effects",
+      "category": "ANALYST VIEW",
+      "author": "Joseph Cavatoni",
+      "highlights": [
+        "In my recent conversations with investors, few topics have come up as frequently as AI.",
+        "AI has become a major source of US growth, with a handful of companies driving much of the expansion in recent years.",
+        "With a force this large reshaping the economy, it is no surprise that investors are asking what AI means for gold."
+      ]
+    }
+  ]
+}
