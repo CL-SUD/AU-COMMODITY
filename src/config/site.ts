@@ -33,7 +33,6 @@ export interface DrawerLink {
 export interface MetricItem {
   value: string;
   label: string;
-  kind?: "au-fineness" | "text";
 }
 
 export interface PillarItem {
@@ -113,9 +112,9 @@ export const SITE_CONFIG = {
     href: "/#counterparty-inquiry",
   },
   hero: {
-    eyebrow: "PHYSICAL PRECIOUS METALS • SOURCING & EXPORT",
-    headline: "Source, Refine, Settle.",
-    subcopy: "Connecting global producers directly to regional hubs.",
+    eyebrow: "PHYSICAL COMMODITIES • ORIGINATION & TRADE",
+    headline: "Source, Move, Trade.",
+    subcopy: "Linking physical supply directly to regional hubs.",
     ctaLabel: "Explore our operations",
     ctaHref: "#what-we-do",
     stages: [
@@ -128,14 +127,14 @@ export const SITE_CONFIG = {
       },
       {
         index: "02",
-        label: "REFINING",
+        label: "LOGISTICS",
         imagePath: `${BASE_PATH}/images/hero-02-refining.jpg`,
         imageAlt:
           "Foundry molten gold pour during institutional refining",
       },
       {
         index: "03",
-        label: "VAULT",
+        label: "SETTLEMENT",
         imagePath: `${BASE_PATH}/images/hero-03-vault.jpg`,
         imageAlt:
           "Stacked Meridian 999.9 cast gold bullion bars in vault custody",
@@ -147,24 +146,20 @@ export const SITE_CONFIG = {
   },
   metrics: [
     {
-      value: "999.9 AU",
-      label: "Good Delivery Outturn",
-      kind: "au-fineness",
+      value: "METALS & MINERALS",
+      label: "Physical Origination & Supply",
     },
     {
-      value: "GOLDBOD / OECD",
-      label: "Statutory Export Compliance",
-      kind: "text",
+      value: "OECD ANNEX II",
+      label: "Statutory & Origin Compliance",
     },
     {
       value: "SG · HK · DXB",
-      label: "Active Settlement Hubs",
-      kind: "text",
+      label: "Regional Offtake & Settlement",
     },
     {
       value: "T+0 / T+1",
-      label: "Spot Liquidation on Outturn",
-      kind: "text",
+      label: "Direct Outturn Settlement",
     },
   ] satisfies MetricItem[],
   whatWeDo: {
