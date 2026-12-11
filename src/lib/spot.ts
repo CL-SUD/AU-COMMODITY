@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import seededHistory from "../../data/metals-history.json";
 
 // The site is a static export, so every price is fetched by the visitor's
 // browser. All feeds are free, need no key, and allow browser requests.
@@ -30,16 +31,8 @@ const METAL_SOURCES: Record<MetalSymbol, readonly string[]> = {
   ],
 };
 
-// USD -> SGD. Primary: ECB daily reference rate via Frankfurter.
+// USD -> SGD. Primary: ECB daily reference rate via Frankfurter (.dev sends CORS).
 const FX_SOURCES = [
-  {
-    name: "ECB reference rate",
-    url: "https://api.frankfurter.app/latest?from=USD&to=SGD",
-    read: (d: { rates?: { SGD?: unknown }; date?: unknown }) => ({
-      rate: Number(d.rates?.SGD),
-      date: typeof d.date === "string" ? d.date : null,
-    }),
-  },
   {
     name: "ECB reference rate",
     url: "https://api.frankfurter.dev/v1/latest?base=USD&symbols=SGD",
@@ -310,4 +303,123 @@ export function usePreciousMetalsSpot() {
   }, []);
 
   return state;
+}
+
+/* ------------------------------------------------------------------ */
+/* 3-Month (90-Day) Daily Historical Series (6-hour localStorage TTL)  */
+/* ------------------------------------------------------------------ */
+
+export interface HistoryPoint {
+  date: string;
+  close: number;
+}
+
+const HISTORY_CACHE_TTL_MS = 6 * 60 * 60_000;
+const HISTORY_CACHE_KEYS: Record<MetalSymbol, string> = {
+  XAU: "meridian_history_xau_v1",
+  XAG: "meridian_history_xag_v1",
+};
+
+async function fetchLiveHistory(symbol: MetalSymbol): Promise<HistoryPoint[]> {
+  // Start from the bundled 3M Yahoo Finance daily baseline (refreshed every 12h
+  // via scripts/fetch-history.mjs) and append the latest CORS-safe daily close
+  // from jsDelivr currency-api so browser fetches never trigger CORS errors.
+  const baseline = [...(seededHistory[symbol] as HistoryPoint[])];
+  const lower = symbol.toLowerCase();
+  try {
+    const latest = (await fetchJson(
+      `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${lower}.json`,
+    )) as { date?: unknown; [k: string]: unknown };
+    const metalRates = latest?.[lower] as { usd?: unknown } | undefined;
+    const close = Number(metalRates?.usd);
+    const date = typeof latest?.date === "string" ? latest.date : null;
+    if (date && Number.isFinite(close) && close > 0) {
+      const rounded = Math.round(close * 100) / 100;
+      const last = baseline[baseline.length - 1];
+      if (!last || date > last.date) {
+        baseline.push({ date, close: rounded });
+      } else if (last.date === date) {
+        baseline[baseline.length - 1] = { date, close: rounded };
+      }
+    }
+  } catch {
+    // Keep baseline intact
+  }
+
+  writeCache(HISTORY_CACHE_KEYS[symbol], baseline);
+  return baseline;
+}
+
+async function loadHistoryWithCache(symbol: MetalSymbol): Promise<HistoryPoint[]> {
+  const cached = readCache<HistoryPoint[]>(
+    HISTORY_CACHE_KEYS[symbol],
+    HISTORY_CACHE_TTL_MS,
+  );
+  if (Array.isArray(cached) && cached.length >= 20) {
+    return cached;
+  }
+  return fetchLiveHistory(symbol);
+}
+
+function mergeLiveSpotPoint(
+  series: HistoryPoint[],
+  live: SpotQuote | null,
+): HistoryPoint[] {
+  if (!live || !Number.isFinite(live.perOunce) || live.perOunce <= 0) {
+    return series;
+  }
+  const date = live.updatedAt.toISOString().slice(0, 10);
+  const close = Math.round(live.perOunce * 100) / 100;
+  const copy = [...series];
+  const last = copy[copy.length - 1];
+  if (!last || date > last.date) {
+    copy.push({ date, close });
+  } else if (last.date === date) {
+    copy[copy.length - 1] = { date, close };
+  }
+  return copy;
+}
+
+/**
+ * Provides 3-month (90-day) daily closing series for XAU and XAG, cached
+ * in localStorage for 6 hours and synchronized with the latest live spot quote.
+ */
+export function useMetalsHistory(
+  liveXau: SpotQuote | null,
+  liveXag: SpotQuote | null,
+) {
+  const [baseSeries, setBaseSeries] = useState<{
+    XAU: HistoryPoint[];
+    XAG: HistoryPoint[];
+  }>({
+    XAU: seededHistory.XAU as HistoryPoint[],
+    XAG: seededHistory.XAG as HistoryPoint[],
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+
+    Promise.allSettled([
+      loadHistoryWithCache("XAU"),
+      loadHistoryWithCache("XAG"),
+    ]).then(([xauRes, xagRes]) => {
+      if (cancelled) return;
+      setBaseSeries((prev) => ({
+        XAU: xauRes.status === "fulfilled" ? xauRes.value : prev.XAU,
+        XAG: xagRes.status === "fulfilled" ? xagRes.value : prev.XAG,
+      }));
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return useMemo(
+    () => ({
+      XAU: mergeLiveSpotPoint(baseSeries.XAU, liveXau),
+      XAG: mergeLiveSpotPoint(baseSeries.XAG, liveXag),
+    }),
+    [baseSeries, liveXau, liveXag],
+  );
 }

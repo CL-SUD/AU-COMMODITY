@@ -4,8 +4,10 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import {
   type MetalSymbol,
   TROY_OUNCES_PER_KG,
+  useMetalsHistory,
   usePreciousMetalsSpot,
 } from "@/lib/spot";
+import { SpotSparkline } from "./SpotSparkline";
 
 const ROTATION_INTERVAL_MS = 7500;
 const FADE_SWAP_MS = 150;
@@ -43,6 +45,7 @@ function getReducedMotionSnapshot() {
 export function GoldPriceTicker() {
   const { xau, xag, fx, xauFailed, xagFailed, fxFailed } =
     usePreciousMetalsSpot();
+  const history = useMetalsHistory(xau, xag);
 
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -53,7 +56,8 @@ export function GoldPriceTicker() {
   const [targetMetal, setTargetMetal] = useState<MetalSymbol>("XAU");
   const [displayedMetal, setDisplayedMetal] = useState<MetalSymbol>("XAU");
   const [isFading, setIsFading] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isChartPinned, setIsChartPinned] = useState(false);
   const fadeTimerRef = useRef<number | null>(null);
 
   const switchMetal = useCallback(
@@ -90,18 +94,33 @@ export function GoldPriceTicker() {
   }, []);
 
   useEffect(() => {
-    if (isPaused || prefersReducedMotion) return;
+    if (isHovered || isChartPinned || prefersReducedMotion) return;
 
     const timer = window.setTimeout(() => {
       switchMetal(targetMetal === "XAU" ? "XAG" : "XAU");
     }, ROTATION_INTERVAL_MS);
 
     return () => window.clearTimeout(timer);
-  }, [targetMetal, isPaused, prefersReducedMotion, switchMetal]);
+  }, [targetMetal, isHovered, isChartPinned, prefersReducedMotion, switchMetal]);
+
+  const handleDesktopMouseEnter = () => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      setIsHovered(true);
+    }
+  };
+
+  const handleDesktopMouseLeave = () => {
+    setIsHovered(false);
+  };
 
   const isGold = displayedMetal === "XAU";
   const activeQuote = isGold ? xau : xag;
   const activeFailed = isGold ? xauFailed : xagFailed;
+  const activeHistory = isGold ? history.XAU : history.XAG;
+  const isChartOpen = isHovered || isChartPinned;
 
   const rows = [
     { label: "Troy oz", ounces: 1 },
@@ -140,10 +159,8 @@ export function GoldPriceTicker() {
     <aside
       aria-label="Spot precious metals price"
       aria-live="polite"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocusCapture={() => setIsPaused(true)}
-      onBlurCapture={() => setIsPaused(false)}
+      onMouseEnter={handleDesktopMouseEnter}
+      onMouseLeave={handleDesktopMouseLeave}
       className="w-full max-w-md border border-white/12 bg-[#0B1320]/85 sm:w-[440px] md:bg-[#0B1320]/70 md:backdrop-blur-sm"
     >
       <div className="flex items-center justify-between gap-3 border-b border-white/12 px-4 py-4 sm:px-6">
@@ -269,9 +286,47 @@ export function GoldPriceTicker() {
         </tbody>
       </table>
 
-      <div className="space-y-1 border-t border-white/12 px-4 py-3 text-[11px] tracking-[0.08em] text-gray-400 sm:px-6">
-        <p className={fadeClass}>{metalLine}</p>
-        <p>{fxLine}</p>
+      {/* Expandable 3-Month Sparkline Drawer */}
+      <div
+        id="spot-chart-drawer"
+        aria-hidden={isChartOpen ? "false" : "true"}
+        inert={!isChartOpen}
+        className="grid transition-[grid-template-rows,opacity] duration-[250ms] ease-out"
+        style={{
+          gridTemplateRows: isChartOpen ? "1fr" : "0fr",
+          opacity: isChartOpen ? 1 : 0,
+        }}
+      >
+        <div className="overflow-hidden">
+          <SpotSparkline
+            points={activeHistory}
+            metal={displayedMetal}
+            isFading={isFading}
+          />
+        </div>
+      </div>
+
+      <div className="flex items-end justify-between gap-3 border-t border-white/12 px-4 py-3 text-[11px] tracking-[0.08em] text-gray-400 sm:px-6">
+        <div className="min-w-0 space-y-1">
+          <p className={fadeClass}>{metalLine}</p>
+          <p>{fxLine}</p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setIsChartPinned((prev) => !prev)}
+          aria-expanded={isChartOpen}
+          aria-controls="spot-chart-drawer"
+          className={`shrink-0 cursor-pointer border px-2 py-1 text-[10px] font-semibold tracking-[0.12em] whitespace-nowrap uppercase transition-colors duration-200 ${
+            isChartOpen
+              ? isGold
+                ? "border-[#C5A059]/60 text-[#C5A059]"
+                : "border-[#CBD5E1]/60 text-[#CBD5E1]"
+              : "border-white/15 text-gray-300 hover:border-white/35 hover:text-white"
+          }`}
+        >
+          3M CHART {isChartOpen ? "▴" : "▾"}
+        </button>
       </div>
     </aside>
   );
