@@ -28,7 +28,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: `${SITE_CONFIG.company.shortName} | Institutional Physical Gold & Bullion Supply Chains`,
+  title: `${SITE_CONFIG.company.shortName} | AU supply and settlement chains`,
   description:
     "Structured physical doré and bullion supply chains engineered for transparency, verified assay, OECD-aligned governance, and institutional settlement.",
   // Declared here, not as src/app file conventions, so every page links them
