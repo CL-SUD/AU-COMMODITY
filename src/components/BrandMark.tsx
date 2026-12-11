@@ -1,35 +1,56 @@
+import { useId } from "react";
+
 interface BrandMarkProps {
   tone?: "dark" | "light";
   className?: string;
 }
 
-export function BrandMark({ tone = "dark", className = "h-7 w-7" }: BrandMarkProps) {
-  const frameStroke = tone === "dark" ? "#111827" : "#FFFFFF";
-  const accentFill = tone === "dark" ? "#A8823A" : "#D4B46A";
+export function BrandMark({
+  tone = "dark",
+  className = "h-8 w-8",
+}: BrandMarkProps) {
+  const clipId = useId();
+  const frameStroke = tone === "dark" ? "#0B0D10" : "#FFFFFF";
+  const goldAccent = "#9E7B3B";
 
   return (
     <svg
-      viewBox="0 0 32 32"
+      viewBox="0 0 36 36"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
+      <defs>
+        <clipPath id={clipId}>
+          <rect x="4" y="4" width="28" height="21.5" />
+        </clipPath>
+      </defs>
       <rect
         x="2"
         y="2"
-        width="28"
-        height="28"
+        width="32"
+        height="32"
         stroke={frameStroke}
-        strokeWidth="1.5"
+        strokeWidth="2.5"
       />
-      <path
-        d="M9 22L16 9L23 22"
-        stroke={frameStroke}
-        strokeWidth="1.5"
-        strokeLinecap="square"
-      />
-      <rect x="11.5" y="18.5" width="9" height="2" fill={accentFill} />
+      <g clipPath={`url(#${clipId})`}>
+        <path
+          d="M6.8 27L14.2 10.6L21.6 27"
+          stroke={frameStroke}
+          strokeWidth="2.3"
+          strokeLinecap="butt"
+          strokeLinejoin="miter"
+        />
+        <path
+          d="M14.4 27L21.8 10.6L29.2 27"
+          stroke={frameStroke}
+          strokeWidth="2.3"
+          strokeLinecap="butt"
+          strokeLinejoin="miter"
+        />
+      </g>
+      <rect x="12.2" y="20.4" width="11.6" height="2.6" fill={goldAccent} />
     </svg>
   );
 }

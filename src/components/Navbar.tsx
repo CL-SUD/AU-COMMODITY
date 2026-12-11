@@ -56,18 +56,18 @@ export function Navbar() {
         <div className="mx-auto flex h-full max-w-site items-center justify-between px-6">
           <a
             href={withBase("/")}
-            className="flex items-center gap-3 text-[#111827] transition-opacity duration-[250ms] ease-out hover:opacity-85"
+            className="flex items-center gap-3 text-[#0B0D10] transition-opacity duration-[250ms] ease-out hover:opacity-85"
             aria-label={`${SITE_CONFIG.company.shortName} Home`}
           >
-            <BrandMark tone="dark" className="h-7 w-7 shrink-0" />
-            <span className="text-sm font-semibold tracking-[0.2em] text-[#111827] uppercase sm:whitespace-nowrap">
+            <BrandMark tone="dark" className="h-8 w-8 shrink-0" />
+            <span className="text-sm font-semibold tracking-[0.2em] text-[#0B0D10] uppercase sm:whitespace-nowrap">
               {SITE_CONFIG.company.name}
             </span>
           </a>
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-6 xl:flex 2xl:gap-8"
+            className="hidden items-center gap-5 xl:flex 2xl:gap-8"
           >
             {SITE_CONFIG.navLinks.map((item) => (
               <a
@@ -147,7 +147,7 @@ export function Navbar() {
             <div className="h-20 shrink-0 border-b border-white/12">
               <div className="mx-auto flex h-full max-w-site items-center justify-between px-6">
                 <div className="flex items-center gap-3">
-                  <BrandMark tone="light" className="h-7 w-7 shrink-0" />
+                  <BrandMark tone="light" className="h-8 w-8 shrink-0" />
                   <span className="text-sm font-semibold tracking-[0.2em] text-white uppercase">
                     {SITE_CONFIG.company.name}
                   </span>

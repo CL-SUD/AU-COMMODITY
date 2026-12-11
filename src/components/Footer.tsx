@@ -12,7 +12,7 @@ export function Footer() {
           {/* Brand & corporate registration */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <BrandMark tone="light" className="h-7 w-7 shrink-0" />
+              <BrandMark tone="light" className="h-8 w-8 shrink-0" />
               <span className="text-sm font-semibold tracking-[0.2em] text-white uppercase">
                 {company.name}
               </span>

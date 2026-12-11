@@ -59,13 +59,13 @@ export type CounterpartyRole =
  */
 export const SITE_CONFIG = {
   company: {
-    name: "MERIDIAN BULLION",
-    shortName: "Meridian Bullion",
-    legalName: "Meridian Bullion Trading Pte. Ltd.",
+    name: "MERIDIAN RESOURCES",
+    shortName: "Meridian Resources",
+    legalName: "Meridian Resources Trading Pte. Ltd.",
     registrationPlaceholder: "Company Reg. No. [PLACEHOLDER-REG-0000]",
     leiPlaceholder: "LEI [PLACEHOLDER-LEI-000000000000]",
-    deskEmail: "commercial@meridianbullion.example",
-    complianceEmail: "compliance@meridianbullion.example",
+    deskEmail: "commercial@meridianresources.example",
+    complianceEmail: "compliance@meridianresources.example",
     headquarters: "Singapore • Institutional Precious Metals Desk",
     copyrightYear: "2026",
   },
@@ -209,7 +209,7 @@ export const SITE_CONFIG = {
       title: "SINGAPORE OFFICE (REGIONAL HQ)",
       address: "Marina Bay Financial Centre, Tower 1, Singapore",
       phone: "+65 6XXX XXXX",
-      email: "operations@meridianbullion.com",
+      email: "operations@meridianresources.com",
     },
   },
   compliance: {

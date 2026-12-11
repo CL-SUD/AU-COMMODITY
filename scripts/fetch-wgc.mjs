@@ -25,7 +25,7 @@ const MAX_ARTICLES = 5;
 const REQUEST_TIMEOUT_MS = 15_000;
 const HEADERS = {
   "User-Agent":
-    "Mozilla/5.0 (compatible; MeridianBullionFeedBot/1.0; +https://www.gold.org/goldhub/gold-focus)",
+    "Mozilla/5.0 (compatible; MeridianResourcesFeedBot/1.0; +https://www.gold.org/goldhub/gold-focus)",
   Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
   "Accept-Language": "en-US,en;q=0.9",
 };
