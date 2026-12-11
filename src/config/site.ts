@@ -33,7 +33,7 @@ export interface DrawerLink {
 export interface MetricItem {
   value: string;
   label: string;
-  kind: "fineness" | "percentage" | "text";
+  kind?: "au-fineness" | "text";
 }
 
 export interface PillarItem {
@@ -147,23 +147,23 @@ export const SITE_CONFIG = {
   },
   metrics: [
     {
-      value: "999.9 / 24K",
-      label: "Refined Bullion Fineness",
-      kind: "fineness",
+      value: "999.9 AU",
+      label: "Good Delivery Outturn",
+      kind: "au-fineness",
     },
     {
-      value: "100%",
-      label: "Assay & Chain-of-Custody Verified",
-      kind: "percentage",
+      value: "GOLDBOD / OECD",
+      label: "Statutory Export Compliance",
+      kind: "text",
     },
     {
-      value: "DOOR-TO-REFINERY",
-      label: "Insured Air-Cargo Logistics",
+      value: "SG · HK · DXB",
+      label: "Active Settlement Hubs",
       kind: "text",
     },
     {
       value: "T+0 / T+1",
-      label: "Institutional Settlement Execution",
+      label: "Spot Liquidation on Outturn",
       kind: "text",
     },
   ] satisfies MetricItem[],
@@ -187,17 +187,17 @@ export const SITE_CONFIG = {
       },
       {
         index: "02",
-        title: "Non-Destructive Assay & Refining",
+        title: "Refining & Non-Destructive Assay",
         description:
           "Independent pre-shipment equipment verification and final fire-assay settlement at accredited refineries.",
-        specTag: "FIRE ASSAY 999.9",
+        specTag: "REFINE AND ASSAY",
       },
       {
         index: "03",
         title: "Export & Settlement Logistics",
         description:
           "End-to-end customs clearance, transit into Asian and international hubs for settlement.",
-        specTag: "INSURED CUSTODY",
+        specTag: "LOGISTICS & SETTLEMENT",
       },
     ] satisfies PillarItem[],
   },

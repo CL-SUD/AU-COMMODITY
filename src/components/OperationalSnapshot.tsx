@@ -54,26 +54,15 @@ function useCountUp<T extends HTMLElement>() {
   return { ref, progress };
 }
 
-function AnimatedFineness() {
+function AnimatedAuFineness() {
   const { ref, progress } = useCountUp<HTMLSpanElement>();
 
   return (
-    <span ref={ref} className="inline-flex items-baseline">
-      <span className="inline-block min-w-[5ch]">
+    <span ref={ref} className="inline-flex items-baseline whitespace-nowrap">
+      <span className="inline-block min-w-[4.4ch]">
         {(999.9 * progress).toFixed(1)}
       </span>
-      <span className="mx-1.5">/</span>
-      <span className="inline-block min-w-[3ch]">{Math.round(24 * progress)}K</span>
-    </span>
-  );
-}
-
-function AnimatedPercentage() {
-  const { ref, progress } = useCountUp<HTMLSpanElement>();
-
-  return (
-    <span ref={ref} className="inline-block min-w-[4.5ch]">
-      {Math.round(100 * progress)}%
+      <span className="ml-1">AU</span>
     </span>
   );
 }
@@ -82,33 +71,43 @@ export function OperationalSnapshot() {
   return (
     <section
       aria-label="Key Operational Metrics"
-      className="border-b border-[#E5E7EB] bg-white"
+      className="bg-[#0B0D10]"
+      style={{
+        borderTop: "1px solid rgba(158, 123, 59, 0.28)",
+        borderBottom: "1px solid rgba(158, 123, 59, 0.28)",
+      }}
     >
       <div className="mx-auto max-w-site px-6">
-        <div className="grid grid-cols-1 divide-y divide-[#E5E7EB] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <div className="grid grid-cols-2 lg:grid-cols-4">
           {SITE_CONFIG.metrics.map((metric, idx) => (
             <div
               key={metric.label}
-              className={`py-8 sm:py-10 ${
+              className={`py-7 sm:py-9 ${
+                idx % 2 === 0
+                  ? "border-r border-white/[0.08] pr-4 sm:pr-6"
+                  : "pl-4 sm:pl-6"
+              } ${
+                idx >= 2
+                  ? "border-t border-white/[0.08] lg:border-t-0"
+                  : ""
+              } ${
                 idx === 0
-                  ? "lg:pr-8"
+                  ? "lg:pr-8 lg:pl-0"
                   : idx === SITE_CONFIG.metrics.length - 1
-                    ? "lg:pl-8"
-                    : "lg:px-8"
-              } ${idx % 2 === 1 ? "sm:pl-8 lg:pl-8" : "sm:pr-8"} ${
-                idx >= 2 ? "sm:border-t sm:border-[#E5E7EB] lg:border-t-0" : ""
+                    ? "lg:border-r-0 lg:pr-0 lg:pl-8"
+                    : "lg:border-r lg:border-white/[0.08] lg:px-8"
               }`}
             >
-              <p className="tabular-data text-xl font-semibold tracking-[-0.02em] text-[#111827] lg:text-[21px] xl:text-2xl">
-                {metric.kind === "fineness" ? (
-                  <AnimatedFineness />
-                ) : metric.kind === "percentage" ? (
-                  <AnimatedPercentage />
+              <p className="tabular-data font-[family-name:var(--font-heading)] text-base font-semibold tracking-[-0.02em] text-[#F8F9FA] sm:text-xl xl:text-2xl">
+                {metric.kind === "au-fineness" ? (
+                  <AnimatedAuFineness />
                 ) : (
                   <span className="whitespace-nowrap">{metric.value}</span>
                 )}
               </p>
-              <p className="mt-2 text-sm text-[#4B5563]">{metric.label}</p>
+              <p className="mt-1.5 text-xs tracking-[0.02em] text-[#9CA3AF] sm:text-sm">
+                {metric.label}
+              </p>
             </div>
           ))}
         </div>
