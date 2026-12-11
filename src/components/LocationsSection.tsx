@@ -19,6 +19,24 @@ interface MapPin {
 
 const MAP_PINS: MapPin[] = [
   {
+    id: "london",
+    city: "LONDON",
+    x: 581,
+    y: 111,
+    labelX: 567,
+    labelY: 115,
+    anchor: "end",
+  },
+  {
+    id: "rotterdam",
+    city: "ROTTERDAM",
+    x: 598,
+    y: 109,
+    labelX: 612,
+    labelY: 113,
+    anchor: "start",
+  },
+  {
     id: "accra",
     city: "ACCRA",
     x: 582,
@@ -112,7 +130,7 @@ export function LocationsSection() {
             <svg
               viewBox="0 0 1200 540"
               role="img"
-              aria-label="Global network map highlighting Accra, Dubai, Singapore, and Hong Kong"
+              aria-label="Global trade corridors map highlighting London, Rotterdam, Accra, Dubai, Singapore, and Hong Kong"
               className="h-auto w-full select-none"
             >
               <path

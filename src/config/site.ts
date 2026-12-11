@@ -195,8 +195,8 @@ export const SITE_CONFIG = {
     ] satisfies PillarItem[],
   },
   locations: {
-    eyebrow: "LOCATIONS",
-    headline: "We operate across a global network",
+    eyebrow: "TRADE CORRIDORS",
+    headline: "Structured corridors across key global resource hubs.",
     buttonLabel: "Find our office",
     office: {
       title: "SINGAPORE OFFICE (REGIONAL HQ)",
