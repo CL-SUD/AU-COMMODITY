@@ -47,10 +47,12 @@ export interface ComplianceItem {
   detail: string;
 }
 
-export type CounterpartyRole =
-  | "Producer"
-  | "Refinery"
-  | "Institutional Buyer";
+export type EnquiryType =
+  | "General Enquiry"
+  | "Supply & Origination"
+  | "Off-Take & Trading"
+  | "Logistics & Transit"
+  | "Partnerships";
 
 /**
  * Central brand and content configuration.
@@ -305,15 +307,18 @@ export const SITE_CONFIG = {
     ] satisfies TradeFlowStep[],
   },
   inquiry: {
-    eyebrow: "INSTITUTIONAL COUNTERPARTY DESK",
-    headline:
-      "Our team works directly with licensed producers, refineries, and institutional buyers.",
-    ctaLabel: "Contact Commercial Desk",
-    roles: [
-      "Producer",
-      "Refinery",
-      "Institutional Buyer",
-    ] satisfies CounterpartyRole[],
+    eyebrow: "GET IN TOUCH",
+    headline: "Speak with us to find out more",
+    ctaLabel: "Contact us",
+    imagePath: "/images/cta-harbor.jpg",
+    imageAlt: "Illuminated container shipping harbor and commercial skyline at dusk",
+    enquiryTypes: [
+      "General Enquiry",
+      "Supply & Origination",
+      "Off-Take & Trading",
+      "Logistics & Transit",
+      "Partnerships",
+    ] satisfies EnquiryType[],
   },
   footer: {
     complianceNotice:
