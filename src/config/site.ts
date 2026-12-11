@@ -212,19 +212,19 @@ export const SITE_CONFIG = {
       "Statutory export clearance at source, secured custody in transit, and transparent spot settlement across regional hubs.",
     columns: [
       {
-        title: "GoldBod & OECD Annex II",
+        title: "OECD Due Diligence & Origin",
         detail:
-          "Full alignment with Ghana Gold Board export protocols and OECD due diligence—verifying licensed sourcing, local assay clearance, and export documentation before departure.",
+          "Full alignment with OECD mineral supply-chain standards and national export protocols—verifying licensed production, pre-shipment inspection, and statutory documentation prior to dispatch.",
       },
       {
         title: "KYC, AML & Sanctions",
         detail:
-          "Rigorous onboarding across upstream suppliers and regional desks, covering UBO ownership, PEP/sanctions screening, and documented FX repatriation.",
+          "Rigorous counterparty onboarding across upstream suppliers and off-take desks, covering UBO verification, sanctions screening, and documented FX settlement.",
       },
       {
         title: "Secured Transport & Custody",
         detail:
-          "End-to-end secured transport via accredited armored carriers and bonded air-freight corridors—maintaining unbroken vault-to-vault custody into Singapore, Hong Kong, and Dubai.",
+          "End-to-end physical movement via accredited carriers and bonded freight corridors—maintaining unbroken chain-of-custody into key commercial hubs.",
       },
     ] satisfies ComplianceItem[],
   },
