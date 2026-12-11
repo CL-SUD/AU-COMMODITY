@@ -205,13 +205,42 @@ export function GoldPriceTicker() {
       <table className="w-full table-fixed text-left">
         <thead>
           <tr className="border-b border-white/12 text-[11px] tracking-[0.15em] text-gray-400 uppercase">
-            <th scope="col" className="w-[26%] py-3 pr-2 pl-4 font-medium sm:pl-6">
+            <th scope="col" className="w-[26%] py-2.5 pr-2 pl-4 align-middle font-medium sm:pl-6">
               <span className="sr-only">Unit</span>
+              <div
+                aria-hidden="true"
+                className={`flex h-[46px] w-[46px] flex-col items-center justify-between rounded-[2px] p-[4px] normal-case tracking-normal select-none transition-opacity duration-300 ease-out ${
+                  isFading ? "opacity-0" : "opacity-100"
+                }`}
+                style={
+                  isGold
+                    ? {
+                        border: "1.5px solid #C5A059",
+                        color: "#C5A059",
+                        backgroundColor: "rgba(197, 160, 89, 0.08)",
+                      }
+                    : {
+                        border: "1.5px solid #CBD5E1",
+                        color: "#CBD5E1",
+                        backgroundColor: "rgba(203, 213, 225, 0.08)",
+                      }
+                }
+              >
+                <span className="self-start text-[9px] leading-none font-medium tabular-nums">
+                  {isGold ? "79" : "47"}
+                </span>
+                <span className="font-[family-name:var(--font-heading)] text-[18px] leading-none font-semibold tracking-[-0.02em]">
+                  {isGold ? "Au" : "Ag"}
+                </span>
+                <span className="text-[8px] leading-none opacity-80 tabular-nums">
+                  {isGold ? "196.97" : "107.87"}
+                </span>
+              </div>
             </th>
-            <th scope="col" className="w-[37%] py-3 pr-4 text-right font-medium sm:pr-6">
+            <th scope="col" className="w-[37%] py-2.5 pr-4 text-right align-middle font-medium sm:pr-6">
               USD
             </th>
-            <th scope="col" className="w-[37%] py-3 pr-4 text-right font-medium sm:pr-6">
+            <th scope="col" className="w-[37%] py-2.5 pr-4 text-right align-middle font-medium sm:pr-6">
               SGD
             </th>
           </tr>
