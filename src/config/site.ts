@@ -129,9 +129,8 @@ export const SITE_CONFIG = {
   },
   hero: {
     eyebrow: "PHYSICAL PRECIOUS METALS • SOURCING & EXPORT",
-    headline: "Connecting responsible gold origin with global refining hubs.",
-    subcopy:
-      "Structured physical doré and bullion supply chains engineered for transparency, verified assay, and institutional settlement.",
+    headline: "Source, Refine, Settle.",
+    subcopy: "Connecting global producers directly to regional hubs.",
     ctaLabel: "Explore our operations",
     ctaHref: "#what-we-do",
     stages: [
