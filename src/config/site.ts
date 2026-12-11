@@ -180,14 +180,14 @@ export const SITE_CONFIG = {
       },
       {
         index: "02",
-        title: "Refining & Non-Destructive Assay",
+        title: "Inspection & Verification",
         description:
-          "Independent pre-shipment equipment verification and final fire-assay settlement at accredited refineries.",
-        specTag: "REFINE AND ASSAY",
+          "Pre-shipment sampling, weight verification, and specification certification prior to dispatch.",
+        specTag: "INSPECTION & GRADING",
       },
       {
         index: "03",
-        title: "Export & Settlement Logistics",
+        title: "Export & Settlement",
         description:
           "End-to-end customs clearance, transit into Asian and international hubs for settlement.",
         specTag: "LOGISTICS & SETTLEMENT",
