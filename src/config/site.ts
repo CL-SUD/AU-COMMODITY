@@ -48,13 +48,6 @@ export interface ComplianceItem {
   detail: string;
 }
 
-export interface OperationalNode {
-  desk: string;
-  corridor: string;
-  role: string;
-  cadence: string;
-}
-
 export type CounterpartyRole =
   | "Producer"
   | "Refinery"
@@ -80,7 +73,6 @@ export const SITE_CONFIG = {
     { label: "What We Do", href: "/#what-we-do" },
     { label: "Locations", href: "/#locations" },
     { label: "Compliance", href: "/#compliance" },
-    { label: "Corridors", href: "/#corridors" },
     { label: "Trade Flow", href: "/trade-flow/" },
   ] satisfies NavLink[],
   drawerLinks: [
@@ -104,18 +96,12 @@ export const SITE_CONFIG = {
     },
     {
       index: "04",
-      label: "Global Corridors",
-      subtitle: "West African export gateways to Asian refining hubs",
-      href: "/#corridors",
-    },
-    {
-      index: "05",
       label: "Trade Flow",
       subtitle: "Sourcing countries to Hong Kong, step by step",
       href: "/trade-flow/",
     },
     {
-      index: "06",
+      index: "05",
       label: "Counterparty Inquiry",
       subtitle: "Institutional onboarding & commercial desk allocation",
       href: "/#counterparty-inquiry",
@@ -248,35 +234,6 @@ export const SITE_CONFIG = {
           "End-to-end secured transport via accredited armored carriers and bonded air-freight corridors—maintaining unbroken vault-to-vault custody into Singapore, Hong Kong, and Dubai.",
       },
     ] satisfies ComplianceItem[],
-  },
-  corridors: {
-    eyebrow: "GLOBAL CORRIDORS & HUBS",
-    headline:
-      "Strategic trade corridors bridging production and liquidity.",
-    description:
-      "Our operational footprint links primary West African export gateways with Asian financial, vaulting, and refining centers—maintaining dedicated local oversight at origin and institutional execution at destination.",
-    thesisNote:
-      "Synchronized physical custody and treasury settlement across producer gateways and refining hubs.",
-    nodes: [
-      {
-        desk: "Export & Aggregation Operations",
-        corridor: "West African Export Gateways",
-        role: "Licensed producer aggregation, statutory export permitting, pre-shipment XRF inspection, customs sealing, and armored airside handover.",
-        cadence: "ORIGIN DESK",
-      },
-      {
-        desk: "Refining & Assay Settlement",
-        corridor: "Accredited Refining Hubs",
-        role: "Witnessed vault intake, melt & fire-assay reconciliation, impurity deductions, and conversion into 999.9 investment-grade bullion bars.",
-        cadence: "ASSAY & OUTTURN",
-      },
-      {
-        desk: "Commercial & Treasury Desk",
-        corridor: "Asian Financial & Liquidity Centers",
-        role: "Counterparty onboarding, structured offtake contracting, spot hedging, trade finance coordination, and T+0 / T+1 institutional settlement.",
-        cadence: "T+0 / T+1 DESK",
-      },
-    ] satisfies OperationalNode[],
   },
   tradeFlow: {
     eyebrow: "GOLD TRADE FLOW · 10KG ILLUSTRATIVE",

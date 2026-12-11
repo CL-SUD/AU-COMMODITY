@@ -1,5 +1,4 @@
 import { ComplianceSection } from "@/components/ComplianceSection";
-import { CorridorsSection } from "@/components/CorridorsSection";
 import { CounterpartyInquirySection } from "@/components/CounterpartyInquirySection";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
@@ -20,7 +19,6 @@ export default function HomePage() {
         <WhatWeDoSection />
         <LocationsSection />
         <ComplianceSection />
-        <CorridorsSection />
         <CounterpartyInquirySection />
       </main>
       <Footer />

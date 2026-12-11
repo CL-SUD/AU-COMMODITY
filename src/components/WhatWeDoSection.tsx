@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from "@/config/site";
+import { BullionDivider } from "./BullionDivider";
 import {
   EditorialReveal,
   EditorialStaggerGrid,
@@ -41,13 +42,14 @@ export function WhatWeDoSection() {
             </div>
           </div>
         </EditorialReveal>
+      </div>
 
-        {/* 3 Architectural Supply Chain & Assay Pillars */}
-        <div
-          id="supply-chain-assay"
-          className="mt-16 border-t border-[#E5E7EB] pt-16"
-        >
-          <EditorialReveal>
+      {/* Full-bleed architectural bullion & meridian section divider */}
+      <BullionDivider />
+
+      {/* 3 Architectural Supply Chain & Assay Pillars */}
+      <div id="supply-chain-assay" className="mx-auto max-w-site px-6">
+        <EditorialReveal>
             <div className="mb-8 flex items-center justify-between">
               <p className="text-xs font-semibold tracking-[0.2em] text-[#A8823A] uppercase">
                 {whatWeDo.pillarsEyebrow}
@@ -97,7 +99,6 @@ export function WhatWeDoSection() {
               </EditorialStaggerItem>
             ))}
           </EditorialStaggerGrid>
-        </div>
       </div>
     </section>
   );
