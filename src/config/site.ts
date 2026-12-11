@@ -191,27 +191,27 @@ export const SITE_CONFIG = {
       "We source and evaluate physical gold directly from licensed upstream producers, managing end-to-end export documentation, verification, and logistics straight from the source.",
       "Consignments move directly into accredited refining and regional settlement across Hong Kong, Singapore, and Dubai—cutting out middleman friction so producers realize full value faster.",
     ],
-    pillarsEyebrow: "SUPPLY CHAIN & ASSAY",
+    pillarsEyebrow: "SUPPLY CHAIN & SETTLEMENT",
     pillars: [
       {
         index: "01",
         title: "Direct Origin Sourcing",
         description:
-          "Licensed aggregation partnerships, mine-site due diligence, and documented provenance prior to export.",
+          "Licensed aggregation partnerships, documented provenance prior to export.",
         specTag: "ORIGIN PROVENANCE",
       },
       {
         index: "02",
         title: "Non-Destructive Assay & Refining",
         description:
-          "Independent pre-shipment XRF/ultrasonic verification and final fire-assay settlement at accredited refineries.",
+          "Independent pre-shipment equipment verification and final fire-assay settlement at accredited refineries.",
         specTag: "FIRE ASSAY 999.9",
       },
       {
         index: "03",
-        title: "Export & Vault Logistics",
+        title: "Export & Settlement Logistics",
         description:
-          "End-to-end customs clearance, armored transit, and insured air-freight corridors into Asian and international hubs.",
+          "End-to-end customs clearance, transit into Asian and international hubs for settlement.",
         specTag: "INSURED CUSTODY",
       },
     ] satisfies PillarItem[],
