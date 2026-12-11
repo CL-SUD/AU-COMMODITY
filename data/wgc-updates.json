@@ -1,8 +1,19 @@
 {
   "source": "World Gold Council — Gold Focus",
   "feedUrl": "https://www.gold.org/goldhub/gold-focus",
-  "updatedAt": "2026-12-10T06:23:16.092Z",
+  "updatedAt": "2026-12-11T13:11:05.518Z",
   "items": [
+    {
+      "title": "Unearthed: Rates, China and Gold's Road to 2027",
+      "date": "11 DEC 2026",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/12/unearthed-rates-china-and-golds-road-2027",
+      "category": "MARKET INSIGHT",
+      "highlights": [
+        "In one of the closing episodes of 2026, hosts Joe Cavatoni and John Reade look at gold's recovery after the price dipped below $3,500 at the end of November.",
+        "They discuss why growing worries about AI, from volatile tech stocks to threats to banking security and encryption, may be sending investors back to physical gold.",
+        "With a December Fed hike all but priced in, they also ask how much of next year's rate path the gold price already reflects."
+      ]
+    },
     {
       "title": "Weekly Markets Monitor: From bits to bullion",
       "date": "07 DEC 2026",
@@ -47,18 +58,6 @@
         "Equity markets rebounded in a shortened Thanksgiving week, with AI stocks recovering after Jensen Huang was reinstated as Nvidia CEO.",
         "Major global equity markets rebounded during thin holiday trading last week, while bond yields were broadly flat. Oil posted a strong week, with Brent surging on supply concerns in the Middle East, and the dollar was modestly…",
         "Bounce signals for gold are building: the dollar (DXY) looks increasingly stretched relative to rate fundamentals (differentials are a key driver of the dollar), potentially reflecting recent safe-haven demand."
-      ]
-    },
-    {
-      "title": "Gold's Role in an AI-Driven Economy: Direct and Indirect Effects",
-      "date": "23 NOV 2026",
-      "url": "https://www.gold.org/goldhub/gold-focus/2026/11/golds-role-ai-driven-economy-direct-and-indirect-effects",
-      "category": "ANALYST VIEW",
-      "author": "Joseph Cavatoni",
-      "highlights": [
-        "In my recent conversations with investors, few topics have come up as frequently as AI.",
-        "AI has become a major source of US growth, with a handful of companies driving much of the expansion in recent years.",
-        "With a force this large reshaping the economy, it is no surprise that investors are asking what AI means for gold."
       ]
     }
   ]
