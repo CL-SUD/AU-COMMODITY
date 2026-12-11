@@ -86,31 +86,31 @@ export const SITE_CONFIG = {
     {
       index: "02",
       label: "Locations",
-      subtitle: "Global network across Accra, Dubai, Singapore & Hong Kong",
+      subtitle: "Global network across London, Rotterdam, Accra, Dubai, Singapore & Hong Kong",
       href: "/#locations",
     },
     {
       index: "03",
       label: "Compliance & Governance",
-      subtitle: "OECD Annex II, AML/KYC & specie risk controls",
+      subtitle: "OECD Annex II, AML/KYC & chain-of-custody controls",
       href: "/#compliance",
     },
     {
       index: "04",
       label: "Trade Flow",
-      subtitle: "Sourcing countries to Hong Kong, step by step",
+      subtitle: "Origin-to-hub physical trade execution, step by step",
       href: "/trade-flow/",
     },
     {
       index: "05",
-      label: "Counterparty Inquiry",
-      subtitle: "Institutional onboarding & commercial desk allocation",
+      label: "Contact Us",
+      subtitle: "Reach out regarding supply, off-take, logistics, or general enquiries",
       href: "/#counterparty-inquiry",
       isInquiry: true,
     },
   ] satisfies DrawerLink[],
   cta: {
-    navLabel: "Counterparty Inquiry",
+    navLabel: "Contact Us",
     href: "/#counterparty-inquiry",
   },
   hero: {

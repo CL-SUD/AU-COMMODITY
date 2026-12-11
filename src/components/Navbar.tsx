@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Lock, Menu, X } from "lucide-react";
+import { Check, Lock, Mail, MapPin, Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { withBase } from "@/lib/paths";
 import { BrandMark } from "./BrandMark";
-import { EditorialLink } from "./EditorialLink";
+import { ContactUsModal } from "./ContactUsModal";
 
 export function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -43,92 +43,83 @@ export function Navbar() {
     window.dispatchEvent(new CustomEvent("open-counterparty-inquiry"));
   };
 
-  const handleDrawerLinkClick = (isInquiry?: boolean) => {
+  const handleDrawerLinkClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    isInquiry?: boolean,
+  ) => {
     setDrawerOpen(false);
     if (isInquiry) {
+      event.preventDefault();
       window.dispatchEvent(new CustomEvent("open-counterparty-inquiry"));
+    }
+  };
+
+  const handleSectionJump = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+  ) => {
+    setDrawerOpen(false);
+    const target = document.getElementById(sectionId);
+    if (target) {
+      event.preventDefault();
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: "smooth" });
+      });
     }
   };
 
   return (
     <>
       <header className="sticky top-0 z-50 h-20 border-b border-[#E5E7EB] bg-white md:bg-white/95 md:backdrop-blur-sm">
-        <div className="mx-auto flex h-full max-w-site items-center justify-between px-6">
+        <div className="mx-auto grid h-full max-w-site grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 sm:gap-4 sm:px-6">
+          {/* Left Zone: Minimal Square Hamburger Menu Trigger */}
+          <div className="justify-self-start">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="inline-flex h-10 w-10 items-center justify-center border border-[#E5E7EB] text-[#111827] transition-colors duration-[250ms] ease-out hover:border-[#A8823A] sm:h-[42px] sm:w-[42px]"
+              aria-expanded={drawerOpen}
+              aria-controls="institutional-nav-drawer"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* Center Zone: Dead-Center Brand Emblem & Wordmark */}
           <a
             href={withBase("/")}
-            className="flex items-center gap-3 text-[#0B0D10] transition-opacity duration-[250ms] ease-out hover:opacity-85"
+            className="flex items-center justify-center gap-2.5 justify-self-center text-[#0B0D10] transition-opacity duration-[250ms] ease-out hover:opacity-85 sm:gap-3"
             aria-label={`${SITE_CONFIG.company.shortName} Home`}
           >
             <BrandMark tone="dark" className="h-8 w-8 shrink-0" />
-            <span className="text-sm font-semibold tracking-[0.2em] text-[#0B0D10] uppercase sm:whitespace-nowrap">
+            <span className="hidden text-xs font-semibold tracking-[0.18em] text-[#0B0D10] uppercase md:inline md:whitespace-nowrap lg:text-sm lg:tracking-[0.2em]">
               {SITE_CONFIG.company.name}
             </span>
           </a>
 
-          <nav
-            aria-label="Primary Navigation"
-            className="hidden items-center gap-5 xl:flex 2xl:gap-8"
-          >
-            {SITE_CONFIG.navLinks.map((item) => (
-              <a
-                key={item.href}
-                href={withBase(item.href)}
-                className="group relative py-1 text-sm font-medium whitespace-nowrap text-[#4B5563] transition-colors duration-300 ease-out hover:text-[#111827]"
-              >
-                <span>{item.label}</span>
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[#A8823A] transition-transform duration-300 ease-out group-hover:scale-x-100"
-                />
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3 sm:gap-5">
-            <div className="hidden xl:block">
-              <EditorialLink
-                href={SITE_CONFIG.cta.href}
-                label={SITE_CONFIG.cta.navLabel}
-                onClick={handleInquiryTrigger}
-                tone="dark"
-                className="pt-1 text-xs font-semibold tracking-[0.12em] whitespace-nowrap uppercase"
-              />
-            </div>
-
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setLoginNoteOpen((open) => !open)}
-                aria-expanded={loginNoteOpen}
-                aria-controls="client-login-note"
-                className="inline-flex h-10 items-center gap-2 whitespace-nowrap bg-[#0B1320] px-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase transition-colors duration-[250ms] ease-out hover:bg-[#A8823A]"
-              >
-                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="sm:hidden">Login</span>
-                <span className="hidden sm:inline">Client Login</span>
-              </button>
-              <p
-                id="client-login-note"
-                role="status"
-                className={`absolute top-full right-0 mt-2 w-56 border border-[#E5E7EB] bg-white px-4 py-3 text-xs leading-relaxed text-[#4B5563] shadow-sm transition-opacity duration-[250ms] ease-out ${
-                  loginNoteOpen ? "opacity-100" : "pointer-events-none opacity-0"
-                }`}
-              >
-                {loginNoteOpen ? "Client portal launching soon." : ""}
-              </p>
-            </div>
-
+          {/* Right Zone: Client Login Only */}
+          <div className="relative justify-self-end">
             <button
               type="button"
-              onClick={() => setDrawerOpen(true)}
-              className="inline-flex h-10 items-center gap-2.5 border border-[#E5E7EB] px-3.5 text-xs font-semibold tracking-[0.16em] text-[#111827] uppercase transition-colors duration-[250ms] ease-out hover:border-[#A8823A]"
-              aria-expanded={drawerOpen}
-              aria-controls="institutional-nav-drawer"
-              aria-label="Open full-screen navigation drawer"
+              onClick={() => setLoginNoteOpen((open) => !open)}
+              aria-expanded={loginNoteOpen}
+              aria-controls="client-login-note"
+              className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap bg-[#0B1320] px-3 text-[10px] font-semibold tracking-[0.12em] text-white uppercase transition-colors duration-[250ms] ease-out hover:bg-[#A8823A] sm:h-10 sm:gap-2 sm:px-3.5 sm:text-xs sm:tracking-[0.16em]"
             >
-              <Menu className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Index</span>
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="sm:hidden">Login</span>
+              <span className="hidden sm:inline">Client Login</span>
             </button>
+            <p
+              id="client-login-note"
+              role="status"
+              className={`absolute top-full right-0 mt-2 w-56 border border-[#E5E7EB] bg-white px-4 py-3 text-xs leading-relaxed text-[#4B5563] shadow-sm transition-opacity duration-[250ms] ease-out ${
+                loginNoteOpen ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
+              {loginNoteOpen ? "Client portal launching soon." : ""}
+            </p>
           </div>
         </div>
       </header>
@@ -141,108 +132,224 @@ export function Navbar() {
         aria-hidden={!drawerOpen}
         inert={!drawerOpen}
         data-open={drawerOpen ? "" : undefined}
-        className="nav-drawer fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-[#0B1320] text-white"
+        style={{
+          background:
+            "linear-gradient(45deg, #07090D 0%, #111526 52%, #2A1E17 100%)",
+        }}
+        className="nav-drawer fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain text-white"
       >
-            {/* Top drawer bar */}
-            <div className="h-20 shrink-0 border-b border-white/12">
-              <div className="mx-auto flex h-full max-w-site items-center justify-between px-6">
-                <div className="flex items-center gap-3">
-                  <BrandMark tone="light" className="h-8 w-8 shrink-0" />
-                  <span className="text-sm font-semibold tracking-[0.2em] text-white uppercase">
-                    {SITE_CONFIG.company.name}
-                  </span>
-                </div>
+        {/* Subtle angular geometric facet linework strictly in top-left & bottom-right corners */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="none"
+          className="pointer-events-none fixed inset-0 z-0 h-full w-full"
+        >
+          {/* Top-left corner angular facets */}
+          <g fill="none" strokeWidth="1">
+            <polygon
+              points="0,0 240,0 96,128 0,94"
+              fill="rgba(197, 160, 89, 0.025)"
+              stroke="rgba(148, 163, 184, 0.08)"
+              vectorEffect="non-scaling-stroke"
+            />
+            <line
+              x1="0"
+              y1="168"
+              x2="288"
+              y2="0"
+              stroke="rgba(197, 160, 89, 0.14)"
+              vectorEffect="non-scaling-stroke"
+            />
+            <line
+              x1="0"
+              y1="38"
+              x2="178"
+              y2="146"
+              stroke="rgba(148, 163, 184, 0.08)"
+              vectorEffect="non-scaling-stroke"
+            />
+            <line
+              x1="96"
+              y1="128"
+              x2="148"
+              y2="0"
+              stroke="rgba(197, 160, 89, 0.14)"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
 
-                <button
-                  type="button"
-                  onClick={() => setDrawerOpen(false)}
-                  className="inline-flex h-10 items-center gap-2 border border-white/15 px-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase transition-colors duration-[250ms] ease-out hover:border-[#A8823A] hover:text-[#D4B46A]"
-                  aria-label="Close full-screen navigation drawer"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                  <span>Close</span>
-                </button>
-              </div>
+          {/* Bottom-right corner angular facets (clear of central 01-05 column) */}
+          <g fill="none" strokeWidth="1">
+            <polygon
+              points="1440,460 1440,900 960,900 1205,655"
+              fill="rgba(197, 160, 89, 0.025)"
+              stroke="rgba(197, 160, 89, 0.14)"
+              vectorEffect="non-scaling-stroke"
+            />
+            <polygon
+              points="1440,615 1440,900 1120,900"
+              stroke="rgba(148, 163, 184, 0.08)"
+              vectorEffect="non-scaling-stroke"
+            />
+            <line
+              x1="910"
+              y1="900"
+              x2="1440"
+              y2="520"
+              stroke="rgba(148, 163, 184, 0.08)"
+              vectorEffect="non-scaling-stroke"
+            />
+            <line
+              x1="1065"
+              y1="900"
+              x2="1365"
+              y2="470"
+              stroke="rgba(197, 160, 89, 0.14)"
+              vectorEffect="non-scaling-stroke"
+            />
+            <line
+              x1="1175"
+              y1="680"
+              x2="1440"
+              y2="785"
+              stroke="rgba(148, 163, 184, 0.08)"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+        </svg>
+
+        {/* Top bar: standalone white X aligned identically to navbar hamburger */}
+        <div className="relative z-10 h-20 shrink-0">
+          <div className="mx-auto flex h-full max-w-site items-center px-4 sm:px-6">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(false)}
+              className="inline-flex h-10 w-10 items-center justify-center p-2 text-white transition-colors duration-[250ms] ease-out hover:text-[#D4B46A] sm:h-[42px] sm:w-[42px]"
+              aria-label="Close navigation menu"
+            >
+              <X className="h-[21px] w-[21px]" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Brand mark + numbered 01–05 navigation items */}
+        <div className="relative z-10 mx-auto flex w-full max-w-site flex-1 flex-col justify-between px-4 pt-2 pb-8 sm:px-6 md:pt-4 md:pb-8">
+          <div>
+            <div className="mb-6 flex items-center gap-3 md:mb-7">
+              <BrandMark tone="light" className="h-8 w-8 shrink-0" />
+              <span className="text-sm font-semibold tracking-[0.2em] text-white uppercase">
+                {SITE_CONFIG.company.name}
+              </span>
             </div>
 
-            {/* Numbered 01–05 navigation items */}
-            <div className="mx-auto flex w-full max-w-site flex-1 flex-col justify-between px-6 py-12 md:py-16">
-              <nav
-                aria-label="Full-Screen Index Navigation"
-                onMouseLeave={() => setHoveredIndex(null)}
-                className="max-w-3xl divide-y divide-white/12 border-t border-b border-white/12"
-              >
-                {SITE_CONFIG.drawerLinks.map((item, idx) => {
-                  const isActive = hoveredIndex === item.index;
-                  const isDimmed = hoveredIndex !== null && !isActive;
+            <nav
+              aria-label="Full-Screen Index Navigation"
+              onMouseLeave={() => setHoveredIndex(null)}
+              className="max-w-3xl divide-y divide-white/12 border-t border-b border-white/12"
+            >
+              {SITE_CONFIG.drawerLinks.map((item, idx) => {
+                const isActive = hoveredIndex === item.index;
+                const isDimmed = hoveredIndex !== null && !isActive;
 
-                  return (
-                    <div
-                      key={item.index}
-                      className="drawer-item"
-                      style={{
-                        transitionDelay: drawerOpen
-                          ? `${0.14 + idx * 0.06}s`
-                          : "0s",
-                      }}
+                return (
+                  <div
+                    key={item.index}
+                    className="drawer-item"
+                    style={{
+                      transitionDelay: drawerOpen
+                        ? `${0.14 + idx * 0.06}s`
+                        : "0s",
+                    }}
+                  >
+                    <a
+                      href={withBase(item.href)}
+                      onMouseEnter={() => setHoveredIndex(item.index)}
+                      onFocus={() => setHoveredIndex(item.index)}
+                      onBlur={() => setHoveredIndex(null)}
+                      onClick={(event) =>
+                        handleDrawerLinkClick(event, item.isInquiry)
+                      }
+                      className={`relative flex items-center justify-between gap-6 py-5 pl-5 transition-opacity duration-[250ms] ease-out md:py-6 ${
+                        isDimmed ? "opacity-40" : "opacity-100"
+                      }`}
                     >
-                      <a
-                        href={withBase(item.href)}
-                        onMouseEnter={() => setHoveredIndex(item.index)}
-                        onFocus={() => setHoveredIndex(item.index)}
-                        onBlur={() => setHoveredIndex(null)}
-                        onClick={() => handleDrawerLinkClick(item.isInquiry)}
-                        className={`relative flex items-center justify-between gap-6 py-6 pl-5 transition-opacity duration-[250ms] ease-out md:py-7 ${
-                          isDimmed ? "opacity-40" : "opacity-100"
+                      {/* Thin gold vertical indicator bar beside active link */}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute top-4 bottom-4 left-0 w-[2px] bg-[#A8823A] transition-transform duration-[250ms] ease-out ${
+                          isActive ? "scale-y-100" : "scale-y-0"
+                        }`}
+                      />
+
+                      <div className="flex items-baseline gap-6 md:gap-10">
+                        <span className="tabular-data text-xs font-semibold tracking-[0.2em] text-[#D4B46A]">
+                          {item.index}
+                        </span>
+                        <div>
+                          <p className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-[-0.02em] text-white md:text-3xl">
+                            {item.label}
+                          </p>
+                          <p className="mt-1 text-xs text-gray-400 md:text-sm">
+                            {item.subtitle}
+                          </p>
+                        </div>
+                      </div>
+
+                      <span
+                        aria-hidden="true"
+                        className={`tabular-data text-xs tracking-[0.16em] text-[#D4B46A] uppercase transition-transform duration-300 ease-out ${
+                          isActive ? "translate-x-1" : "translate-x-0"
                         }`}
                       >
-                        {/* Thin gold vertical indicator bar beside active link */}
-                        <span
-                          aria-hidden="true"
-                          className={`absolute top-4 bottom-4 left-0 w-[2px] bg-[#A8823A] transition-transform duration-[250ms] ease-out ${
-                            isActive ? "scale-y-100" : "scale-y-0"
-                          }`}
-                        />
+                        &rarr;
+                      </span>
+                    </a>
+                  </div>
+                );
+              })}
+            </nav>
+          </div>
+        </div>
 
-                        <div className="flex items-baseline gap-6 md:gap-10">
-                          <span className="tabular-data text-xs font-semibold tracking-[0.2em] text-[#D4B46A]">
-                            {item.index}
-                          </span>
-                          <div>
-                            <p className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-[-0.02em] text-white md:text-3xl">
-                              {item.label}
-                            </p>
-                            <p className="mt-1 text-xs text-gray-400 md:text-sm">
-                              {item.subtitle}
-                            </p>
-                          </div>
-                        </div>
-
-                        <span
-                          aria-hidden="true"
-                          className={`tabular-data text-xs tracking-[0.16em] text-[#D4B46A] uppercase transition-transform duration-300 ease-out ${
-                            isActive ? "translate-x-1" : "translate-x-0"
-                          }`}
-                        >
-                          &rarr;
-                        </span>
-                      </a>
-                    </div>
-                  );
-                })}
-              </nav>
-
-              <div className="mt-8 flex flex-col justify-between gap-4 border-t border-white/12 pt-6 text-xs text-gray-400 sm:flex-row sm:items-center">
-                <p>{SITE_CONFIG.company.headquarters}</p>
-                <a
-                  href={`mailto:${SITE_CONFIG.company.deskEmail}`}
-                  className="text-gray-300 transition-colors duration-[250ms] ease-out hover:text-[#D4B46A]"
-                >
-                  {SITE_CONFIG.company.deskEmail}
-                </a>
-              </div>
-            </div>
+        {/* Bottom-left utility bar separated by subtle full-width horizontal hairline */}
+        <div className="relative z-10 shrink-0 border-t border-white/[0.08]">
+          <div className="mx-auto flex max-w-site flex-wrap items-center gap-7 px-4 py-5 text-xs text-gray-300 sm:px-6 md:text-sm">
+            <button
+              type="button"
+              onClick={handleInquiryTrigger}
+              className="inline-flex items-center gap-2 transition-colors duration-[250ms] ease-out hover:text-white"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#D4B46A]" aria-hidden="true" />
+              <span>Contact Us</span>
+            </button>
+            <a
+              href={withBase("/#locations")}
+              onClick={(e) => handleSectionJump(e, "locations")}
+              className="inline-flex items-center gap-2 transition-colors duration-[250ms] ease-out hover:text-white"
+            >
+              <MapPin
+                className="h-3.5 w-3.5 text-[#D4B46A]"
+                aria-hidden="true"
+              />
+              <span>Locations</span>
+            </a>
+            <a
+              href={withBase("/#compliance")}
+              onClick={(e) => handleSectionJump(e, "compliance")}
+              className="inline-flex items-center gap-2 transition-colors duration-[250ms] ease-out hover:text-white"
+            >
+              <Check
+                className="h-3.5 w-3.5 text-[#D4B46A]"
+                aria-hidden="true"
+              />
+              <span>Compliance</span>
+            </a>
+          </div>
+        </div>
       </div>
+
+      <ContactUsModal />
     </>
   );
 }
