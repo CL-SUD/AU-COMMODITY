@@ -67,7 +67,7 @@ export const SITE_CONFIG = {
     leiPlaceholder: "LEI [PLACEHOLDER-LEI-000000000000]",
     deskEmail: "commercial@meridianresources.example",
     complianceEmail: "compliance@meridianresources.example",
-    headquarters: "Singapore • Institutional Precious Metals Desk",
+    headquarters: "Singapore • Global Commodities Trading",
     copyrightYear: "2026",
   },
   navLinks: [
@@ -319,9 +319,5 @@ export const SITE_CONFIG = {
       "Logistics & Transit",
       "Partnerships",
     ] satisfies EnquiryType[],
-  },
-  footer: {
-    complianceNotice:
-      "Institutional Notice: Physical bullion and doré transactions are conducted strictly with qualified, KYC-verified commercial counterparties in accordance with applicable export, customs, and anti-money laundering regulations. This website does not constitute retail investment advice or a public solicitation.",
   },
 } as const;
