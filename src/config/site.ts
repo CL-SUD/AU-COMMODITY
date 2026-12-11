@@ -174,7 +174,7 @@ export const SITE_CONFIG = {
       "Realizing value begins at the source—powered by transparent trade corridors and direct regional settlement.",
     paragraphs: [
       "We source and evaluate physical gold directly from licensed upstream producers, managing end-to-end export documentation, verification, and logistics straight from the source.",
-      "Consignments move directly into accredited refining and regional settlement across Hong Kong, Singapore, and Dubai—cutting out middleman friction so producers realize full value faster.",
+      "Consignments move directly into accredited refining and regional settlement across Hong Kong, Singapore, and Dubai—cutting out middleman friction so stakeholders realize full value faster.",
     ],
     pillarsEyebrow: "SUPPLY CHAIN & SETTLEMENT",
     pillars: [
