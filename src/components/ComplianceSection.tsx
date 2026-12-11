@@ -49,18 +49,11 @@ export function ComplianceSection() {
                 <span className="tabular-data text-xs font-medium tracking-[0.18em] text-[#D4B46A]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <span className="text-[11px] tracking-[0.16em] text-gray-400 uppercase">
-                  MANDATORY CONTROL
-                </span>
               </div>
 
               <h3 className="mt-5 font-[family-name:var(--font-heading)] text-xl font-medium tracking-[-0.025em] text-white">
                 {item.title}
               </h3>
-
-              <p className="mt-2.5 text-sm font-medium text-[#D4B46A]/95">
-                {item.summary}
-              </p>
 
               <p className="mt-4 text-sm leading-[1.75] text-gray-300">
                 {item.detail}

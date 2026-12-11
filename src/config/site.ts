@@ -45,7 +45,6 @@ export interface PillarItem {
 
 export interface ComplianceItem {
   title: string;
-  summary: string;
   detail: string;
 }
 
@@ -228,30 +227,25 @@ export const SITE_CONFIG = {
     },
   },
   compliance: {
-    eyebrow: "GOVERNANCE & RISK MANAGEMENT",
-    headline:
-      "Uncompromising AML, KYC, and OECD Due Diligence standards.",
+    eyebrow: "COMPLIANCE & RISK",
+    headline: "Built for clean cross-border movement.",
     intro:
-      "Compliance is embedded into every stage of physical intake, export clearance, and financial settlement—never treated as a post-trade formality.",
+      "Statutory export clearance at source, secured custody in transit, and transparent spot settlement across regional hubs.",
     columns: [
       {
-        title: "OECD Annex II Alignment",
-        summary: "Conflict-free sourcing verification and origin audit trails",
+        title: "GoldBod & OECD Annex II",
         detail:
-          "Five-step risk-based due diligence aligned with the OECD Due Diligence Guidance for Responsible Supply Chains of Minerals, covering mine-of-origin documentation and continuous chain-of-custody logs.",
+          "Full alignment with Ghana Gold Board export protocols and OECD due diligence—verifying licensed sourcing, local assay clearance, and export documentation before departure.",
       },
       {
-        title: "Counterparty KYC / AML",
-        summary:
-          "Strict onboarding, beneficial ownership screening, and sanctions compliance",
+        title: "KYC, AML & Sanctions",
         detail:
-          "Mandatory enhanced due diligence (EDD) across all producers, exporters, and institutional buyers, including UBO verification, PEP/sanctions screening, and valid export license authentication.",
+          "Rigorous onboarding across upstream suppliers and regional desks, covering UBO ownership, PEP/sanctions screening, and documented FX repatriation.",
       },
       {
-        title: "Physical & Price Risk Controls",
-        summary: "Insured transit custody and disciplined spot-hedging execution",
+        title: "Secured Transport & Custody",
         detail:
-          "Comprehensive all-risk specie insurance from vault sealing through refinery outturn, paired with disciplined market-risk hedging to protect transaction margins across transit windows.",
+          "End-to-end secured transport via accredited armored carriers and bonded air-freight corridors—maintaining unbroken vault-to-vault custody into Singapore, Hong Kong, and Dubai.",
       },
     ] satisfies ComplianceItem[],
   },
