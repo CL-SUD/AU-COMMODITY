@@ -164,13 +164,11 @@ export const SITE_CONFIG = {
   ] satisfies MetricItem[],
   whatWeDo: {
     eyebrow: "WHAT WE DO",
-    headline: "Realizing value through global cooperation in physical gold.",
-    thesis:
-      "Realizing value begins at the source—powered by transparent trade corridors and direct regional settlement.",
-    paragraphs: [
-      "We source and evaluate physical gold directly from licensed upstream producers, managing end-to-end export documentation, verification, and logistics straight from the source.",
-      "Consignments move directly into accredited refining and regional settlement across Hong Kong, Singapore, and Dubai—cutting out middleman friction so stakeholders realize full value faster.",
-    ],
+    headline: "Bringing precision and reliability to physical supply chains.",
+    leadStatement:
+      "Meridian Resources is a physical commodities origination and trading firm.",
+    description:
+      "We connect licensed producers of metals and minerals directly to regional hubs in Singapore, Hong Kong, and Dubai—managing export compliance, logistics, and direct settlement from origin.",
     pillarsEyebrow: "SUPPLY CHAIN & SETTLEMENT",
     pillars: [
       {
