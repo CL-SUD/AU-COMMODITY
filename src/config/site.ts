@@ -310,7 +310,7 @@ export const SITE_CONFIG = {
     eyebrow: "GET IN TOUCH",
     headline: "Speak with us to find out more",
     ctaLabel: "Contact us",
-    imagePath: "/images/cta-harbor.jpg",
+    imagePath: `${BASE_PATH}/images/cta-harbor.jpg`,
     imageAlt: "Illuminated container shipping harbor and commercial skyline at dusk",
     enquiryTypes: [
       "General Enquiry",
