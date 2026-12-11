@@ -67,13 +67,13 @@ export function Navbar() {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-8 xl:flex"
+            className="hidden items-center gap-6 xl:flex 2xl:gap-8"
           >
             {SITE_CONFIG.navLinks.map((item) => (
               <a
                 key={item.href}
                 href={withBase(item.href)}
-                className="group relative py-1 text-sm font-medium text-[#4B5563] transition-colors duration-300 ease-out hover:text-[#111827]"
+                className="group relative py-1 text-sm font-medium whitespace-nowrap text-[#4B5563] transition-colors duration-300 ease-out hover:text-[#111827]"
               >
                 <span>{item.label}</span>
                 <span
@@ -91,7 +91,7 @@ export function Navbar() {
                 label={SITE_CONFIG.cta.navLabel}
                 onClick={handleInquiryTrigger}
                 tone="dark"
-                className="pt-1 text-xs font-semibold tracking-[0.12em] uppercase"
+                className="pt-1 text-xs font-semibold tracking-[0.12em] whitespace-nowrap uppercase"
               />
             </div>
 

@@ -3,9 +3,9 @@ import { CorridorsSection } from "@/components/CorridorsSection";
 import { CounterpartyInquirySection } from "@/components/CounterpartyInquirySection";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
+import { LocationsSection } from "@/components/LocationsSection";
 import { Navbar } from "@/components/Navbar";
 import { OperationalSnapshot } from "@/components/OperationalSnapshot";
-import { SourcingAssaySection } from "@/components/SourcingAssaySection";
 import { UpdatesInsightsStrip } from "@/components/UpdatesInsightsStrip";
 import { WhatWeDoSection } from "@/components/WhatWeDoSection";
 
@@ -18,7 +18,7 @@ export default function HomePage() {
         <UpdatesInsightsStrip />
         <OperationalSnapshot />
         <WhatWeDoSection />
-        <SourcingAssaySection />
+        <LocationsSection />
         <ComplianceSection />
         <CorridorsSection />
         <CounterpartyInquirySection />

@@ -79,7 +79,7 @@ export const SITE_CONFIG = {
   },
   navLinks: [
     { label: "What We Do", href: "/#what-we-do" },
-    { label: "Supply Chain & Assay", href: "/#sourcing-assay" },
+    { label: "Locations", href: "/#locations" },
     { label: "Compliance", href: "/#compliance" },
     { label: "Corridors", href: "/#corridors" },
     { label: "Trade Flow", href: "/trade-flow/" },
@@ -93,9 +93,9 @@ export const SITE_CONFIG = {
     },
     {
       index: "02",
-      label: "Sourcing & Assay",
-      subtitle: "Pre-shipment XRF verification & 999.9 fire-assay outturn",
-      href: "/#sourcing-assay",
+      label: "Locations",
+      subtitle: "Global network across Accra, Dubai, Singapore & Hong Kong",
+      href: "/#locations",
     },
     {
       index: "03",
@@ -216,20 +216,16 @@ export const SITE_CONFIG = {
       },
     ] satisfies PillarItem[],
   },
-  sourcingAssay: {
-    eyebrow: "SOURCING & ASSAY ARCHITECTURE",
-    statement:
-      "Every consignment undergoes dual-stage non-destructive verification at origin before independent fire-assay reconciliation at destination.",
-    detail:
-      "Pre-shipment XRF spectroscopy, ultrasonic thickness screening, and serialized tamper-evident vault sealing establish an unbroken evidentiary chain between licensed export gateways and accredited refining counterparties.",
-    specs: [
-      { label: "PRE-SHIPMENT PROTOCOL", value: "XRF + Ultrasonic" },
-      { label: "REFINERY SETTLEMENT", value: "Fire Assay (999.9)" },
-    ],
-    // Uses bullion detail crop by default; replace with a dedicated assay photo when desired.
-    imagePath: `${BASE_PATH}/images/hero-bullion.jpg`,
-    imageAlt:
-      "Precision gold doré and bullion verification station inside an institutional assay room",
+  locations: {
+    eyebrow: "LOCATIONS",
+    headline: "We operate across a global network",
+    buttonLabel: "Find our office",
+    office: {
+      title: "SINGAPORE OFFICE (REGIONAL HQ)",
+      address: "Marina Bay Financial Centre, Tower 1, Singapore",
+      phone: "+65 6XXX XXXX",
+      email: "operations@meridianbullion.com",
+    },
   },
   compliance: {
     eyebrow: "GOVERNANCE & RISK MANAGEMENT",
