@@ -1,6 +1,14 @@
 "use client";
 
-import { TROY_OUNCES_PER_KG, useGoldSpot, useUsdSgd } from "@/lib/spot";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  type MetalSymbol,
+  TROY_OUNCES_PER_KG,
+  usePreciousMetalsSpot,
+} from "@/lib/spot";
+
+const ROTATION_INTERVAL_MS = 7500;
+const FADE_SWAP_MS = 150;
 
 const amount = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 2,
@@ -22,15 +30,84 @@ const day = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
+function subscribeReducedMotion(callback: () => void) {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export function GoldPriceTicker() {
-  const { value: gold, failed: goldFailed } = useGoldSpot();
-  const { value: fx, failed: fxFailed } = useUsdSgd();
+  const { xau, xag, fx, xauFailed, xagFailed, fxFailed } =
+    usePreciousMetalsSpot();
+
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false,
+  );
+
+  const [targetMetal, setTargetMetal] = useState<MetalSymbol>("XAU");
+  const [displayedMetal, setDisplayedMetal] = useState<MetalSymbol>("XAU");
+  const [isFading, setIsFading] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const fadeTimerRef = useRef<number | null>(null);
+
+  const switchMetal = useCallback(
+    (next: MetalSymbol) => {
+      setTargetMetal(next);
+      if (next === displayedMetal && !isFading) return;
+
+      if (fadeTimerRef.current !== null) {
+        window.clearTimeout(fadeTimerRef.current);
+      }
+
+      if (prefersReducedMotion) {
+        setDisplayedMetal(next);
+        setIsFading(false);
+        return;
+      }
+
+      setIsFading(true);
+      fadeTimerRef.current = window.setTimeout(() => {
+        setDisplayedMetal(next);
+        setIsFading(false);
+        fadeTimerRef.current = null;
+      }, FADE_SWAP_MS);
+    },
+    [displayedMetal, isFading, prefersReducedMotion],
+  );
+
+  useEffect(() => {
+    return () => {
+      if (fadeTimerRef.current !== null) {
+        window.clearTimeout(fadeTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion) return;
+
+    const timer = window.setTimeout(() => {
+      switchMetal(targetMetal === "XAU" ? "XAG" : "XAU");
+    }, ROTATION_INTERVAL_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [targetMetal, isPaused, prefersReducedMotion, switchMetal]);
+
+  const isGold = displayedMetal === "XAU";
+  const activeQuote = isGold ? xau : xag;
+  const activeFailed = isGold ? xauFailed : xagFailed;
 
   const rows = [
     { label: "Troy oz", ounces: 1 },
     { label: "Kilogram", ounces: TROY_OUNCES_PER_KG },
   ].map((row) => {
-    const inUsd = gold ? gold.perOunce * row.ounces : null;
+    const inUsd = activeQuote ? activeQuote.perOunce * row.ounces : null;
     return {
       label: row.label,
       usd: inUsd !== null ? usd(inUsd) : null,
@@ -38,7 +115,7 @@ export function GoldPriceTicker() {
     };
   });
 
-  const status = gold ? "Live" : goldFailed ? "Offline" : "Loading";
+  const status = activeQuote ? "Live" : activeFailed ? "Offline" : "Loading";
 
   const fxLine = fx
     ? `USD/SGD ${fx.rate.toFixed(4)} · ${fx.source}${
@@ -48,43 +125,93 @@ export function GoldPriceTicker() {
       ? "USD/SGD rate unavailable"
       : "Fetching USD/SGD rate…";
 
-  const goldLine = gold
-    ? `Indicative spot · Updated ${time.format(gold.updatedAt)} UTC`
-    : goldFailed
+  const metalLine = activeQuote
+    ? `Indicative spot · Updated ${time.format(activeQuote.updatedAt)} UTC`
+    : activeFailed
       ? "Indicative spot · Price feed unavailable"
       : "Indicative spot · Fetching price…";
 
   const dash = <span className="text-gray-500">—</span>;
+  const fadeClass = `transition-opacity duration-300 ease-out ${
+    isFading ? "opacity-0" : "opacity-100"
+  }`;
 
   return (
     <aside
-      aria-label="Spot gold price"
+      aria-label="Spot precious metals price"
       aria-live="polite"
-      className="w-full max-w-md border border-white/12 bg-[#0B1320]/85 md:bg-[#0B1320]/70 md:backdrop-blur-sm"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      className="w-full max-w-md border border-white/12 bg-[#0B1320]/85 sm:w-[440px] md:bg-[#0B1320]/70 md:backdrop-blur-sm"
     >
-      <div className="flex items-center justify-between border-b border-white/12 px-4 py-4 sm:px-6">
-        <p className="text-xs font-medium tracking-[0.2em] text-[#D4B46A] uppercase">
-          Spot Gold · XAU
+      <div className="flex items-center justify-between gap-3 border-b border-white/12 px-4 py-4 sm:px-6">
+        <p
+          className={`text-xs font-medium tracking-[0.2em] whitespace-nowrap uppercase ${
+            isGold ? "text-[#D4AF37]" : "text-[#CBD5E1]"
+          } ${fadeClass}`}
+        >
+          {isGold ? "Spot Gold · XAU" : "Spot Silver · XAG"}
         </p>
-        <span className="flex items-center gap-2 text-[11px] tracking-[0.15em] text-gray-400 uppercase">
-          <span
-            aria-hidden="true"
-            className={`h-1.5 w-1.5 rounded-full ${gold ? "bg-emerald-400" : "bg-gray-500"}`}
-          />
-          {status}
-        </span>
+
+        <div className="flex shrink-0 items-center gap-3">
+          <div
+            role="tablist"
+            aria-label="Switch spot metal"
+            className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={targetMetal === "XAU"}
+              onClick={() => switchMetal("XAU")}
+              className={`cursor-pointer transition-colors duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${
+                targetMetal === "XAU"
+                  ? "text-[#D4AF37]"
+                  : "text-gray-500 hover:text-gray-300"
+              }`}
+            >
+              XAU
+            </button>
+            <span aria-hidden="true" className="text-white/20">
+              |
+            </span>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={targetMetal === "XAG"}
+              onClick={() => switchMetal("XAG")}
+              className={`cursor-pointer transition-colors duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#CBD5E1] ${
+                targetMetal === "XAG"
+                  ? "text-[#CBD5E1]"
+                  : "text-gray-500 hover:text-gray-300"
+              }`}
+            >
+              XAG
+            </button>
+          </div>
+
+          <span className="flex items-center gap-1.5 text-[11px] tracking-[0.15em] text-gray-400 uppercase">
+            <span
+              aria-hidden="true"
+              className={`h-1.5 w-1.5 rounded-full ${activeQuote ? "bg-emerald-400" : "bg-gray-500"}`}
+            />
+            {status}
+          </span>
+        </div>
       </div>
 
-      <table className="w-full text-left">
+      <table className="w-full table-fixed text-left">
         <thead>
           <tr className="border-b border-white/12 text-[11px] tracking-[0.15em] text-gray-400 uppercase">
-            <th scope="col" className="py-3 pr-2 pl-4 font-medium sm:pl-6">
+            <th scope="col" className="w-[26%] py-3 pr-2 pl-4 font-medium sm:pl-6">
               <span className="sr-only">Unit</span>
             </th>
-            <th scope="col" className="py-3 pr-4 text-right font-medium sm:pr-6">
+            <th scope="col" className="w-[37%] py-3 pr-4 text-right font-medium sm:pr-6">
               USD
             </th>
-            <th scope="col" className="py-3 pr-4 text-right font-medium sm:pr-6">
+            <th scope="col" className="w-[37%] py-3 pr-4 text-right font-medium sm:pr-6">
               SGD
             </th>
           </tr>
@@ -92,13 +219,20 @@ export function GoldPriceTicker() {
         <tbody className="divide-y divide-white/12">
           {rows.map((row) => (
             <tr key={row.label}>
-              <th scope="row" className="py-5 pr-2 pl-4 text-sm font-normal whitespace-nowrap text-gray-300 sm:pl-6">
+              <th
+                scope="row"
+                className="py-5 pr-2 pl-4 text-sm font-normal whitespace-nowrap text-gray-300 sm:pl-6"
+              >
                 {row.label}
               </th>
-              <td className="py-5 pr-4 text-right font-[family-name:var(--font-heading)] text-base sm:pr-6 sm:text-lg md:text-xl font-medium tracking-[-0.01em] whitespace-nowrap text-white tabular-nums">
+              <td
+                className={`py-5 pr-4 text-right font-[family-name:var(--font-heading)] text-base font-medium tracking-[-0.01em] whitespace-nowrap text-white tabular-nums sm:pr-6 sm:text-lg md:text-xl ${fadeClass}`}
+              >
                 {row.usd ?? dash}
               </td>
-              <td className="py-5 pr-4 text-right font-[family-name:var(--font-heading)] text-base sm:pr-6 sm:text-lg md:text-xl font-medium tracking-[-0.01em] whitespace-nowrap text-white tabular-nums">
+              <td
+                className={`py-5 pr-4 text-right font-[family-name:var(--font-heading)] text-base font-medium tracking-[-0.01em] whitespace-nowrap text-white tabular-nums sm:pr-6 sm:text-lg md:text-xl ${fadeClass}`}
+              >
                 {row.sgd ?? dash}
               </td>
             </tr>
@@ -106,8 +240,8 @@ export function GoldPriceTicker() {
         </tbody>
       </table>
 
-      <div className="space-y-1 border-t border-white/12 px-4 py-3 sm:px-6 text-[11px] tracking-[0.08em] text-gray-400">
-        <p>{goldLine}</p>
+      <div className="space-y-1 border-t border-white/12 px-4 py-3 text-[11px] tracking-[0.08em] text-gray-400 sm:px-6">
+        <p className={fadeClass}>{metalLine}</p>
         <p>{fxLine}</p>
       </div>
     </aside>
