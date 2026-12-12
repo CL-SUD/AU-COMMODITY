@@ -128,14 +128,14 @@ export function ContactUsModal() {
               />
               <h3
                 id="contact-modal-title"
-                className="font-[family-name:var(--font-heading)] text-xl font-semibold tracking-[-0.02em]"
+                className="font-[family-name:var(--font-heading)] text-xl font-medium tracking-[-0.025em]"
               >
                 Enquiry Received
               </h3>
             </div>
-            <p className="max-w-2xl text-sm leading-relaxed text-[#4B5563]">
+            <p className="max-w-2xl text-sm leading-[1.6] font-normal text-[#4B5563]">
               Thank you,{" "}
-              <span className="font-semibold text-[#111827]">
+              <span className="font-medium text-[#111827]">
                 {form.fullName}
               </span>
               {form.companyName.trim() ? ` (${form.companyName.trim()})` : ""}. Your{" "}
@@ -143,12 +143,12 @@ export function ContactUsModal() {
                 {form.enquiryType}
               </span>{" "}
               message has been routed to our desk. Reference:{" "}
-              <span className="tabular-data font-semibold text-[#111827]">
+              <span className="font-mono text-xs font-medium tracking-[0.16em] text-[#111827] uppercase tabular-nums">
                 {submittedRef}
               </span>
               .
             </p>
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-xs leading-[1.6] text-[#4B5563]">
               Direct desk correspondence:{" "}
               <a
                 href={`mailto:${company.deskEmail}`}
@@ -160,7 +160,7 @@ export function ContactUsModal() {
             <button
               type="button"
               onClick={handleReset}
-              className="mt-2 border border-[#E5E7EB] px-4 py-2 text-xs font-semibold tracking-[0.12em] text-[#111827] uppercase transition-colors duration-[250ms] ease-out hover:border-[#A8823A]"
+              className="mt-2 border border-[#E5E7EB] px-4 py-2 text-xs font-medium tracking-[0.12em] text-[#111827] uppercase transition-colors duration-[250ms] ease-out hover:border-[#A8823A]"
             >
               Send Another Enquiry
             </button>
@@ -170,11 +170,11 @@ export function ContactUsModal() {
             <div className="mb-8 border-b border-[#E5E7EB] pr-12 pb-6">
               <h3
                 id="contact-modal-title"
-                className="font-[family-name:var(--font-heading)] text-lg font-semibold tracking-[-0.02em] text-[#111827]"
+                className="font-[family-name:var(--font-heading)] text-lg font-medium tracking-[-0.025em] text-[#111827]"
               >
                 Contact Us
               </h3>
-              <p className="mt-1 text-sm text-[#4B5563]">
+              <p className="mt-1 text-sm leading-[1.6] font-normal text-[#4B5563]">
                 Let&apos;s get in touch
               </p>
             </div>
@@ -192,7 +192,7 @@ export function ContactUsModal() {
               <div>
                 <label
                   htmlFor="full-name"
-                  className="block text-xs font-semibold tracking-[0.14em] text-[#111827] uppercase"
+                  className="block text-xs font-medium tracking-[0.14em] text-[#111827] uppercase"
                 >
                   FULL NAME *
                 </label>
@@ -217,7 +217,7 @@ export function ContactUsModal() {
               <div>
                 <label
                   htmlFor="company-name"
-                  className="block text-xs font-semibold tracking-[0.14em] text-[#111827] uppercase"
+                  className="block text-xs font-medium tracking-[0.14em] text-[#111827] uppercase"
                 >
                   COMPANY / ORGANIZATION
                 </label>
@@ -240,7 +240,7 @@ export function ContactUsModal() {
               <div>
                 <label
                   htmlFor="email-address"
-                  className="block text-xs font-semibold tracking-[0.14em] text-[#111827] uppercase"
+                  className="block text-xs font-medium tracking-[0.14em] text-[#111827] uppercase"
                 >
                   EMAIL ADDRESS *
                 </label>
@@ -264,7 +264,7 @@ export function ContactUsModal() {
               <div>
                 <label
                   htmlFor="enquiry-type"
-                  className="block text-xs font-semibold tracking-[0.14em] text-[#111827] uppercase"
+                  className="block text-xs font-medium tracking-[0.14em] text-[#111827] uppercase"
                 >
                   ENQUIRY TYPE *
                 </label>
@@ -291,7 +291,7 @@ export function ContactUsModal() {
               <div className="md:col-span-2">
                 <label
                   htmlFor="enquiry-message"
-                  className="block text-xs font-semibold tracking-[0.14em] text-[#111827] uppercase"
+                  className="block text-xs font-medium tracking-[0.14em] text-[#111827] uppercase"
                 >
                   MESSAGE *
                 </label>
@@ -314,12 +314,12 @@ export function ContactUsModal() {
             </div>
 
             <div className="mt-6 flex flex-col justify-between gap-4 border-t border-[#E5E7EB] pt-6 sm:flex-row sm:items-center">
-              <p className="text-xs text-[#4B5563]">
+              <p className="text-xs leading-[1.6] font-normal text-[#4B5563]">
                 Our team typically responds within two business days.
               </p>
               <button
                 type="submit"
-                className="inline-flex h-11 shrink-0 items-center justify-center rounded-none bg-[#0B1320] px-7 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors duration-[250ms] ease-out hover:bg-[#A8823A]"
+                className="inline-flex h-11 shrink-0 items-center justify-center rounded-none bg-[#0B1320] px-7 text-xs font-medium tracking-[0.14em] text-white uppercase transition-colors duration-[250ms] ease-out hover:bg-[#A8823A]"
               >
                 SEND ENQUIRY
               </button>

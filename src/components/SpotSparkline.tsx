@@ -116,8 +116,8 @@ export function SpotSparkline({ points, metal, isFading }: SpotSparklineProps) {
       }`}
     >
       {/* Desk Readout Strip */}
-      <div className="tabular-data mb-2 flex items-center justify-between gap-3 text-[11px] tracking-[0.06em]">
-        <span className={`font-semibold whitespace-nowrap ${pctColor}`}>
+      <div className="mb-2 flex items-center justify-between gap-3 font-mono text-[11px] font-medium tracking-[0.16em] uppercase tabular-nums">
+        <span className={`font-medium whitespace-nowrap ${pctColor}`}>
           {pctSign}
           {stats.pctChange.toFixed(1)}% 3M
         </span>

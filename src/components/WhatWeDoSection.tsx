@@ -19,19 +19,19 @@ export function WhatWeDoSection() {
         <EditorialReveal>
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#9E7B3B] uppercase">
+              <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#9E7B3B] uppercase tabular-nums">
                 {whatWeDo.eyebrow}
               </p>
-              <h2 className="mt-4 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-semibold tracking-[-0.02em] text-[#111827] md:text-4xl">
+              <h2 className="mt-4 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-medium tracking-[-0.025em] text-[#111827] md:text-4xl">
                 {whatWeDo.headline}
               </h2>
             </div>
 
             <div className="space-y-5 lg:col-span-7 lg:pt-8">
-              <p className="font-[family-name:var(--font-heading)] text-xl leading-[1.45] font-medium tracking-[-0.015em] text-[#0B0D10] md:text-[22px]">
+              <p className="font-[family-name:var(--font-heading)] text-xl leading-[1.45] font-medium tracking-[-0.025em] text-[#0B0D10] md:text-[22px]">
                 {whatWeDo.leadStatement}
               </p>
-              <p className="text-base leading-[1.75] text-[#4B5563] md:text-[17px]">
+              <p className="text-base leading-[1.6] font-normal text-[#4B5563] md:text-[17px]">
                 {whatWeDo.description}
               </p>
             </div>
@@ -46,10 +46,10 @@ export function WhatWeDoSection() {
       <div id="supply-chain-assay" className="mx-auto max-w-site px-6">
         <EditorialReveal>
             <div className="mb-8 flex items-center justify-between">
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#A8823A] uppercase">
+              <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#A8823A] uppercase tabular-nums">
                 {whatWeDo.pillarsEyebrow}
               </p>
-              <span className="tabular-data hidden text-xs tracking-[0.14em] text-[#4B5563] uppercase sm:inline">
+              <span className="hidden font-mono text-xs font-medium tracking-[0.16em] text-[#4B5563] uppercase tabular-nums sm:inline">
                 01 — 03 CORE OPERATIONS
               </span>
             </div>
@@ -67,22 +67,22 @@ export function WhatWeDoSection() {
 
                   <div>
                     <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-4">
-                      <span className="tabular-data text-xs font-semibold tracking-[0.16em] text-[#A8823A]">
+                      <span className="font-mono text-xs font-medium tracking-[0.16em] text-[#A8823A] uppercase tabular-nums">
                         {pillar.index}
                       </span>
-                      <span className="tabular-data text-[11px] font-medium tracking-[0.16em] text-[#4B5563] uppercase">
+                      <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#4B5563] uppercase tabular-nums">
                         {pillar.specTag}
                       </span>
                     </div>
 
-                    <h3 className="mt-6 font-[family-name:var(--font-heading)] text-xl font-semibold tracking-[-0.02em] text-[#111827]">
-                      <span className="tabular-data text-[#4B5563]">
+                    <h3 className="mt-6 font-[family-name:var(--font-heading)] text-xl font-medium tracking-[-0.025em] text-[#111827]">
+                      <span className="font-mono text-sm font-medium tracking-[0.16em] text-[#4B5563] uppercase tabular-nums">
                         {pillar.index} /{" "}
                       </span>
                       {pillar.title}
                     </h3>
 
-                    <p className="mt-4 text-sm leading-[1.7] text-[#4B5563] md:text-[15px]">
+                    <p className="mt-4 text-sm leading-[1.6] font-normal text-[#4B5563] md:text-[15px]">
                       {pillar.description}
                     </p>
                   </div>

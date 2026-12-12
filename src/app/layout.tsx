@@ -1,29 +1,27 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { SITE_CONFIG } from "@/config/site";
 import { withBase } from "@/lib/paths";
 import "./globals.css";
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-// Inter, Plus Jakarta Sans and Newsreader are variable fonts: leaving out
-// `weight` loads one file per style that covers every weight.
-const plusJakartaSans = Plus_Jakarta_Sans({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-sans",
   display: "swap",
 });
 
-// Only used for a few lines below the fold, so it isn't preloaded.
-const newsreader = Newsreader({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  preload: false,
-  variable: "--font-newsreader",
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
@@ -50,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plusJakartaSans.variable} ${newsreader.variable}`}
+      className={`${archivo.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen bg-white text-[#111827] antialiased selection:bg-[#0B1320] selection:text-white">
         {/* Without JavaScript, show scroll-reveal content straight away. */}

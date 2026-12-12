@@ -165,7 +165,7 @@ export function GoldPriceTicker() {
     >
       <div className="flex items-center justify-between gap-3 border-b border-white/12 px-4 py-4 sm:px-6">
         <p
-          className={`text-xs font-medium tracking-[0.2em] whitespace-nowrap uppercase ${
+          className={`font-mono text-xs font-medium tracking-[0.16em] whitespace-nowrap uppercase tabular-nums ${
             isGold ? "text-[#D4AF37]" : "text-[#CBD5E1]"
           } ${fadeClass}`}
         >
@@ -176,7 +176,7 @@ export function GoldPriceTicker() {
           <div
             role="tablist"
             aria-label="Switch spot metal"
-            className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase"
+            className="flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase tabular-nums"
           >
             <button
               type="button"
@@ -209,7 +209,7 @@ export function GoldPriceTicker() {
             </button>
           </div>
 
-          <span className="flex items-center gap-1.5 text-[11px] tracking-[0.15em] text-gray-400 uppercase">
+          <span className="flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.16em] text-gray-400 uppercase tabular-nums">
             <span
               aria-hidden="true"
               className={`h-1.5 w-1.5 rounded-full ${activeQuote ? "bg-emerald-400" : "bg-gray-500"}`}
@@ -221,7 +221,7 @@ export function GoldPriceTicker() {
 
       <table className="w-full table-fixed text-left">
         <thead>
-          <tr className="border-b border-white/12 text-[11px] tracking-[0.15em] text-gray-400 uppercase">
+          <tr className="border-b border-white/12 font-mono text-[11px] font-medium tracking-[0.16em] text-gray-400 uppercase tabular-nums">
             <th scope="col" className="w-[26%] py-2.5 pr-2 pl-4 align-middle font-medium sm:pl-6">
               <span className="sr-only">Unit</span>
               <div
@@ -243,13 +243,13 @@ export function GoldPriceTicker() {
                       }
                 }
               >
-                <span className="self-start text-[9px] leading-none font-medium tabular-nums">
+                <span className="self-start font-mono text-[9px] leading-none font-medium tabular-nums">
                   {isGold ? "79" : "47"}
                 </span>
-                <span className="font-[family-name:var(--font-heading)] text-[18px] leading-none font-semibold tracking-[-0.02em]">
+                <span className="font-[family-name:var(--font-heading)] text-[18px] leading-none font-medium tracking-[-0.025em]">
                   {isGold ? "Au" : "Ag"}
                 </span>
-                <span className="text-[8px] leading-none opacity-80 tabular-nums">
+                <span className="font-mono text-[8px] leading-none opacity-80 tabular-nums">
                   {isGold ? "196.97" : "107.87"}
                 </span>
               </div>
@@ -272,12 +272,12 @@ export function GoldPriceTicker() {
                 {row.label}
               </th>
               <td
-                className={`py-5 pr-4 text-right font-[family-name:var(--font-heading)] text-base font-medium tracking-[-0.01em] whitespace-nowrap text-white tabular-nums sm:pr-6 sm:text-lg md:text-xl ${fadeClass}`}
+                className={`py-5 pr-4 text-right font-[family-name:var(--font-heading)] text-base font-medium tracking-[-0.025em] whitespace-nowrap text-white tabular-nums sm:pr-6 sm:text-lg md:text-xl ${fadeClass}`}
               >
                 {row.usd ?? dash}
               </td>
               <td
-                className={`py-5 pr-4 text-right font-[family-name:var(--font-heading)] text-base font-medium tracking-[-0.01em] whitespace-nowrap text-white tabular-nums sm:pr-6 sm:text-lg md:text-xl ${fadeClass}`}
+                className={`py-5 pr-4 text-right font-[family-name:var(--font-heading)] text-base font-medium tracking-[-0.025em] whitespace-nowrap text-white tabular-nums sm:pr-6 sm:text-lg md:text-xl ${fadeClass}`}
               >
                 {row.sgd ?? dash}
               </td>
@@ -306,7 +306,7 @@ export function GoldPriceTicker() {
         </div>
       </div>
 
-      <div className="flex items-end justify-between gap-3 border-t border-white/12 px-4 py-3 text-[11px] tracking-[0.08em] text-gray-400 sm:px-6">
+      <div className="flex items-end justify-between gap-3 border-t border-white/12 px-4 py-3 font-mono text-[11px] font-normal tracking-[0.1em] text-gray-400 uppercase tabular-nums sm:px-6">
         <div className="min-w-0 space-y-1">
           <p className={fadeClass}>{metalLine}</p>
           <p>{fxLine}</p>
@@ -317,7 +317,7 @@ export function GoldPriceTicker() {
           onClick={() => setIsChartPinned((prev) => !prev)}
           aria-expanded={isChartOpen}
           aria-controls="spot-chart-drawer"
-          className={`shrink-0 cursor-pointer border px-2 py-1 text-[10px] font-semibold tracking-[0.12em] whitespace-nowrap uppercase transition-colors duration-200 ${
+          className={`shrink-0 cursor-pointer border px-2 py-1 font-mono text-[10px] font-medium tracking-[0.16em] whitespace-nowrap uppercase tabular-nums transition-colors duration-200 ${
             isChartOpen
               ? isGold
                 ? "border-[#C5A059]/60 text-[#C5A059]"

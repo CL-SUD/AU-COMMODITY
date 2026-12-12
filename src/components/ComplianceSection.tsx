@@ -17,7 +17,7 @@ export function ComplianceSection() {
         <EditorialReveal>
           <div className="grid grid-cols-1 items-end gap-8 border-b border-white/12 pb-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#D4B46A] uppercase">
+              <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
                 {compliance.eyebrow}
               </p>
               <h2 className="mt-4 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-medium tracking-[-0.025em] text-white md:text-4xl">
@@ -26,7 +26,7 @@ export function ComplianceSection() {
             </div>
 
             <div className="lg:col-span-5">
-              <p className="text-sm leading-relaxed text-gray-300 md:text-base">
+              <p className="text-sm leading-[1.6] font-normal text-gray-300 md:text-base">
                 {compliance.intro}
               </p>
             </div>
@@ -46,7 +46,7 @@ export function ComplianceSection() {
               }`}
             >
               <div className="flex items-center justify-between border-b border-white/12 pb-4">
-                <span className="tabular-data text-xs font-medium tracking-[0.18em] text-[#D4B46A]">
+                <span className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
               </div>
@@ -55,7 +55,7 @@ export function ComplianceSection() {
                 {item.title}
               </h3>
 
-              <p className="mt-4 text-sm leading-[1.75] text-gray-300">
+              <p className="mt-4 text-sm leading-[1.6] font-normal text-gray-300">
                 {item.detail}
               </p>
             </EditorialStaggerItem>

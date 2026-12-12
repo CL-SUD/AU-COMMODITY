@@ -28,7 +28,7 @@ export function UpdatesInsightsStrip() {
       >
         <div className="mx-auto max-w-site px-6 py-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10">
-            <p className="shrink-0 text-[11px] font-semibold tracking-[0.2em] text-[#A8823A] uppercase">
+            <p className="shrink-0 font-mono text-[11px] font-medium tracking-[0.16em] text-[#A8823A] uppercase tabular-nums">
               {updatesStrip.label}
             </p>
 
@@ -59,7 +59,7 @@ export function UpdatesInsightsStrip() {
                       aria-controls="market-brief-drawer"
                       className="min-w-0 flex-1 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8823A]"
                     >
-                      <div className="tabular-data flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] tracking-[0.1em] text-[#4B5563] uppercase">
+                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-[11px] font-normal tracking-[0.16em] text-[#4B5563] uppercase tabular-nums">
                         <span className="whitespace-nowrap">{item.date}</span>
                         <span aria-hidden="true" className="text-gray-300">
                           /
@@ -68,7 +68,7 @@ export function UpdatesInsightsStrip() {
                           {item.category}
                         </span>
                       </div>
-                      <p className="mt-1 line-clamp-2 text-sm font-medium text-[#111827] transition-colors duration-300 ease-out group-hover:text-[#A8823A]">
+                      <p className="mt-1 line-clamp-2 text-sm leading-[1.6] font-medium text-[#111827] transition-colors duration-300 ease-out group-hover:text-[#A8823A]">
                         {item.title}
                       </p>
                     </button>

@@ -47,10 +47,10 @@ export function CounterpartyInquirySection() {
             {/* Right-aligned content & CTA block matching sample vertical alignment */}
             <div className="relative z-10 flex w-full max-w-md flex-col justify-between px-8 pt-14 pb-10 text-left sm:px-10 md:px-12 md:pt-20 md:pb-12">
               <div>
-                <p className="text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
+                <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4AF37] uppercase tabular-nums">
                   {inquiry.eyebrow}
                 </p>
-                <h2 className="mt-3 font-[family-name:var(--font-heading)] text-2xl leading-tight font-medium tracking-[-0.02em] text-white md:text-3xl">
+                <h2 className="mt-3 font-[family-name:var(--font-heading)] text-2xl leading-tight font-medium tracking-[-0.025em] text-white md:text-3xl">
                   {inquiry.headline}
                 </h2>
               </div>

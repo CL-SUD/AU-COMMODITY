@@ -39,12 +39,12 @@ export function TradeFlowSection() {
     >
       <div className="mx-auto max-w-site px-6">
         <EditorialReveal>
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#A8823A] uppercase">
+          <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#A8823A] uppercase tabular-nums">
             {tradeFlow.eyebrow}
           </p>
-          <h1 className="mt-4 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-semibold tracking-[-0.02em] text-[#111827] md:text-5xl">
+          <h1 className="mt-4 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-medium tracking-[-0.025em] text-[#111827] md:text-5xl">
             {tradeFlow.headlineLead}{" "}
-            <span className="font-[family-name:var(--font-serif)] font-normal italic">
+            <span className="font-normal text-[#4B5563]">
               {tradeFlow.headlineAccent}
             </span>
           </h1>
@@ -60,7 +60,7 @@ export function TradeFlowSection() {
                   i % 2 === 0 ? "border-r" : ""
                 } ${i < 2 ? "border-b md:border-b-0" : ""} md:border-r`}
               >
-                <dt className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-[#4B5563] uppercase">
+                <dt className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.16em] text-[#4B5563] uppercase tabular-nums">
                   {stat.label}
                   {stat.live && gold ? (
                     <span
@@ -69,16 +69,16 @@ export function TradeFlowSection() {
                     />
                   ) : null}
                 </dt>
-                <dd className="tabular-data mt-2 font-[family-name:var(--font-heading)] text-xl font-medium tracking-[-0.01em] whitespace-nowrap text-[#111827] sm:text-2xl md:text-3xl">
+                <dd className="mt-2 font-[family-name:var(--font-heading)] text-xl font-medium tracking-[-0.025em] whitespace-nowrap text-[#111827] tabular-nums sm:text-2xl md:text-3xl">
                   {stat.value}
                 </dd>
               </div>
             ))}
             <div className="bg-[#0B1320] px-5 py-5 md:px-6">
-              <dt className="text-[11px] font-semibold tracking-[0.18em] text-[#D4B46A] uppercase">
+              <dt className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
                 Settlement
               </dt>
-              <dd className="mt-2 font-[family-name:var(--font-heading)] text-xl font-medium tracking-[-0.01em] text-white sm:text-2xl md:text-3xl">
+              <dd className="mt-2 font-[family-name:var(--font-heading)] text-xl font-medium tracking-[-0.025em] text-white sm:text-2xl md:text-3xl">
                 {tradeFlow.settlement}
               </dd>
             </div>
@@ -118,12 +118,12 @@ export function TradeFlowSection() {
 
         {/* Step detail */}
         <EditorialReveal delay={0.05}>
-          <h3 className="mt-16 text-xs font-semibold tracking-[0.2em] text-[#111827] uppercase">
+          <h3 className="mt-16 font-mono text-xs font-medium tracking-[0.16em] text-[#111827] uppercase tabular-nums">
             Step detail
           </h3>
 
           <div className="mt-4 border-b border-[#E5E7EB]">
-            <div className="hidden grid-cols-12 gap-6 bg-[#0B1320] px-5 py-3 text-xs font-semibold tracking-[0.12em] text-white md:grid">
+            <div className="hidden grid-cols-12 gap-6 bg-[#0B1320] px-5 py-3 font-mono text-[11px] font-medium tracking-[0.16em] text-white uppercase tabular-nums md:grid">
               <span className="col-span-1">#</span>
               <span className="col-span-3">Step</span>
               <span className="col-span-3">Parties</span>
@@ -136,7 +136,7 @@ export function TradeFlowSection() {
                   key={s.index}
                   className="grid grid-cols-[2rem_1fr] gap-x-4 gap-y-1 bg-white px-5 py-5 md:grid-cols-12 md:gap-6"
                 >
-                  <span className="tabular-data row-span-3 font-semibold text-[#111827] md:col-span-1 md:row-span-1">
+                  <span className="row-span-3 font-mono text-xs font-medium tracking-[0.16em] text-[#111827] uppercase tabular-nums md:col-span-1 md:row-span-1">
                     {s.index}
                   </span>
                   <span
@@ -149,7 +149,7 @@ export function TradeFlowSection() {
                   <span className="text-sm text-[#4B5563] md:col-span-3 md:text-base md:text-[#111827]">
                     {s.parties}
                   </span>
-                  <span className="text-sm leading-relaxed text-[#4B5563] md:col-span-5 md:text-[15px]">
+                  <span className="text-sm leading-[1.6] text-[#4B5563] md:col-span-5 md:text-[15px]">
                     {s.documents}
                   </span>
                 </li>
@@ -157,7 +157,7 @@ export function TradeFlowSection() {
             </ol>
           </div>
 
-          <p className="mt-6 text-[11px] tracking-[0.18em] text-[#4B5563] uppercase">
+          <p className="mt-6 font-mono text-[11px] font-normal tracking-[0.16em] text-[#4B5563] uppercase tabular-nums">
             {SITE_CONFIG.company.shortName} · {tradeFlow.footnote}
           </p>
         </EditorialReveal>

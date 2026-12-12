@@ -115,10 +115,10 @@ export function LocationsSection() {
         {/* Centered Header (no subheadline below H2) */}
         <EditorialReveal>
           <div className="text-center">
-            <p className="text-xs font-semibold tracking-[0.2em] text-[#9E7B3B] uppercase">
+            <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#9E7B3B] uppercase tabular-nums">
               {locations.eyebrow}
             </p>
-            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-semibold tracking-[-0.02em] text-[#111827] md:text-4xl">
+            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-medium tracking-[-0.025em] text-[#111827] md:text-4xl">
               {locations.headline}
             </h2>
           </div>
@@ -193,15 +193,18 @@ export function LocationsSection() {
                     x={pin.labelX}
                     y={pin.labelY}
                     textAnchor={pin.anchor}
-                    fontSize="11.5"
-                    fontWeight="700"
-                    letterSpacing="1.4"
+                    fontSize="11"
+                    fontWeight="500"
+                    letterSpacing="1.76"
                     fill="#111827"
                     paintOrder="stroke"
                     stroke="#FFFFFF"
                     strokeWidth="4"
                     strokeLinejoin="round"
-                    style={{ fontFamily: "var(--font-heading)" }}
+                    style={{
+                      fontFamily: "var(--font-mono)",
+                      fontVariantNumeric: "tabular-nums",
+                    }}
                   >
                     {pin.city}
                   </text>
@@ -219,7 +222,7 @@ export function LocationsSection() {
               onClick={() => setOfficeOpen((prev) => !prev)}
               aria-expanded={officeOpen}
               aria-controls="singapore-office-popover"
-              className="group inline-flex h-11 items-center gap-3 rounded-sm bg-[#111827] px-6 text-xs font-semibold tracking-[0.1em] text-white transition-colors duration-[250ms] ease-out hover:bg-[#9E7B3B]"
+              className="group inline-flex h-11 items-center gap-3 rounded-sm bg-[#111827] px-6 text-xs font-medium tracking-[0.1em] text-white transition-colors duration-[250ms] ease-out hover:bg-[#9E7B3B]"
             >
               <span>{locations.buttonLabel}</span>
               <ArrowRight
@@ -236,7 +239,7 @@ export function LocationsSection() {
                 className="absolute bottom-full left-1/2 z-30 mb-3 w-[min(22rem,calc(100vw-3rem))] -translate-x-1/2 rounded-sm border border-[#E5E7EB] bg-white p-5 text-left shadow-[0_12px_32px_rgba(11,19,32,0.12)] md:bottom-0 md:left-full md:mb-0 md:ml-4 md:w-80 md:translate-x-0"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <p className="font-[family-name:var(--font-heading)] text-xs font-bold tracking-[0.06em] text-[#111827] uppercase">
+                  <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#111827] uppercase tabular-nums">
                     {locations.office.title}
                   </p>
                   <button
@@ -249,15 +252,15 @@ export function LocationsSection() {
                   </button>
                 </div>
 
-                <p className="mt-2 text-xs leading-relaxed text-[#4B5563]">
+                <p className="mt-2 text-xs leading-[1.6] font-normal text-[#4B5563]">
                   {locations.office.address}
                 </p>
 
-                <p className="tabular-data mt-1.5 text-xs text-[#4B5563]">
+                <p className="mt-1.5 font-mono text-[11px] tracking-[0.06em] text-[#4B5563] tabular-nums">
                   {locations.office.phone} ·{" "}
                   <a
                     href={`mailto:${locations.office.email}`}
-                    className="text-[#111827] underline decoration-[#9E7B3B]/60 underline-offset-2 transition-colors duration-200 hover:text-[#9E7B3B]"
+                    className="font-sans text-xs text-[#111827] underline decoration-[#9E7B3B]/60 underline-offset-2 transition-colors duration-200 hover:text-[#9E7B3B]"
                   >
                     {locations.office.email}
                   </a>
@@ -268,7 +271,7 @@ export function LocationsSection() {
                     aria-hidden="true"
                     className="h-2 w-2 rounded-full bg-[#9E7B3B]"
                   />
-                  <span className="text-[11px] font-medium text-[#4B5563]">
+                  <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#4B5563] uppercase tabular-nums">
                     Active Office
                   </span>
                 </div>

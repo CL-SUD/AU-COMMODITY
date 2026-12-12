@@ -31,10 +31,10 @@ export function OperationalSnapshot() {
                     : "lg:border-r lg:border-white/[0.08] lg:px-8"
               }`}
             >
-              <p className="tabular-data font-[family-name:var(--font-heading)] text-[15px] font-semibold tracking-[-0.02em] text-[#F8F9FA] sm:text-xl xl:text-2xl">
+              <p className="font-[family-name:var(--font-heading)] text-[15px] font-medium tracking-[-0.025em] text-[#F8F9FA] tabular-nums sm:text-xl xl:text-2xl">
                 <span className="whitespace-nowrap">{metric.value}</span>
               </p>
-              <p className="mt-1.5 text-xs tracking-[0.02em] text-[#9CA3AF] sm:text-sm">
+              <p className="mt-1.5 font-mono text-[11px] leading-[1.6] font-normal tracking-[0.16em] text-[#9CA3AF] uppercase tabular-nums sm:text-xs">
                 {metric.label}
               </p>
             </div>

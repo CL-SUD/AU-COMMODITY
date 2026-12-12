@@ -93,7 +93,7 @@ export function Navbar() {
             aria-label={`${SITE_CONFIG.company.shortName} Home`}
           >
             <BrandMark tone="dark" className="h-8 w-8 shrink-0" />
-            <span className="hidden text-xs font-semibold tracking-[0.18em] text-[#0B0D10] uppercase md:inline md:whitespace-nowrap lg:text-sm lg:tracking-[0.2em]">
+            <span className="hidden text-xs font-medium tracking-[0.18em] text-[#0B0D10] uppercase md:inline md:whitespace-nowrap lg:text-sm lg:tracking-[0.2em]">
               {SITE_CONFIG.company.name}
             </span>
           </a>
@@ -105,7 +105,7 @@ export function Navbar() {
               onClick={() => setLoginNoteOpen((open) => !open)}
               aria-expanded={loginNoteOpen}
               aria-controls="client-login-note"
-              className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap bg-[#0B1320] px-3 text-[10px] font-semibold tracking-[0.12em] text-white uppercase transition-colors duration-[250ms] ease-out hover:bg-[#A8823A] sm:h-10 sm:gap-2 sm:px-3.5 sm:text-xs sm:tracking-[0.16em]"
+              className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap bg-[#0B1320] px-3 text-[10px] font-medium tracking-[0.12em] text-white uppercase transition-colors duration-[250ms] ease-out hover:bg-[#A8823A] sm:h-10 sm:gap-2 sm:px-3.5 sm:text-xs sm:tracking-[0.16em]"
             >
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="sm:hidden">Login</span>
@@ -238,7 +238,7 @@ export function Navbar() {
           <div>
             <div className="mb-6 flex items-center gap-3 md:mb-7">
               <BrandMark tone="light" className="h-8 w-8 shrink-0" />
-              <span className="text-sm font-semibold tracking-[0.2em] text-white uppercase">
+              <span className="text-sm font-medium tracking-[0.2em] text-white uppercase">
                 {SITE_CONFIG.company.name}
               </span>
             </div>
@@ -283,14 +283,14 @@ export function Navbar() {
                       />
 
                       <div className="flex items-baseline gap-6 md:gap-10">
-                        <span className="tabular-data text-xs font-semibold tracking-[0.2em] text-[#D4B46A]">
+                        <span className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
                           {item.index}
                         </span>
                         <div>
-                          <p className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-[-0.02em] text-white md:text-3xl">
+                          <p className="font-[family-name:var(--font-heading)] text-2xl leading-[1.2] font-medium tracking-[-0.025em] text-white md:text-3xl">
                             {item.label}
                           </p>
-                          <p className="mt-1 text-xs text-gray-400 md:text-sm">
+                          <p className="mt-1 text-xs leading-[1.6] font-normal text-gray-400 md:text-sm">
                             {item.subtitle}
                           </p>
                         </div>
@@ -298,7 +298,7 @@ export function Navbar() {
 
                       <span
                         aria-hidden="true"
-                        className={`tabular-data text-xs tracking-[0.16em] text-[#D4B46A] uppercase transition-transform duration-300 ease-out ${
+                        className={`font-mono text-xs tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums transition-transform duration-300 ease-out ${
                           isActive ? "translate-x-1" : "translate-x-0"
                         }`}
                       >

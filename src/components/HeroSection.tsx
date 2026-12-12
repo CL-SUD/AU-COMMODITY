@@ -166,15 +166,15 @@ export function HeroSection() {
         {/* Not wrapped in a reveal: the headline is the largest paint on
             phones and must show without waiting for JavaScript. */}
         <div>
-          <p className="text-xs font-medium tracking-[0.2em] text-[#D4B46A] uppercase">
+          <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
             {hero.eyebrow}
           </p>
 
-          <h1 className="mt-5 max-w-3xl font-[family-name:var(--font-heading)] text-4xl leading-[1.1] font-medium tracking-[-0.02em] text-white md:text-6xl">
+          <h1 className="mt-5 max-w-3xl font-[family-name:var(--font-heading)] text-4xl leading-[1.1] font-medium tracking-[-0.025em] text-white md:text-6xl">
             {hero.headline}
           </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-gray-300">
+          <p className="mt-6 max-w-2xl text-lg leading-[1.6] font-normal text-gray-300">
             {hero.subcopy}
           </p>
 
@@ -201,14 +201,14 @@ export function HeroSection() {
                   type="button"
                   onClick={() => handleSelectStage(idx)}
                   aria-pressed={isActive}
-                  className="group relative pb-2.5 text-left text-xs tracking-widest uppercase transition-colors duration-[250ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4B46A]"
+                  className="group relative pb-2.5 text-left font-mono text-[11px] font-medium tracking-[0.16em] uppercase tabular-nums transition-colors duration-[250ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4B46A] sm:text-xs"
                 >
-                  <span className="tabular-data flex items-center gap-2">
+                  <span className="flex items-center gap-2 font-mono tabular-nums">
                     <span
                       className={
                         isActive
-                          ? "font-semibold text-[#D4B46A]"
-                          : "font-medium text-gray-500 transition-colors duration-[250ms] ease-out group-hover:text-gray-300"
+                          ? "font-medium text-[#D4B46A]"
+                          : "font-normal text-gray-500 transition-colors duration-[250ms] ease-out group-hover:text-gray-300"
                       }
                     >
                       {stage.index}

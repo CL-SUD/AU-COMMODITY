@@ -35,15 +35,15 @@ export function Footer() {
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
               <BrandMark tone="light" className="h-8 w-8 shrink-0" />
-              <span className="text-sm font-semibold tracking-[0.2em] text-white uppercase">
+              <span className="text-sm font-medium tracking-[0.2em] text-white uppercase">
                 {company.name}
               </span>
             </div>
 
-            <p className="mt-5 text-sm leading-relaxed text-gray-300">
+            <p className="mt-5 text-sm leading-[1.6] font-normal text-gray-300">
               {company.legalName}
             </p>
-            <div className="tabular-data mt-3 space-y-1 text-xs text-gray-400">
+            <div className="mt-3 space-y-1 font-mono text-[11px] font-normal tracking-[0.16em] text-gray-400 uppercase tabular-nums">
               <p>{company.registrationPlaceholder}</p>
               <p>{company.leiPlaceholder}</p>
               <p>{company.headquarters}</p>
@@ -52,7 +52,7 @@ export function Footer() {
 
           {/* Operations Navigation */}
           <div className="md:col-span-3">
-            <p className="text-xs font-semibold tracking-[0.18em] text-[#D4B46A] uppercase">
+            <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
               Operations
             </p>
             <ul className="mt-4 space-y-3">
@@ -60,7 +60,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={withBase(link.href)}
-                    className="text-sm text-gray-300 transition-colors duration-[250ms] ease-out hover:text-white"
+                    className="text-sm font-normal text-gray-300 transition-colors duration-[250ms] ease-out hover:text-white"
                   >
                     {link.label}
                   </a>
@@ -71,7 +71,7 @@ export function Footer() {
                   type="button"
                   onClick={openContactModal}
                   aria-haspopup="dialog"
-                  className="text-sm text-gray-300 transition-colors duration-[250ms] ease-out hover:text-white"
+                  className="text-sm font-medium text-gray-300 transition-colors duration-[250ms] ease-out hover:text-white"
                 >
                   Contact Us
                 </button>
@@ -81,28 +81,28 @@ export function Footer() {
 
           {/* Desks & Governance */}
           <div className="md:col-span-4">
-            <p className="text-xs font-semibold tracking-[0.18em] text-[#D4B46A] uppercase">
+            <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
               Commercial &amp; Compliance Desks
             </p>
             <div className="mt-4 space-y-4 text-sm text-gray-300">
               <div>
-                <p className="text-xs tracking-[0.1em] text-gray-400 uppercase">
+                <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-gray-400 uppercase tabular-nums">
                   Commercial &amp; Treasury
                 </p>
                 <a
                   href={`mailto:${company.deskEmail}`}
-                  className="mt-1 inline-block max-w-full break-all text-white transition-colors duration-[250ms] ease-out hover:text-[#D4B46A]"
+                  className="mt-1 inline-block max-w-full font-normal break-all text-white transition-colors duration-[250ms] ease-out hover:text-[#D4B46A]"
                 >
                   {company.deskEmail}
                 </a>
               </div>
               <div>
-                <p className="text-xs tracking-[0.1em] text-gray-400 uppercase">
+                <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-gray-400 uppercase tabular-nums">
                   KYC / OECD Due Diligence
                 </p>
                 <a
                   href={`mailto:${company.complianceEmail}`}
-                  className="mt-1 inline-block max-w-full break-all text-white transition-colors duration-[250ms] ease-out hover:text-[#D4B46A]"
+                  className="mt-1 inline-block max-w-full font-normal break-all text-white transition-colors duration-[250ms] ease-out hover:text-[#D4B46A]"
                 >
                   {company.complianceEmail}
                 </a>
@@ -167,7 +167,7 @@ export function Footer() {
             </button>
           </nav>
 
-          <p className="tabular-data shrink-0 text-xs text-gray-400">
+          <p className="shrink-0 font-mono text-[11px] font-normal tracking-[0.16em] text-gray-400 uppercase tabular-nums">
             &copy; {company.copyrightYear} {company.legalName.replace(/\.$/, "")}
             . All rights reserved.
           </p>

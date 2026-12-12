@@ -86,7 +86,7 @@ export function MarketBriefDrawer({
       >
         {/* Top Metadata Bar */}
         <div className="flex h-20 shrink-0 items-center justify-between border-b border-white/12 px-6 sm:px-8">
-          <div className="tabular-data flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#D4B46A] uppercase">
+          <div className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
             <span>{activeItem?.date ?? ""}</span>
             <span aria-hidden="true" className="text-white/30">
               /
@@ -108,12 +108,12 @@ export function MarketBriefDrawer({
         {/* Body */}
         {activeItem && (
           <div className="flex-1 overflow-y-auto px-6 py-8 sm:px-8 sm:py-10">
-            <p className="text-xs font-medium tracking-[0.14em] text-gray-400 uppercase">
+            <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-gray-400 uppercase tabular-nums">
               {sourceLabel}
               {activeItem.author ? ` · ${activeItem.author}` : ""}
             </p>
 
-            <h2 className="mt-4 font-[family-name:var(--font-heading)] text-2xl leading-[1.22] font-medium tracking-[-0.02em] text-white sm:text-[28px]">
+            <h2 className="mt-4 font-[family-name:var(--font-heading)] text-2xl leading-[1.22] font-medium tracking-[-0.025em] text-white sm:text-[28px]">
               {activeItem.title}
             </h2>
 
@@ -123,7 +123,7 @@ export function MarketBriefDrawer({
             />
 
             <div>
-              <p className="text-[11px] font-semibold tracking-[0.2em] text-[#D4B46A] uppercase">
+              <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
                 Executive Highlights
               </p>
 
@@ -132,7 +132,7 @@ export function MarketBriefDrawer({
                   {highlights.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-3.5 text-sm leading-[1.7] text-gray-300 sm:text-[15px]"
+                      className="flex items-start gap-3.5 text-sm leading-[1.6] font-normal text-gray-300 sm:text-[15px]"
                     >
                       <span
                         aria-hidden="true"
@@ -143,7 +143,7 @@ export function MarketBriefDrawer({
                   ))}
                 </ul>
               ) : (
-                <p className="mt-4 text-sm leading-[1.7] text-gray-300">
+                <p className="mt-4 text-sm leading-[1.6] font-normal text-gray-300">
                   Access the full World Gold Council Gold Focus brief for
                   detailed market commentary, flow analysis, and macro drivers.
                 </p>
@@ -157,7 +157,7 @@ export function MarketBriefDrawer({
           <div className="shrink-0 border-t border-white/12 bg-[#050505] px-6 py-6 sm:px-8">
             {total > 1 && activeIndex !== null && (
               <div className="mb-5 flex items-center justify-between border-b border-white/12 pb-4">
-                <span className="tabular-data text-[11px] tracking-[0.16em] text-gray-400 uppercase">
+                <span className="font-mono text-[11px] font-normal tracking-[0.16em] text-gray-400 uppercase tabular-nums">
                   Brief {String(currentNum).padStart(2, "0")} /{" "}
                   {String(total).padStart(2, "0")}
                 </span>
@@ -188,7 +188,7 @@ export function MarketBriefDrawer({
               href={activeItem.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex w-full items-center justify-between border border-[#A8823A] bg-[#A8823A] px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#050505] uppercase transition-colors duration-[250ms] ease-out hover:border-[#D4B46A] hover:bg-[#D4B46A]"
+              className="group flex w-full items-center justify-between border border-[#A8823A] bg-[#A8823A] px-5 py-3.5 text-xs font-medium tracking-[0.14em] text-[#050505] uppercase transition-colors duration-[250ms] ease-out hover:border-[#D4B46A] hover:bg-[#D4B46A]"
             >
               <span>Read Full Report on World Gold Council</span>
               <ArrowUpRight
