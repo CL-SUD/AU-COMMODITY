@@ -74,7 +74,6 @@ export const SITE_CONFIG = {
     { label: "What We Do", href: "/#what-we-do" },
     { label: "Locations", href: "/#locations" },
     { label: "Compliance", href: "/#compliance" },
-    { label: "Trade Flow", href: "/trade-flow/" },
   ] satisfies NavLink[],
   drawerLinks: [
     {
@@ -97,12 +96,6 @@ export const SITE_CONFIG = {
     },
     {
       index: "04",
-      label: "Trade Flow",
-      subtitle: "Origin-to-hub physical trade execution, step by step",
-      href: "/trade-flow/",
-    },
-    {
-      index: "05",
       label: "Contact Us",
       subtitle: "Reach out regarding supply, off-take, logistics, or general enquiries",
       href: "/#counterparty-inquiry",
