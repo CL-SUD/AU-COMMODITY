@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { WORLD_COUNTRIES_PATH } from "@/data/worldMapPath";
@@ -77,11 +77,101 @@ const MAP_PINS: MapPin[] = [
   },
 ];
 
+const CORRIDOR_ROUTES = [
+  { id: "accra-london", d: "M 582 291 Q 548 202 581 111" },
+  { id: "accra-dubai", d: "M 582 291 Q 676 234 772 214" },
+  { id: "rotterdam-dubai", d: "M 598 109 Q 695 148 772 214" },
+  { id: "dubai-singapore", d: "M 772 214 Q 866 244 939 308" },
+  { id: "singapore-hong-kong", d: "M 939 308 Q 966 268 974 226" },
+];
+
+const WorldMapLandmass = memo(function WorldMapLandmass() {
+  return (
+    <path
+      d={WORLD_COUNTRIES_PATH}
+      fill="#86898F"
+      stroke="#FFFFFF"
+      strokeWidth="0.65"
+      strokeLinejoin="round"
+    />
+  );
+});
+
 export function LocationsSection() {
   const { t } = useLanguage();
   const { locations } = SITE_CONFIG;
   const [officeOpen, setOfficeOpen] = useState(false);
+  const [scrollState, setScrollState] = useState({
+    progress: 0,
+    isMobile: false,
+  });
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let rafId = 0;
+
+    const computeScrollState = () => {
+      rafId = 0;
+      const isMobile = window.innerWidth < 768;
+
+      if (mediaQuery.matches) {
+        setScrollState((prev) =>
+          prev.progress === 0 && prev.isMobile === isMobile
+            ? prev
+            : { progress: 0, isMobile },
+        );
+        return;
+      }
+
+      const container = mapContainerRef.current;
+      if (!container) return;
+
+      const rect = container.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+
+      // Normalize 0.0 when entering lower viewport -> 1.0 when centered in viewport
+      const startTop = vh * 0.92;
+      const centeredTop = Math.min(
+        vh * 0.44,
+        Math.max(72, (vh - rect.height) * 0.5),
+      );
+      const span = Math.max(120, startTop - centeredTop);
+      const raw = (startTop - rect.top) / span;
+      const clamped = Math.max(0, Math.min(1, raw));
+      const eased = clamped * clamped * (3 - 2 * clamped);
+
+      setScrollState((prev) => {
+        if (
+          Math.abs(prev.progress - eased) < 0.0015 &&
+          prev.isMobile === isMobile
+        ) {
+          return prev;
+        }
+        return { progress: eased, isMobile };
+      });
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(computeScrollState);
+    };
+
+    computeScrollState();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    mediaQuery.addEventListener("change", scheduleUpdate);
+
+    return () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      mediaQuery.removeEventListener("change", scheduleUpdate);
+    };
+  }, []);
 
   useEffect(() => {
     if (!officeOpen) return;
@@ -109,6 +199,17 @@ export function LocationsSection() {
     };
   }, [officeOpen]);
 
+  const { progress, isMobile } = scrollState;
+  const maxScale = isMobile ? 1.38 : 1.72;
+  const currentScale = 1 + (maxScale - 1) * progress;
+  const translateX = -3 * progress;
+  const translateY = -1 * progress;
+  const invLabelScale = 1 / currentScale;
+  const labelOpacity = 0.45 + 0.55 * progress;
+  const routeOpacity = 0.06 + 0.62 * progress;
+  const pulseOpacity = 0.14 + 0.36 * progress;
+  const pinHaloOpacity = 0.35 + 0.65 * progress;
+
   return (
     <section
       id="locations"
@@ -133,22 +234,42 @@ export function LocationsSection() {
           </div>
         </EditorialReveal>
 
-        {/* Clean static SVG World Map directly on background */}
-        <EditorialReveal delay={0.08}>
-          <div className="mx-auto mt-12 max-w-5xl">
+        {/* Bidirectional Scroll-Scrubbed SVG World Map */}
+        <div
+          ref={mapContainerRef}
+          className="relative mx-auto mt-12 flex h-[300px] w-full max-w-5xl items-center justify-center overflow-hidden sm:h-[450px] md:h-[550px]"
+        >
+          <div
+            className="flex h-full w-full items-center justify-center"
+            style={{
+              transform: `translate(${translateX.toFixed(3)}%, ${translateY.toFixed(3)}%) scale(${currentScale.toFixed(4)})`,
+              transformOrigin: "69% 44%",
+              willChange: "transform",
+              transition: "transform 0.12s linear",
+            }}
+          >
             <svg
               viewBox="0 0 1200 540"
               role="img"
               aria-label="Global trade corridors map highlighting London, Rotterdam, Accra, Dubai, Singapore, and Hong Kong"
-              className="h-auto w-full select-none"
+              className="h-auto max-h-full w-full select-none"
             >
-              <path
-                d={WORLD_COUNTRIES_PATH}
-                fill="#86898F"
-                stroke="#FFFFFF"
-                strokeWidth="0.65"
-                strokeLinejoin="round"
-              />
+              <WorldMapLandmass />
+
+              {/* Dashed Trade Corridor Route Lines */}
+              <g aria-hidden="true" style={{ opacity: routeOpacity }}>
+                {CORRIDOR_ROUTES.map((route) => (
+                  <path
+                    key={route.id}
+                    d={route.d}
+                    fill="none"
+                    stroke="#9E7B3B"
+                    strokeWidth={1.35 * invLabelScale}
+                    strokeDasharray={`${4.5 * invLabelScale} ${3.5 * invLabelScale}`}
+                    strokeLinecap="round"
+                  />
+                ))}
+              </g>
 
               {MAP_PINS.map((pin) => (
                 <g key={pin.id}>
@@ -157,18 +278,19 @@ export function LocationsSection() {
                       <circle
                         cx={pin.x}
                         cy={pin.y}
-                        r="16"
+                        r={16 + progress * 4}
                         fill="#9E7B3B"
-                        fillOpacity="0.22"
+                        fillOpacity={pulseOpacity}
                       />
                       <circle
                         cx={pin.x}
                         cy={pin.y}
                         r="10"
                         fill="#FFFFFF"
-                        fillOpacity="0.9"
+                        fillOpacity={pinHaloOpacity}
                         stroke="#9E7B3B"
-                        strokeWidth="1.25"
+                        strokeWidth={1.25 * invLabelScale}
+                        strokeOpacity={pinHaloOpacity}
                       />
                       <circle
                         cx={pin.x}
@@ -176,7 +298,7 @@ export function LocationsSection() {
                         r="4.5"
                         fill="#9E7B3B"
                         stroke="#FFFFFF"
-                        strokeWidth="1.2"
+                        strokeWidth={1.2 * invLabelScale}
                       />
                     </>
                   ) : (
@@ -184,10 +306,21 @@ export function LocationsSection() {
                       <circle
                         cx={pin.x}
                         cy={pin.y}
+                        r={7 + progress * 2.2}
+                        fill="none"
+                        stroke="#9E7B3B"
+                        strokeOpacity={pulseOpacity}
+                        strokeWidth={1 * invLabelScale}
+                      />
+                      <circle
+                        cx={pin.x}
+                        cy={pin.y}
                         r="7"
                         fill="#FFFFFF"
+                        fillOpacity={0.65 + 0.35 * progress}
                         stroke="#9E7B3B"
-                        strokeWidth="1.25"
+                        strokeWidth={1.25 * invLabelScale}
+                        strokeOpacity={pinHaloOpacity}
                       />
                       <circle
                         cx={pin.x}
@@ -198,31 +331,37 @@ export function LocationsSection() {
                     </>
                   )}
 
-                  <text
-                    x={pin.labelX}
-                    y={pin.labelY}
-                    textAnchor={pin.anchor}
-                    fontSize="11"
-                    fontWeight="500"
-                    letterSpacing="1.76"
-                    fill="#111827"
-                    paintOrder="stroke"
-                    stroke="#FFFFFF"
-                    strokeWidth="4"
-                    strokeLinejoin="round"
-                    data-i18n={`locations.city.${pin.id}`}
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontVariantNumeric: "tabular-nums",
-                    }}
+                  <g
+                    transform={`translate(${pin.labelX} ${pin.labelY}) scale(${invLabelScale.toFixed(4)})`}
                   >
-                    {t(`locations.city.${pin.id}` as TranslationKey)}
-                  </text>
+                    <text
+                      x={0}
+                      y={0}
+                      textAnchor={pin.anchor}
+                      fontSize="11"
+                      fontWeight="500"
+                      letterSpacing="1.76"
+                      fill="#111827"
+                      fillOpacity={labelOpacity}
+                      paintOrder="stroke"
+                      stroke="#FFFFFF"
+                      strokeOpacity={0.7 + 0.3 * progress}
+                      strokeWidth="4"
+                      strokeLinejoin="round"
+                      data-i18n={`locations.city.${pin.id}`}
+                      style={{
+                        fontFamily: "var(--font-mono)",
+                        fontVariantNumeric: "tabular-nums",
+                      }}
+                    >
+                      {t(`locations.city.${pin.id}` as TranslationKey)}
+                    </text>
+                  </g>
                 </g>
               ))}
             </svg>
           </div>
-        </EditorialReveal>
+        </div>
 
         {/* Centered "Find our office ->" button + floating office popup */}
         <div className="mt-10 flex justify-center">

@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 interface IngotSpec {
   id: string;
   cx: number;
@@ -7,6 +11,8 @@ interface IngotSpec {
   bottomWidth: number;
   insetX: number;
   insetY: number;
+  /** Starting horizontal parallax offset at progress = 0 (px in SVG units). */
+  initialOffsetX: number;
 }
 
 const INGOTS: IngotSpec[] = [
@@ -19,6 +25,7 @@ const INGOTS: IngotSpec[] = [
     bottomWidth: 184,
     insetX: 8,
     insetY: 4.5,
+    initialOffsetX: 55,
   },
   {
     id: "ingot-medium",
@@ -29,6 +36,7 @@ const INGOTS: IngotSpec[] = [
     bottomWidth: 236,
     insetX: 10,
     insetY: 5.5,
+    initialOffsetX: -55,
   },
   {
     id: "ingot-large",
@@ -39,13 +47,24 @@ const INGOTS: IngotSpec[] = [
     bottomWidth: 356,
     insetX: 14,
     insetY: 8.5,
+    initialOffsetX: 55,
   },
 ];
 
 const DATUM_NODES = [365, 720, 1310] as const;
 
-function renderIngot(spec: IngotSpec) {
-  const { id, cx, topY, bottomY, topWidth, bottomWidth, insetX, insetY } = spec;
+function renderIngot(spec: IngotSpec, progress: number) {
+  const {
+    id,
+    cx,
+    topY,
+    bottomY,
+    topWidth,
+    bottomWidth,
+    insetX,
+    insetY,
+    initialOffsetX,
+  } = spec;
 
   const tl: [number, number] = [cx - topWidth / 2, topY];
   const tr: [number, number] = [cx + topWidth / 2, topY];
@@ -60,8 +79,21 @@ function renderIngot(spec: IngotSpec) {
   const toPoints = (pts: [number, number][]) =>
     pts.map(([x, y]) => `${x},${y}`).join(" ");
 
+  const offsetX = initialOffsetX * (1 - progress);
+
   return (
-    <g key={id} stroke="#9E7B3B" fill="none" strokeLinejoin="miter">
+    <g
+      key={id}
+      stroke="#9E7B3B"
+      fill="none"
+      strokeLinejoin="miter"
+      style={{
+        transform: `translateX(${offsetX.toFixed(2)}px)`,
+        opacity: progress,
+        willChange: "transform, opacity",
+        transition: "transform 0.12s linear, opacity 0.15s linear",
+      }}
+    >
       <polygon
         points={toPoints([tl, tr, br, bl])}
         strokeWidth="1.5"
@@ -115,15 +147,75 @@ function renderIngot(spec: IngotSpec) {
 
 /** Full-bleed architectural divider depicting staggered bullion ingots along meridian datum lines. */
 export function BullionDivider() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let rafId = 0;
+
+    const updateProgress = () => {
+      rafId = 0;
+
+      if (mediaQuery.matches) {
+        setProgress((prev) => (prev === 1 ? prev : 1));
+        return;
+      }
+
+      const el = containerRef.current;
+      if (!el) return;
+
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+
+      // Scrub 0.0 (entering bottom viewport) -> 1.0 (rising to mid viewport), reversible on scroll up
+      const startTop = vh * 0.96;
+      const endTop = vh * 0.52;
+      const span = Math.max(100, startTop - endTop);
+      const raw = (startTop - rect.top) / span;
+      const clamped = Math.max(0, Math.min(1, raw));
+      const eased = clamped * clamped * (3 - 2 * clamped);
+
+      setProgress((prev) => (Math.abs(prev - eased) < 0.0015 ? prev : eased));
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(updateProgress);
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    mediaQuery.addEventListener("change", scheduleUpdate);
+
+    return () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      mediaQuery.removeEventListener("change", scheduleUpdate);
+    };
+  }, []);
+
+  const axisScaleX = 0.35 + 0.65 * progress;
+  const axisOpacity = 0.3 + 0.7 * progress;
+  const waveOpacity = 0.25 + 0.75 * progress;
+
   return (
-    <div className="w-full overflow-hidden py-10 md:py-14" aria-hidden="true">
+    <div
+      ref={containerRef}
+      className="w-full overflow-hidden py-10 md:py-14"
+      aria-hidden="true"
+    >
       <svg
         viewBox="0 0 1440 170"
         preserveAspectRatio="xMidYMid meet"
         className="block h-[100px] w-full overflow-visible md:h-[170px]"
         role="presentation"
       >
-        {/* Edge-to-edge horizontal datum baseline */}
+        {/* Edge-to-edge horizontal datum baseline expanding from center */}
         <line
           x1="-600"
           y1="85"
@@ -133,47 +225,72 @@ export function BullionDivider() {
           strokeOpacity="0.45"
           strokeWidth="1"
           vectorEffect="non-scaling-stroke"
+          style={{
+            transform: `scaleX(${axisScaleX.toFixed(4)})`,
+            transformOrigin: "720px 85px",
+            transformBox: "view-box",
+            opacity: axisOpacity,
+            willChange: "transform, opacity",
+            transition: "transform 0.12s linear, opacity 0.15s linear",
+          }}
         />
 
-        {/* Sweeping meridian arc A */}
-        <path
-          d="M -600,50 C -220,50 -40,55 40,85 C 120,115 155,142 205,142 C 255,142 285,120 365,85 C 445,50 490,28 542,28 C 595,28 625,50 720,85 C 815,120 935,148 1015,148 C 1095,148 1215,120 1310,85 C 1405,50 1620,50 2040,50"
-          fill="none"
-          stroke="#64748B"
-          strokeOpacity="0.35"
-          strokeWidth="1"
-          vectorEffect="non-scaling-stroke"
-        />
+        {/* Subtle gray sine-wave guide curves */}
+        <g
+          style={{
+            opacity: waveOpacity,
+            willChange: "opacity",
+            transition: "opacity 0.15s linear",
+          }}
+        >
+          <path
+            d="M -600,50 C -220,50 -40,55 40,85 C 120,115 155,142 205,142 C 255,142 285,120 365,85 C 445,50 490,28 542,28 C 595,28 625,50 720,85 C 815,120 935,148 1015,148 C 1095,148 1215,120 1310,85 C 1405,50 1620,50 2040,50"
+            fill="none"
+            stroke="#64748B"
+            strokeOpacity="0.35"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M -600,118 C -220,118 -40,109 40,85 C 120,61 155,52 205,52 C 255,52 285,61 365,85 C 445,109 490,122 542,122 C 595,122 625,120 720,85 C 815,50 935,22 1015,22 C 1095,22 1215,50 1310,85 C 1405,120 1620,120 2040,120"
+            fill="none"
+            stroke="#64748B"
+            strokeOpacity="0.35"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          />
+        </g>
 
-        {/* Sweeping meridian arc B */}
-        <path
-          d="M -600,118 C -220,118 -40,109 40,85 C 120,61 155,52 205,52 C 255,52 285,61 365,85 C 445,109 490,122 542,122 C 595,122 625,120 720,85 C 815,50 935,22 1015,22 C 1095,22 1215,50 1310,85 C 1405,120 1620,120 2040,120"
-          fill="none"
-          stroke="#64748B"
-          strokeOpacity="0.35"
-          strokeWidth="1"
-          vectorEffect="non-scaling-stroke"
-        />
+        {/* Vertical hairline ticks & 4px solid gold node dots riding out with center axis */}
+        {DATUM_NODES.map((x) => {
+          const driftX = (x - 720) * (axisScaleX - 1);
+          return (
+            <g
+              key={x}
+              style={{
+                transform: `translateX(${driftX.toFixed(2)}px)`,
+                opacity: axisOpacity,
+                willChange: "transform, opacity",
+                transition: "transform 0.12s linear, opacity 0.15s linear",
+              }}
+            >
+              <line
+                x1={x}
+                y1="77"
+                x2={x}
+                y2="93"
+                stroke="#9E7B3B"
+                strokeOpacity="0.45"
+                strokeWidth="1"
+                vectorEffect="non-scaling-stroke"
+              />
+              <circle cx={x} cy="85" r="2" fill="#9E7B3B" />
+            </g>
+          );
+        })}
 
-        {/* Subtle vertical hairline ticks & 4px solid gold node dots at arc intersections */}
-        {DATUM_NODES.map((x) => (
-          <g key={x}>
-            <line
-              x1={x}
-              y1="77"
-              x2={x}
-              y2="93"
-              stroke="#9E7B3B"
-              strokeOpacity="0.45"
-              strokeWidth="1"
-              vectorEffect="non-scaling-stroke"
-            />
-            <circle cx={x} cy="85" r="2" fill="#9E7B3B" />
-          </g>
-        ))}
-
-        {/* Three staggered bullion ingot outlines */}
-        {INGOTS.map(renderIngot)}
+        {/* Three staggered bullion ingot outlines with opposing horizontal parallax */}
+        {INGOTS.map((spec) => renderIngot(spec, progress))}
       </svg>
     </div>
   );
