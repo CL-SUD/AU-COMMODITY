@@ -1,8 +1,19 @@
 {
   "source": "World Gold Council — Gold Focus",
   "feedUrl": "https://www.gold.org/goldhub/gold-focus",
-  "updatedAt": "2026-12-11T13:11:05.518Z",
+  "updatedAt": "2026-12-14T13:34:03.830Z",
   "items": [
+    {
+      "title": "Weekly Markets Monitor: “False” claims",
+      "date": "14 DEC 2026",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/12/weekly-markets-monitor-false-claims",
+      "category": "MARKET MONITOR",
+      "highlights": [
+        "Last week was marked by central bank policy action and renewed selling pressure in tech stocks. The Fed raised rates by 25bps and signalled a further 50bps of tightening in 2027.",
+        "The Bank of Korea bought physical gold for the first time in 13 years (and domestically produced gold for the first time in 60 years), pushing its official holdings up by 0.35t to 104.75t.",
+        "Major global equity markets ended the week lower, while US Treasury yields declined across maturities. The US dollar strengthened and oil prices fell."
+      ]
+    },
     {
       "title": "Unearthed: Rates, China and Gold's Road to 2027",
       "date": "11 DEC 2026",
@@ -47,17 +58,6 @@
         "The National Bank of Poland (NBP) continued its gold accumulation streak, with 17t purchased in October. Poland tops the scoreboard when it comes to y-t-d gold purchases, buying 140t so far this year.",
         "The People’s Bank of China (PBoC) continues its buying streak, purchasing 26t in October. China has added 129t to its gold reserves y-t-d, second to Poland.",
         "The Central Bank of Uzbekistan bought 7t in October; its y-t-d gold purchases stand at 63t. Uzbekistan’s gold now stands at 91% of total reserves, or about 454t."
-      ]
-    },
-    {
-      "title": "Weekly Markets Monitor: Dollar done…for now?",
-      "date": "30 NOV 2026",
-      "url": "https://www.gold.org/goldhub/gold-focus/2026/11/weekly-markets-monitor-dollar-done...-now",
-      "category": "MARKET MONITOR",
-      "highlights": [
-        "Equity markets rebounded in a shortened Thanksgiving week, with AI stocks recovering after Jensen Huang was reinstated as Nvidia CEO.",
-        "Major global equity markets rebounded during thin holiday trading last week, while bond yields were broadly flat. Oil posted a strong week, with Brent surging on supply concerns in the Middle East, and the dollar was modestly…",
-        "Bounce signals for gold are building: the dollar (DXY) looks increasingly stretched relative to rate fundamentals (differentials are a key driver of the dollar), potentially reflecting recent safe-haven demand."
       ]
     }
   ]
