@@ -303,8 +303,8 @@ export const SITE_CONFIG = {
     eyebrow: "GET IN TOUCH",
     headline: "Speak with us to find out more",
     ctaLabel: "Contact us",
-    imagePath: `${BASE_PATH}/images/cta-harbor.jpg`,
-    imageAlt: "Illuminated container shipping harbor and commercial skyline at dusk",
+    imagePath: `${BASE_PATH}/images/cta-skyline-dusk.jpg`,
+    imageAlt: "Singapore Marina Bay financial district night skyline",
     enquiryTypes: [
       "General Enquiry",
       "Supply & Origination",

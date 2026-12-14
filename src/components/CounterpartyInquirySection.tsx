@@ -22,28 +22,32 @@ export function CounterpartyInquirySection() {
       <div className="mx-auto max-w-site px-6">
         <EditorialReveal>
           <div className="relative mx-auto flex min-h-[340px] max-w-7xl items-stretch justify-end overflow-hidden rounded-2xl bg-[#0B0D10] md:min-h-[380px]">
-            {/* Dusk harbor photograph */}
+            {/* Static night Marina Bay skyline photograph */}
             <Image
               src={inquiry.imagePath}
               alt={inquiry.imageAlt}
               fill
               sizes="(max-width: 1280px) 100vw, 1280px"
-              className="object-cover object-left md:object-center"
+              className="object-cover object-left"
             />
 
-            {/* Left-to-right dark slate contrast gradient */}
+            {/* Left-to-right dark slate gradient blending skyline into #0B0D10 right block */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(11, 13, 16, 0.25) 0%, rgba(11, 13, 16, 0.80) 52%, rgba(11, 13, 16, 0.92) 100%)",
+                  "linear-gradient(90deg, rgba(11, 13, 16, 0.04) 0%, rgba(11, 13, 16, 0.14) 48%, rgba(11, 13, 16, 0.80) 70%, rgba(11, 13, 16, 0.96) 100%)",
               }}
             />
-            {/* Mobile bottom legibility scrim */}
+            {/* Mobile overlay & bottom legibility scrim */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0D10]/75 via-[#0B0D10]/20 to-transparent md:hidden"
+              className="pointer-events-none absolute inset-0 md:hidden"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(11, 13, 16, 0.35) 0%, rgba(11, 13, 16, 0.72) 55%, rgba(11, 13, 16, 0.88) 100%)",
+              }}
             />
 
             {/* Right-aligned content & CTA block matching sample vertical alignment */}
