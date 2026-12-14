@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { SITE_CONFIG } from "@/config/site";
+import { useLanguage } from "@/i18n/LanguageContext";
+import type { TranslationKey } from "@/i18n/translations";
 import wgcUpdates from "../../data/wgc-updates.json";
 import {
   EditorialStaggerGrid,
@@ -17,7 +18,7 @@ const ALL_ITEMS = wgcUpdates.items as WgcUpdateItem[];
 const TICKER_ITEMS = ALL_ITEMS.slice(0, 3);
 
 export function UpdatesInsightsStrip() {
-  const { updatesStrip } = SITE_CONFIG;
+  const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   return (
@@ -28,8 +29,11 @@ export function UpdatesInsightsStrip() {
       >
         <div className="mx-auto max-w-site px-6 py-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10">
-            <p className="shrink-0 font-mono text-[11px] font-medium tracking-[0.16em] text-[#A8823A] uppercase tabular-nums">
-              {updatesStrip.label}
+            <p
+              data-i18n="updates.label"
+              className="shrink-0 font-mono text-[11px] font-medium tracking-[0.16em] text-[#A8823A] uppercase tabular-nums"
+            >
+              {t("updates.label")}
             </p>
 
             <EditorialStaggerGrid className="grid flex-1 grid-cols-1 divide-y divide-gray-200 md:grid-cols-3 md:divide-x md:divide-y-0">
@@ -64,8 +68,11 @@ export function UpdatesInsightsStrip() {
                         <span aria-hidden="true" className="text-gray-300">
                           /
                         </span>
-                        <span className="whitespace-nowrap">
-                          {item.category}
+                        <span
+                          data-i18n={`updates.cat.${item.category}`}
+                          className="whitespace-nowrap"
+                        >
+                          {t(`updates.cat.${item.category}` as TranslationKey) || item.category}
                         </span>
                       </div>
                       <p className="mt-1 line-clamp-2 text-sm leading-[1.6] font-medium text-[#111827] transition-colors duration-300 ease-out group-hover:text-[#A8823A]">
@@ -80,7 +87,7 @@ export function UpdatesInsightsStrip() {
                       title="Open directly on World Gold Council"
                       aria-label={`Open "${item.title}" directly on World Gold Council`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[#4B5563] transition-all duration-300 ease-out group-hover:translate-x-1 hover:text-[#A8823A] group-hover:text-[#A8823A]"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#4B5563] transition-all duration-300 ease-out group-hover:translate-x-1 hover:text-[#A8823A] group-hover:text-[#A8823A] sm:h-8 sm:w-8"
                     >
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </a>

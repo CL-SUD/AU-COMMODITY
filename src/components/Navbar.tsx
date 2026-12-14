@@ -3,11 +3,14 @@
 import { useEffect, useState } from "react";
 import { Check, Lock, Mail, MapPin, Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { useLanguage } from "@/i18n/LanguageContext";
+import type { TranslationKey } from "@/i18n/translations";
 import { withBase } from "@/lib/paths";
 import { BrandMark } from "./BrandMark";
 import { ContactUsModal } from "./ContactUsModal";
 
 export function Navbar() {
+  const { lang, toggleLang, t } = useLanguage();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<string | null>(null);
   const [loginNoteOpen, setLoginNoteOpen] = useState(false);
@@ -72,17 +75,49 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-50 h-20 border-b border-[#E5E7EB] bg-white md:bg-white/95 md:backdrop-blur-sm">
         <div className="mx-auto grid h-full max-w-site grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 sm:gap-4 sm:px-6">
-          {/* Left Zone: Minimal Square Hamburger Menu Trigger */}
-          <div className="justify-self-start">
+          {/* Left Zone: Minimal Square Hamburger Menu Trigger & EN / 简 Toggle */}
+          <div className="flex items-center gap-2 justify-self-start sm:gap-2.5">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               className="inline-flex h-10 w-10 items-center justify-center border border-[#E5E7EB] text-[#111827] transition-colors duration-[250ms] ease-out hover:border-[#A8823A] sm:h-[42px] sm:w-[42px]"
               aria-expanded={drawerOpen}
               aria-controls="institutional-nav-drawer"
-              aria-label="Open navigation menu"
+              aria-label={t("nav.openMenuAria")}
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={
+                lang === "en" ? "Switch language to Simplified Chinese" : "Switch language to English"
+              }
+              aria-pressed={lang === "zh-CN"}
+              className="inline-flex h-10 items-center border border-[#E5E7EB] px-2.5 font-mono text-[11px] font-medium tracking-[0.12em] whitespace-nowrap transition-colors duration-[250ms] ease-out hover:border-[#9E7B3B] sm:h-[42px] sm:px-3 sm:text-xs"
+            >
+              <span
+                className={
+                  lang === "en"
+                    ? "text-[#9E7B3B]"
+                    : "text-[#4B5563]"
+                }
+              >
+                EN
+              </span>
+              <span aria-hidden="true" className="mx-1 text-[#D1D5DB]">
+                /
+              </span>
+              <span
+                className={
+                  lang === "zh-CN"
+                    ? "text-[#9E7B3B]"
+                    : "text-[#4B5563]"
+                }
+              >
+                简
+              </span>
             </button>
           </div>
 
@@ -108,17 +143,22 @@ export function Navbar() {
               className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap bg-[#0B1320] px-3 text-[10px] font-medium tracking-[0.12em] text-white uppercase transition-colors duration-[250ms] ease-out hover:bg-[#A8823A] sm:h-10 sm:gap-2 sm:px-3.5 sm:text-xs sm:tracking-[0.16em]"
             >
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="sm:hidden">Login</span>
-              <span className="hidden sm:inline">Client Login</span>
+              <span className="sm:hidden" data-i18n="nav.loginShort">
+                {t("nav.loginShort")}
+              </span>
+              <span className="hidden sm:inline" data-i18n="nav.clientLogin">
+                {t("nav.clientLogin")}
+              </span>
             </button>
             <p
               id="client-login-note"
               role="status"
+              data-i18n="nav.loginPortalNote"
               className={`absolute top-full right-0 mt-2 w-56 border border-[#E5E7EB] bg-white px-4 py-3 text-xs leading-relaxed text-[#4B5563] shadow-sm transition-opacity duration-[250ms] ease-out ${
                 loginNoteOpen ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
-              {loginNoteOpen ? "Client portal launching soon." : ""}
+              {loginNoteOpen ? t("nav.loginPortalNote") : ""}
             </p>
           </div>
         </div>
@@ -226,7 +266,7 @@ export function Navbar() {
               type="button"
               onClick={() => setDrawerOpen(false)}
               className="inline-flex h-10 w-10 items-center justify-center p-2 text-white transition-colors duration-[250ms] ease-out hover:text-[#D4B46A] sm:h-[42px] sm:w-[42px]"
-              aria-label="Close navigation menu"
+              aria-label={t("nav.closeMenuAria")}
             >
               <X className="h-[21px] w-[21px]" aria-hidden="true" />
             </button>
@@ -287,11 +327,17 @@ export function Navbar() {
                           {item.index}
                         </span>
                         <div>
-                          <p className="font-[family-name:var(--font-heading)] text-2xl leading-[1.2] font-medium tracking-[-0.025em] text-white md:text-3xl">
-                            {item.label}
+                          <p
+                            data-i18n={`nav.drawer.${item.index}.label`}
+                            className="font-[family-name:var(--font-heading)] text-2xl leading-[1.2] font-medium tracking-[-0.025em] text-white md:text-3xl"
+                          >
+                            {t(`nav.drawer.${item.index}.label` as TranslationKey)}
                           </p>
-                          <p className="mt-1 text-xs leading-[1.6] font-normal text-gray-400 md:text-sm">
-                            {item.subtitle}
+                          <p
+                            data-i18n={`nav.drawer.${item.index}.sub`}
+                            className="mt-1 text-xs leading-[1.6] font-normal text-gray-400 md:text-sm"
+                          >
+                            {t(`nav.drawer.${item.index}.sub` as TranslationKey)}
                           </p>
                         </div>
                       </div>
@@ -321,7 +367,7 @@ export function Navbar() {
               className="inline-flex items-center gap-2 transition-colors duration-[250ms] ease-out hover:text-white"
             >
               <Mail className="h-3.5 w-3.5 text-[#D4B46A]" aria-hidden="true" />
-              <span>Contact Us</span>
+              <span data-i18n="nav.utility.contactUs">{t("nav.utility.contactUs")}</span>
             </button>
             <a
               href={withBase("/#locations")}
@@ -332,7 +378,7 @@ export function Navbar() {
                 className="h-3.5 w-3.5 text-[#D4B46A]"
                 aria-hidden="true"
               />
-              <span>Locations</span>
+              <span data-i18n="nav.utility.locations">{t("nav.utility.locations")}</span>
             </a>
             <a
               href={withBase("/#compliance")}
@@ -343,7 +389,7 @@ export function Navbar() {
                 className="h-3.5 w-3.5 text-[#D4B46A]"
                 aria-hidden="true"
               />
-              <span>Compliance</span>
+              <span data-i18n="nav.utility.compliance">{t("nav.utility.compliance")}</span>
             </a>
           </div>
         </div>

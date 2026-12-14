@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { EditorialReveal } from "./EditorialReveal";
 
 export function CounterpartyInquirySection() {
+  const { t } = useLanguage();
   const { inquiry } = SITE_CONFIG;
 
   const openContactModal = () => {
@@ -47,11 +49,17 @@ export function CounterpartyInquirySection() {
             {/* Right-aligned content & CTA block matching sample vertical alignment */}
             <div className="relative z-10 flex w-full max-w-md flex-col justify-between px-8 pt-14 pb-10 text-left sm:px-10 md:px-12 md:pt-20 md:pb-12">
               <div>
-                <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4AF37] uppercase tabular-nums">
-                  {inquiry.eyebrow}
+                <p
+                  data-i18n="inquiry.eyebrow"
+                  className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4AF37] uppercase tabular-nums"
+                >
+                  {t("inquiry.eyebrow")}
                 </p>
-                <h2 className="mt-3 font-[family-name:var(--font-heading)] text-2xl leading-tight font-medium tracking-[-0.025em] text-white md:text-3xl">
-                  {inquiry.headline}
+                <h2
+                  data-i18n="inquiry.headline"
+                  className="mt-3 font-[family-name:var(--font-heading)] text-2xl leading-tight font-medium tracking-[-0.025em] text-white md:text-3xl"
+                >
+                  {t("inquiry.headline")}
                 </h2>
               </div>
 
@@ -62,7 +70,7 @@ export function CounterpartyInquirySection() {
                   aria-haspopup="dialog"
                   className="group inline-flex items-center gap-2.5 rounded-md bg-white px-6 py-3 text-sm font-medium text-[#0B0D10] transition-colors duration-200 ease-out hover:bg-gray-100"
                 >
-                  <span>{inquiry.ctaLabel}</span>
+                  <span data-i18n="inquiry.cta">{t("inquiry.cta")}</span>
                   <ArrowRight
                     className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1"
                     aria-hidden="true"

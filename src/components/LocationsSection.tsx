@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { WORLD_COUNTRIES_PATH } from "@/data/worldMapPath";
+import { useLanguage } from "@/i18n/LanguageContext";
+import type { TranslationKey } from "@/i18n/translations";
 import { EditorialReveal } from "./EditorialReveal";
 
 interface MapPin {
@@ -76,6 +78,7 @@ const MAP_PINS: MapPin[] = [
 ];
 
 export function LocationsSection() {
+  const { t } = useLanguage();
   const { locations } = SITE_CONFIG;
   const [officeOpen, setOfficeOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -115,11 +118,17 @@ export function LocationsSection() {
         {/* Centered Header (no subheadline below H2) */}
         <EditorialReveal>
           <div className="text-center">
-            <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#9E7B3B] uppercase tabular-nums">
-              {locations.eyebrow}
+            <p
+              data-i18n="locations.eyebrow"
+              className="font-mono text-xs font-medium tracking-[0.16em] text-[#9E7B3B] uppercase tabular-nums"
+            >
+              {t("locations.eyebrow")}
             </p>
-            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-medium tracking-[-0.025em] text-[#111827] md:text-4xl">
-              {locations.headline}
+            <h2
+              data-i18n="locations.headline"
+              className="mt-3 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-medium tracking-[-0.025em] text-[#111827] md:text-4xl"
+            >
+              {t("locations.headline")}
             </h2>
           </div>
         </EditorialReveal>
@@ -201,12 +210,13 @@ export function LocationsSection() {
                     stroke="#FFFFFF"
                     strokeWidth="4"
                     strokeLinejoin="round"
+                    data-i18n={`locations.city.${pin.id}`}
                     style={{
                       fontFamily: "var(--font-mono)",
                       fontVariantNumeric: "tabular-nums",
                     }}
                   >
-                    {pin.city}
+                    {t(`locations.city.${pin.id}` as TranslationKey)}
                   </text>
                 </g>
               ))}
@@ -224,7 +234,7 @@ export function LocationsSection() {
               aria-controls="singapore-office-popover"
               className="group inline-flex h-11 items-center gap-3 rounded-sm bg-[#111827] px-6 text-xs font-medium tracking-[0.1em] text-white transition-colors duration-[250ms] ease-out hover:bg-[#9E7B3B]"
             >
-              <span>{locations.buttonLabel}</span>
+              <span data-i18n="locations.button">{t("locations.button")}</span>
               <ArrowRight
                 className="h-4 w-4 text-[#D4B46A] transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:text-white"
                 aria-hidden="true"
@@ -239,40 +249,54 @@ export function LocationsSection() {
                 className="absolute bottom-full left-1/2 z-30 mb-3 w-[min(22rem,calc(100vw-3rem))] -translate-x-1/2 rounded-sm border border-[#E5E7EB] bg-white p-5 text-left shadow-[0_12px_32px_rgba(11,19,32,0.12)] md:bottom-0 md:left-full md:mb-0 md:ml-4 md:w-80 md:translate-x-0"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#111827] uppercase tabular-nums">
-                    {locations.office.title}
+                  <p
+                    data-i18n="locations.office.title"
+                    className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#111827] uppercase tabular-nums"
+                  >
+                    {t("locations.office.title")}
                   </p>
                   <button
                     type="button"
                     onClick={() => setOfficeOpen(false)}
                     aria-label="Close office details"
-                    className="-mt-1 -mr-1 inline-flex h-6 w-6 shrink-0 items-center justify-center text-[#4B5563] transition-colors duration-200 hover:text-[#111827]"
+                    className="-mt-1.5 -mr-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center text-[#4B5563] transition-colors duration-200 hover:text-[#111827] sm:h-7 sm:w-7"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
 
-                <p className="mt-2 text-xs leading-[1.6] font-normal text-[#4B5563]">
-                  {locations.office.address}
+                <p
+                  data-i18n="locations.office.address"
+                  className="mt-2 text-xs leading-[1.6] font-normal text-[#4B5563]"
+                >
+                  {t("locations.office.address")}
                 </p>
 
-                <p className="mt-1.5 font-mono text-[11px] tracking-[0.06em] text-[#4B5563] tabular-nums">
-                  {locations.office.phone} ·{" "}
+                <div className="mt-1.5 flex flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-1.5">
+                  <span className="font-mono text-[11px] tracking-[0.06em] text-[#4B5563] tabular-nums">
+                    {locations.office.phone}
+                  </span>
+                  <span aria-hidden="true" className="hidden text-[#4B5563] sm:inline">
+                    &middot;
+                  </span>
                   <a
                     href={`mailto:${locations.office.email}`}
-                    className="font-sans text-xs text-[#111827] underline decoration-[#9E7B3B]/60 underline-offset-2 transition-colors duration-200 hover:text-[#9E7B3B]"
+                    className="inline-flex min-h-[32px] items-center font-sans text-xs text-[#111827] underline decoration-[#9E7B3B]/60 underline-offset-2 transition-colors duration-200 hover:text-[#9E7B3B] sm:min-h-0"
                   >
                     {locations.office.email}
                   </a>
-                </p>
+                </div>
 
                 <div className="mt-3 flex items-center gap-2 border-t border-[#E5E7EB] pt-2.5">
                   <span
                     aria-hidden="true"
                     className="h-2 w-2 rounded-full bg-[#9E7B3B]"
                   />
-                  <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#4B5563] uppercase tabular-nums">
-                    Active Office
+                  <span
+                    data-i18n="locations.office.active"
+                    className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#4B5563] uppercase tabular-nums"
+                  >
+                    {t("locations.office.active")}
                   </span>
                 </div>
               </div>

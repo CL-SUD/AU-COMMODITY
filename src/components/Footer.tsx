@@ -2,10 +2,19 @@
 
 import { ArrowUp, Check, Mail, MapPin } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { useLanguage } from "@/i18n/LanguageContext";
+import type { TranslationKey } from "@/i18n/translations";
 import { withBase } from "@/lib/paths";
 import { BrandMark } from "./BrandMark";
 
+const NAV_LINK_KEY_MAP: Record<string, TranslationKey> = {
+  "/#what-we-do": "footer.whatWeDo",
+  "/#locations": "footer.locations",
+  "/#compliance": "footer.compliance",
+};
+
 export function Footer() {
+  const { t } = useLanguage();
   const { company, navLinks } = SITE_CONFIG;
 
   const openContactModal = () => {
@@ -46,34 +55,42 @@ export function Footer() {
             <div className="mt-3 space-y-1 font-mono text-[11px] font-normal tracking-[0.16em] text-gray-400 uppercase tabular-nums">
               <p>{company.registrationPlaceholder}</p>
               <p>{company.leiPlaceholder}</p>
-              <p>{company.headquarters}</p>
+              <p data-i18n="footer.headquarters">{t("footer.headquarters")}</p>
             </div>
           </div>
 
           {/* Operations Navigation */}
           <div className="md:col-span-3">
-            <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
-              Operations
+            <p
+              data-i18n="footer.operations"
+              className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums"
+            >
+              {t("footer.operations")}
             </p>
             <ul className="mt-4 space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={withBase(link.href)}
-                    className="text-sm font-normal text-gray-300 transition-colors duration-[250ms] ease-out hover:text-white"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+              {navLinks.map((link) => {
+                const key = NAV_LINK_KEY_MAP[link.href];
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={withBase(link.href)}
+                      data-i18n={key}
+                      className="text-sm font-normal text-gray-300 transition-colors duration-[250ms] ease-out hover:text-white"
+                    >
+                      {key ? t(key) : link.label}
+                    </a>
+                  </li>
+                );
+              })}
               <li>
                 <button
                   type="button"
                   onClick={openContactModal}
                   aria-haspopup="dialog"
+                  data-i18n="footer.contactUs"
                   className="text-sm font-medium text-gray-300 transition-colors duration-[250ms] ease-out hover:text-white"
                 >
-                  Contact Us
+                  {t("footer.contactUs")}
                 </button>
               </li>
             </ul>
@@ -81,13 +98,19 @@ export function Footer() {
 
           {/* Desks & Governance */}
           <div className="md:col-span-4">
-            <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
-              Commercial &amp; Compliance Desks
+            <p
+              data-i18n="footer.desks"
+              className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums"
+            >
+              {t("footer.desks")}
             </p>
             <div className="mt-4 space-y-4 text-sm text-gray-300">
               <div>
-                <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-gray-400 uppercase tabular-nums">
-                  Commercial &amp; Treasury
+                <p
+                  data-i18n="footer.commercialTreasury"
+                  className="font-mono text-[11px] font-medium tracking-[0.16em] text-gray-400 uppercase tabular-nums"
+                >
+                  {t("footer.commercialTreasury")}
                 </p>
                 <a
                   href={`mailto:${company.deskEmail}`}
@@ -97,8 +120,11 @@ export function Footer() {
                 </a>
               </div>
               <div>
-                <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-gray-400 uppercase tabular-nums">
-                  KYC / OECD Due Diligence
+                <p
+                  data-i18n="footer.kycOecd"
+                  className="font-mono text-[11px] font-medium tracking-[0.16em] text-gray-400 uppercase tabular-nums"
+                >
+                  {t("footer.kycOecd")}
                 </p>
                 <a
                   href={`mailto:${company.complianceEmail}`}
@@ -127,7 +153,7 @@ export function Footer() {
                 className="h-3.5 w-3.5 text-[#C5A059]"
                 aria-hidden="true"
               />
-              <span>Contact Us</span>
+              <span data-i18n="footer.contactUs">{t("footer.contactUs")}</span>
             </button>
 
             <a
@@ -139,7 +165,7 @@ export function Footer() {
                 className="h-3.5 w-3.5 text-[#C5A059]"
                 aria-hidden="true"
               />
-              <span>Locations</span>
+              <span data-i18n="footer.locations">{t("footer.locations")}</span>
             </a>
 
             <a
@@ -151,7 +177,7 @@ export function Footer() {
                 className="h-3.5 w-3.5 text-[#C5A059]"
                 aria-hidden="true"
               />
-              <span>Compliance</span>
+              <span data-i18n="footer.compliance">{t("footer.compliance")}</span>
             </a>
 
             <button
@@ -163,13 +189,15 @@ export function Footer() {
                 className="h-3.5 w-3.5 text-[#C5A059]"
                 aria-hidden="true"
               />
-              <span>Back to Top</span>
+              <span data-i18n="footer.backToTop">{t("footer.backToTop")}</span>
             </button>
           </nav>
 
-          <p className="shrink-0 font-mono text-[11px] font-normal tracking-[0.16em] text-gray-400 uppercase tabular-nums">
-            &copy; {company.copyrightYear} {company.legalName.replace(/\.$/, "")}
-            . All rights reserved.
+          <p
+            data-i18n="footer.copyright"
+            className="shrink-0 font-mono text-[11px] font-normal tracking-[0.16em] text-gray-400 uppercase tabular-nums"
+          >
+            {t("footer.copyright")}
           </p>
         </div>
       </div>

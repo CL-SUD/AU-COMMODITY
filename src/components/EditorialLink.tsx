@@ -4,6 +4,7 @@ import { withBase } from "@/lib/paths";
 interface EditorialLinkProps {
   href: string;
   label: string;
+  dataI18n?: string;
   onClick?: () => void;
   tone?: "light" | "dark";
   className?: string;
@@ -16,6 +17,7 @@ interface EditorialLinkProps {
 export function EditorialLink({
   href,
   label,
+  dataI18n,
   onClick,
   tone = "dark",
   className = "",
@@ -33,7 +35,7 @@ export function EditorialLink({
       onClick={onClick}
       className={`group relative inline-flex items-center gap-3 pb-2 text-sm font-medium tracking-[0.04em] transition-colors duration-300 ease-out ${textColor} ${className}`}
     >
-      <span>{label}</span>
+      <span data-i18n={dataI18n}>{label}</span>
       <ArrowRight
         className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1"
         aria-hidden="true"

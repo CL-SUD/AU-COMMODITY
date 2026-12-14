@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLanguage } from "@/i18n/LanguageContext";
 import {
   type MetalSymbol,
   TROY_OUNCES_PER_KG,
@@ -43,7 +44,8 @@ function getReducedMotionSnapshot() {
 }
 
 export function GoldPriceTicker() {
-  const { xau, xag, fx, xauFailed, xagFailed, fxFailed } =
+  const { t } = useLanguage();
+  const { xau, xag, fx, xauFailed, xagFailed } =
     usePreciousMetalsSpot();
   const history = useMetalsHistory(xau, xag);
 
@@ -123,32 +125,34 @@ export function GoldPriceTicker() {
   const isChartOpen = isHovered || isChartPinned;
 
   const rows = [
-    { label: "Troy oz", ounces: 1 },
-    { label: "Kilogram", ounces: TROY_OUNCES_PER_KG },
+    { key: "spot.troyOz" as const, label: t("spot.troyOz"), ounces: 1 },
+    { key: "spot.kilogram" as const, label: t("spot.kilogram"), ounces: TROY_OUNCES_PER_KG },
   ].map((row) => {
     const inUsd = activeQuote ? activeQuote.perOunce * row.ounces : null;
     return {
+      key: row.key,
       label: row.label,
       usd: inUsd !== null ? usd(inUsd) : null,
       sgd: inUsd !== null && fx ? sgd(inUsd * fx.rate) : null,
     };
   });
 
-  const status = activeQuote ? "Live" : activeFailed ? "Offline" : "Loading";
+  const statusKey = activeQuote
+    ? ("spot.live" as const)
+    : activeFailed
+      ? ("spot.cached" as const)
+      : ("spot.connecting" as const);
+  const status = t(statusKey);
 
   const fxLine = fx
-    ? `USD/SGD ${fx.rate.toFixed(4)} · ${fx.source}${
+    ? `USD/SGD ${fx.rate.toFixed(4)} · ${t("spot.ecbRate")}${
         fx.date ? `, ${day.format(new Date(`${fx.date}T00:00:00Z`))}` : ""
       }`
-    : fxFailed
-      ? "USD/SGD rate unavailable"
-      : "Fetching USD/SGD rate…";
+    : t("spot.loadingFx");
 
   const metalLine = activeQuote
-    ? `Indicative spot · Updated ${time.format(activeQuote.updatedAt)} UTC`
-    : activeFailed
-      ? "Indicative spot · Price feed unavailable"
-      : "Indicative spot · Fetching price…";
+    ? `${t("spot.indicative")} · ${t("spot.updated")} ${time.format(activeQuote.updatedAt)} UTC`
+    : `${t("spot.indicative")} · ${t("spot.loadingQuote")}`;
 
   const dash = <span className="text-gray-500">—</span>;
   const fadeClass = `transition-opacity duration-300 ease-out ${
@@ -163,27 +167,28 @@ export function GoldPriceTicker() {
       onMouseLeave={handleDesktopMouseLeave}
       className="w-full max-w-md border border-white/12 bg-[#0B1320]/85 sm:w-[440px] md:bg-[#0B1320]/70 md:backdrop-blur-sm"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-white/12 px-4 py-4 sm:px-6">
+      <div className="flex items-center justify-between gap-2 border-b border-white/12 px-4 py-3.5 sm:gap-3 sm:px-6 sm:py-4">
         <p
-          className={`font-mono text-xs font-medium tracking-[0.16em] whitespace-nowrap uppercase tabular-nums ${
+          data-i18n={isGold ? "spot.goldLabel" : "spot.silverLabel"}
+          className={`font-mono text-[10px] font-medium tracking-[0.08em] whitespace-nowrap uppercase tabular-nums sm:text-xs sm:tracking-[0.16em] ${
             isGold ? "text-[#D4AF37]" : "text-[#CBD5E1]"
           } ${fadeClass}`}
         >
-          {isGold ? "Spot Gold · XAU" : "Spot Silver · XAG"}
+          {isGold ? t("spot.goldLabel") : t("spot.silverLabel")}
         </p>
 
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <div
             role="tablist"
             aria-label="Switch spot metal"
-            className="flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase tabular-nums"
+            className="flex items-center gap-0.5 font-mono text-[10px] font-medium tracking-[0.08em] uppercase tabular-nums sm:gap-1.5 sm:text-[11px] sm:tracking-[0.16em]"
           >
             <button
               type="button"
               role="tab"
               aria-selected={targetMetal === "XAU"}
               onClick={() => switchMetal("XAU")}
-              className={`cursor-pointer transition-colors duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${
+              className={`-my-1.5 inline-flex min-h-[36px] cursor-pointer items-center px-1 transition-colors duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] sm:my-0 sm:min-h-0 sm:px-0 ${
                 targetMetal === "XAU"
                   ? "text-[#D4AF37]"
                   : "text-gray-500 hover:text-gray-300"
@@ -199,7 +204,7 @@ export function GoldPriceTicker() {
               role="tab"
               aria-selected={targetMetal === "XAG"}
               onClick={() => switchMetal("XAG")}
-              className={`cursor-pointer transition-colors duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#CBD5E1] ${
+              className={`-my-1.5 inline-flex min-h-[36px] cursor-pointer items-center px-1 transition-colors duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#CBD5E1] sm:my-0 sm:min-h-0 sm:px-0 ${
                 targetMetal === "XAG"
                   ? "text-[#CBD5E1]"
                   : "text-gray-500 hover:text-gray-300"
@@ -209,7 +214,10 @@ export function GoldPriceTicker() {
             </button>
           </div>
 
-          <span className="flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.16em] text-gray-400 uppercase tabular-nums">
+          <span
+            data-i18n={statusKey}
+            className="flex items-center gap-1.5 font-mono text-[10px] font-medium tracking-[0.08em] whitespace-nowrap text-gray-400 uppercase tabular-nums sm:text-[11px] sm:tracking-[0.16em]"
+          >
             <span
               aria-hidden="true"
               className={`h-1.5 w-1.5 rounded-full ${activeQuote ? "bg-emerald-400" : "bg-gray-500"}`}
@@ -264,9 +272,10 @@ export function GoldPriceTicker() {
         </thead>
         <tbody className="divide-y divide-white/12">
           {rows.map((row) => (
-            <tr key={row.label}>
+            <tr key={row.key}>
               <th
                 scope="row"
+                data-i18n={row.key}
                 className="py-5 pr-2 pl-4 text-sm font-normal whitespace-nowrap text-gray-300 sm:pl-6"
               >
                 {row.label}
@@ -317,7 +326,7 @@ export function GoldPriceTicker() {
           onClick={() => setIsChartPinned((prev) => !prev)}
           aria-expanded={isChartOpen}
           aria-controls="spot-chart-drawer"
-          className={`shrink-0 cursor-pointer border px-2 py-1 font-mono text-[10px] font-medium tracking-[0.16em] whitespace-nowrap uppercase tabular-nums transition-colors duration-200 ${
+          className={`inline-flex min-h-[36px] shrink-0 cursor-pointer items-center border px-2.5 py-1.5 font-mono text-[10px] font-medium tracking-[0.16em] whitespace-nowrap uppercase tabular-nums transition-colors duration-200 sm:min-h-0 sm:px-2 sm:py-1 ${
             isChartOpen
               ? isGold
                 ? "border-[#C5A059]/60 text-[#C5A059]"
@@ -325,7 +334,8 @@ export function GoldPriceTicker() {
               : "border-white/15 text-gray-300 hover:border-white/35 hover:text-white"
           }`}
         >
-          3M CHART {isChartOpen ? "▴" : "▾"}
+          <span data-i18n="spot.chartBtn">{t("spot.chartBtn")}</span>{" "}
+          {isChartOpen ? "▴" : "▾"}
         </button>
       </div>
     </aside>

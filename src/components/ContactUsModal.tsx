@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, X } from "lucide-react";
 import { EnquiryType, SITE_CONFIG } from "@/config/site";
+import { useLanguage } from "@/i18n/LanguageContext";
+import type { TranslationKey } from "@/i18n/translations";
 
 interface FormState {
   fullName: string;
@@ -11,6 +13,14 @@ interface FormState {
   enquiryType: EnquiryType;
   message: string;
 }
+
+const ENQUIRY_TYPE_KEY: Record<EnquiryType, TranslationKey> = {
+  "General Enquiry": "modal.type.general",
+  "Supply & Origination": "modal.type.supply",
+  "Off-Take & Trading": "modal.type.offtake",
+  "Logistics & Transit": "modal.type.logistics",
+  Partnerships: "modal.type.partnerships",
+};
 
 const INITIAL_FORM_STATE: FormState = {
   fullName: "",
@@ -21,14 +31,15 @@ const INITIAL_FORM_STATE: FormState = {
 };
 
 /**
- * Global Contact Us modal overlay triggered by the header "CONTACT US ->" button,
- * the navigation drawer enquiry link, and the bottom "Contact us ->" banner CTA.
+ * Global Contact Us modal overlay triggered by the header,
+ * navigation drawer, and bottom "Contact us ->" banner CTA.
  */
 export function ContactUsModal() {
+  const { t } = useLanguage();
   const { inquiry, company } = SITE_CONFIG;
   const [isOpen, setIsOpen] = useState(false);
   const [form, setForm] = useState<FormState>(INITIAL_FORM_STATE);
-  const [error, setError] = useState<string | null>(null);
+  const [errorKey, setErrorKey] = useState<TranslationKey | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const fullNameInputRef = useRef<HTMLInputElement>(null);
 
@@ -70,16 +81,16 @@ export function ContactUsModal() {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setError(null);
+    setErrorKey(null);
 
     if (!form.fullName.trim() || !form.email.trim() || !form.message.trim()) {
-      setError("Please complete all required fields.");
+      setErrorKey("modal.errRequired");
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(form.email.trim())) {
-      setError("Please provide a valid email address.");
+      setErrorKey("modal.errEmail");
       return;
     }
 
@@ -92,7 +103,7 @@ export function ContactUsModal() {
   const handleReset = () => {
     setForm(INITIAL_FORM_STATE);
     setSubmittedRef(null);
-    setError(null);
+    setErrorKey(null);
   };
 
   if (!isOpen) return null;
@@ -113,7 +124,7 @@ export function ContactUsModal() {
         <button
           type="button"
           onClick={handleClose}
-          aria-label="Close contact form"
+          aria-label={t("modal.closeAria")}
           className="absolute top-5 right-5 inline-flex h-9 w-9 items-center justify-center border border-[#E5E7EB] text-[#4B5563] transition-colors duration-200 hover:border-[#111827] hover:text-[#111827]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
@@ -128,28 +139,30 @@ export function ContactUsModal() {
               />
               <h3
                 id="contact-modal-title"
+                data-i18n="modal.receivedTitle"
                 className="font-[family-name:var(--font-heading)] text-xl font-medium tracking-[-0.025em]"
               >
-                Enquiry Received
+                {t("modal.receivedTitle")}
               </h3>
             </div>
             <p className="max-w-2xl text-sm leading-[1.6] font-normal text-[#4B5563]">
-              Thank you,{" "}
+              {t("modal.receivedThankYou")}{" "}
               <span className="font-medium text-[#111827]">
                 {form.fullName}
               </span>
-              {form.companyName.trim() ? ` (${form.companyName.trim()})` : ""}. Your{" "}
+              {form.companyName.trim() ? ` (${form.companyName.trim()})` : ""}.{" "}
+              {t("modal.receivedYour")}{" "}
               <span className="font-medium text-[#111827]">
-                {form.enquiryType}
+                {t(ENQUIRY_TYPE_KEY[form.enquiryType])}
               </span>{" "}
-              message has been routed to our desk. Reference:{" "}
+              {t("modal.receivedRouted")}{" "}
               <span className="font-mono text-xs font-medium tracking-[0.16em] text-[#111827] uppercase tabular-nums">
                 {submittedRef}
               </span>
               .
             </p>
             <p className="text-xs leading-[1.6] text-[#4B5563]">
-              Direct desk correspondence:{" "}
+              {t("modal.directDesk")}{" "}
               <a
                 href={`mailto:${company.deskEmail}`}
                 className="font-medium text-[#111827] underline decoration-[#A8823A] underline-offset-4"
@@ -160,9 +173,10 @@ export function ContactUsModal() {
             <button
               type="button"
               onClick={handleReset}
+              data-i18n="modal.sendAnother"
               className="mt-2 border border-[#E5E7EB] px-4 py-2 text-xs font-medium tracking-[0.12em] text-[#111827] uppercase transition-colors duration-[250ms] ease-out hover:border-[#A8823A]"
             >
-              Send Another Enquiry
+              {t("modal.sendAnother")}
             </button>
           </div>
         ) : (
@@ -170,21 +184,26 @@ export function ContactUsModal() {
             <div className="mb-8 border-b border-[#E5E7EB] pr-12 pb-6">
               <h3
                 id="contact-modal-title"
+                data-i18n="modal.title"
                 className="font-[family-name:var(--font-heading)] text-lg font-medium tracking-[-0.025em] text-[#111827]"
               >
-                Contact Us
+                {t("modal.title")}
               </h3>
-              <p className="mt-1 text-sm leading-[1.6] font-normal text-[#4B5563]">
-                Let&apos;s get in touch
+              <p
+                data-i18n="modal.subtitle"
+                className="mt-1 text-sm leading-[1.6] font-normal text-[#4B5563]"
+              >
+                {t("modal.subtitle")}
               </p>
             </div>
 
-            {error && (
+            {errorKey && (
               <div
                 role="alert"
+                data-i18n={errorKey}
                 className="mb-6 border-l-2 border-[#A8823A] bg-[#F5F6F8] px-4 py-3 text-sm text-[#111827]"
               >
-                {error}
+                {t(errorKey)}
               </div>
             )}
 
@@ -192,9 +211,10 @@ export function ContactUsModal() {
               <div>
                 <label
                   htmlFor="full-name"
+                  data-i18n="modal.fullNameLabel"
                   className="block text-xs font-medium tracking-[0.14em] text-[#111827] uppercase"
                 >
-                  FULL NAME *
+                  {t("modal.fullNameLabel")}
                 </label>
                 <input
                   ref={fullNameInputRef}
@@ -209,7 +229,8 @@ export function ContactUsModal() {
                       fullName: e.target.value,
                     }))
                   }
-                  placeholder="Your name"
+                  data-i18n-placeholder="modal.fullNamePlaceholder"
+                  placeholder={t("modal.fullNamePlaceholder")}
                   className="mt-2 h-11 w-full rounded-none border border-[#E5E7EB] bg-white px-3.5 text-sm text-[#111827] placeholder:text-[#4B5563]/60 focus:border-[#0B1320] focus:outline-none"
                 />
               </div>
@@ -217,9 +238,10 @@ export function ContactUsModal() {
               <div>
                 <label
                   htmlFor="company-name"
+                  data-i18n="modal.companyLabel"
                   className="block text-xs font-medium tracking-[0.14em] text-[#111827] uppercase"
                 >
-                  COMPANY / ORGANIZATION
+                  {t("modal.companyLabel")}
                 </label>
                 <input
                   id="company-name"
@@ -232,7 +254,8 @@ export function ContactUsModal() {
                       companyName: e.target.value,
                     }))
                   }
-                  placeholder="Company or organization name"
+                  data-i18n-placeholder="modal.companyPlaceholder"
+                  placeholder={t("modal.companyPlaceholder")}
                   className="mt-2 h-11 w-full rounded-none border border-[#E5E7EB] bg-white px-3.5 text-sm text-[#111827] placeholder:text-[#4B5563]/60 focus:border-[#0B1320] focus:outline-none"
                 />
               </div>
@@ -240,9 +263,10 @@ export function ContactUsModal() {
               <div>
                 <label
                   htmlFor="email-address"
+                  data-i18n="modal.emailLabel"
                   className="block text-xs font-medium tracking-[0.14em] text-[#111827] uppercase"
                 >
-                  EMAIL ADDRESS *
+                  {t("modal.emailLabel")}
                 </label>
                 <input
                   id="email-address"
@@ -256,7 +280,8 @@ export function ContactUsModal() {
                       email: e.target.value,
                     }))
                   }
-                  placeholder="name@company.com"
+                  data-i18n-placeholder="modal.emailPlaceholder"
+                  placeholder={t("modal.emailPlaceholder")}
                   className="mt-2 h-11 w-full rounded-none border border-[#E5E7EB] bg-white px-3.5 text-sm text-[#111827] placeholder:text-[#4B5563]/60 focus:border-[#0B1320] focus:outline-none"
                 />
               </div>
@@ -264,9 +289,10 @@ export function ContactUsModal() {
               <div>
                 <label
                   htmlFor="enquiry-type"
+                  data-i18n="modal.enquiryTypeLabel"
                   className="block text-xs font-medium tracking-[0.14em] text-[#111827] uppercase"
                 >
-                  ENQUIRY TYPE *
+                  {t("modal.enquiryTypeLabel")}
                 </label>
                 <select
                   id="enquiry-type"
@@ -281,8 +307,12 @@ export function ContactUsModal() {
                   className="mt-2 h-11 w-full rounded-none border border-[#E5E7EB] bg-white px-3.5 text-sm text-[#111827] focus:border-[#0B1320] focus:outline-none"
                 >
                   {inquiry.enquiryTypes.map((typeOption) => (
-                    <option key={typeOption} value={typeOption}>
-                      {typeOption}
+                    <option
+                      key={typeOption}
+                      value={typeOption}
+                      data-i18n={ENQUIRY_TYPE_KEY[typeOption]}
+                    >
+                      {t(ENQUIRY_TYPE_KEY[typeOption])}
                     </option>
                   ))}
                 </select>
@@ -291,9 +321,10 @@ export function ContactUsModal() {
               <div className="md:col-span-2">
                 <label
                   htmlFor="enquiry-message"
+                  data-i18n="modal.messageLabel"
                   className="block text-xs font-medium tracking-[0.14em] text-[#111827] uppercase"
                 >
-                  MESSAGE *
+                  {t("modal.messageLabel")}
                 </label>
                 <textarea
                   id="enquiry-message"
@@ -307,21 +338,26 @@ export function ContactUsModal() {
                       message: e.target.value,
                     }))
                   }
-                  placeholder="Tell us briefly how we can help—including relevant commodities, volumes, or corridors if applicable."
+                  data-i18n-placeholder="modal.messagePlaceholder"
+                  placeholder={t("modal.messagePlaceholder")}
                   className="mt-2 w-full rounded-none border border-[#E5E7EB] bg-white p-3.5 text-sm text-[#111827] placeholder:text-[#4B5563]/60 focus:border-[#0B1320] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="mt-6 flex flex-col justify-between gap-4 border-t border-[#E5E7EB] pt-6 sm:flex-row sm:items-center">
-              <p className="text-xs leading-[1.6] font-normal text-[#4B5563]">
-                Our team typically responds within two business days.
+              <p
+                data-i18n="modal.responseNote"
+                className="text-xs leading-[1.6] font-normal text-[#4B5563]"
+              >
+                {t("modal.responseNote")}
               </p>
               <button
                 type="submit"
+                data-i18n="modal.submit"
                 className="inline-flex h-11 shrink-0 items-center justify-center rounded-none bg-[#0B1320] px-7 text-xs font-medium tracking-[0.14em] text-white uppercase transition-colors duration-[250ms] ease-out hover:bg-[#A8823A]"
               >
-                SEND ENQUIRY
+                {t("modal.submit")}
               </button>
             </div>
           </form>

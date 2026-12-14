@@ -1,4 +1,8 @@
+"use client";
+
 import { SITE_CONFIG } from "@/config/site";
+import { useLanguage } from "@/i18n/LanguageContext";
+import type { TranslationKey } from "@/i18n/translations";
 import { BullionDivider } from "./BullionDivider";
 import {
   EditorialReveal,
@@ -7,6 +11,7 @@ import {
 } from "./EditorialReveal";
 
 export function WhatWeDoSection() {
+  const { t } = useLanguage();
   const { whatWeDo } = SITE_CONFIG;
 
   return (
@@ -19,20 +24,32 @@ export function WhatWeDoSection() {
         <EditorialReveal>
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#9E7B3B] uppercase tabular-nums">
-                {whatWeDo.eyebrow}
+              <p
+                data-i18n="whatWeDo.eyebrow"
+                className="font-mono text-xs font-medium tracking-[0.16em] text-[#9E7B3B] uppercase tabular-nums"
+              >
+                {t("whatWeDo.eyebrow")}
               </p>
-              <h2 className="mt-4 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-medium tracking-[-0.025em] text-[#111827] md:text-4xl">
-                {whatWeDo.headline}
+              <h2
+                data-i18n="whatWeDo.headline"
+                className="mt-4 font-[family-name:var(--font-heading)] text-3xl leading-[1.15] font-medium tracking-[-0.025em] text-[#111827] md:text-4xl"
+              >
+                {t("whatWeDo.headline")}
               </h2>
             </div>
 
             <div className="space-y-5 lg:col-span-7 lg:pt-8">
-              <p className="font-[family-name:var(--font-heading)] text-xl leading-[1.45] font-medium tracking-[-0.025em] text-[#0B0D10] md:text-[22px]">
-                {whatWeDo.leadStatement}
+              <p
+                data-i18n="whatWeDo.leadStatement"
+                className="font-[family-name:var(--font-heading)] text-xl leading-[1.45] font-medium tracking-[-0.025em] text-[#0B0D10] md:text-[22px]"
+              >
+                {t("whatWeDo.leadStatement")}
               </p>
-              <p className="text-base leading-[1.6] font-normal text-[#4B5563] md:text-[17px]">
-                {whatWeDo.description}
+              <p
+                data-i18n="whatWeDo.description"
+                className="text-base leading-[1.6] font-normal text-[#4B5563] md:text-[17px]"
+              >
+                {t("whatWeDo.description")}
               </p>
             </div>
           </div>
@@ -46,11 +63,17 @@ export function WhatWeDoSection() {
       <div id="supply-chain-assay" className="mx-auto max-w-site px-6">
         <EditorialReveal>
             <div className="mb-8 flex items-center justify-between">
-              <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#A8823A] uppercase tabular-nums">
-                {whatWeDo.pillarsEyebrow}
+              <p
+                data-i18n="whatWeDo.pillarsEyebrow"
+                className="font-mono text-xs font-medium tracking-[0.16em] text-[#A8823A] uppercase tabular-nums"
+              >
+                {t("whatWeDo.pillarsEyebrow")}
               </p>
-              <span className="hidden font-mono text-xs font-medium tracking-[0.16em] text-[#4B5563] uppercase tabular-nums sm:inline">
-                01 — 03 CORE OPERATIONS
+              <span
+                data-i18n="whatWeDo.coreOps"
+                className="hidden font-mono text-xs font-medium tracking-[0.16em] text-[#4B5563] uppercase tabular-nums sm:inline"
+              >
+                {t("whatWeDo.coreOps")}
               </span>
             </div>
           </EditorialReveal>
@@ -70,8 +93,11 @@ export function WhatWeDoSection() {
                       <span className="font-mono text-xs font-medium tracking-[0.16em] text-[#A8823A] uppercase tabular-nums">
                         {pillar.index}
                       </span>
-                      <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#4B5563] uppercase tabular-nums">
-                        {pillar.specTag}
+                      <span
+                        data-i18n={`whatWeDo.${pillar.index}.specTag`}
+                        className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#4B5563] uppercase tabular-nums"
+                      >
+                        {t(`whatWeDo.${pillar.index}.specTag` as TranslationKey)}
                       </span>
                     </div>
 
@@ -79,11 +105,16 @@ export function WhatWeDoSection() {
                       <span className="font-mono text-sm font-medium tracking-[0.16em] text-[#4B5563] uppercase tabular-nums">
                         {pillar.index} /{" "}
                       </span>
-                      {pillar.title}
+                      <span data-i18n={`whatWeDo.${pillar.index}.title`}>
+                        {t(`whatWeDo.${pillar.index}.title` as TranslationKey)}
+                      </span>
                     </h3>
 
-                    <p className="mt-4 text-sm leading-[1.6] font-normal text-[#4B5563] md:text-[15px]">
-                      {pillar.description}
+                    <p
+                      data-i18n={`whatWeDo.${pillar.index}.desc`}
+                      className="mt-4 text-sm leading-[1.6] font-normal text-[#4B5563] md:text-[15px]"
+                    >
+                      {t(`whatWeDo.${pillar.index}.desc` as TranslationKey)}
                     </p>
                   </div>
 

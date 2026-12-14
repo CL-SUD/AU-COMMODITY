@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useRef, useState } from "react";
+import { useLanguage } from "@/i18n/LanguageContext";
 import type { HistoryPoint, MetalSymbol } from "@/lib/spot";
 
 interface SpotSparklineProps {
@@ -33,6 +34,7 @@ function formatDateUpper(isoDate: string): string {
 }
 
 export function SpotSparkline({ points, metal, isFading }: SpotSparklineProps) {
+  const { t } = useLanguage();
   const gradId = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const [scrubIndex, setScrubIndex] = useState<number | null>(null);
@@ -119,7 +121,7 @@ export function SpotSparkline({ points, metal, isFading }: SpotSparklineProps) {
       <div className="mb-2 flex items-center justify-between gap-3 font-mono text-[11px] font-medium tracking-[0.16em] uppercase tabular-nums">
         <span className={`font-medium whitespace-nowrap ${pctColor}`}>
           {pctSign}
-          {stats.pctChange.toFixed(1)}% 3M
+          {stats.pctChange.toFixed(1)}% {t("spot.3mSuffix")}
         </span>
 
         {activePoint ? (
@@ -129,7 +131,8 @@ export function SpotSparkline({ points, metal, isFading }: SpotSparklineProps) {
           </span>
         ) : (
           <span className="whitespace-nowrap text-gray-400">
-            L ${priceFmt.format(stats.low)} · H ${priceFmt.format(stats.high)}
+            {t("spot.low")} ${priceFmt.format(stats.low)} · {t("spot.high")} $
+            {priceFmt.format(stats.high)}
           </span>
         )}
       </div>

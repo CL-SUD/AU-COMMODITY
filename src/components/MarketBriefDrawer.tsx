@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageContext";
+import type { TranslationKey } from "@/i18n/translations";
 
 export interface WgcUpdateItem {
   title: string;
@@ -27,6 +29,7 @@ export function MarketBriefDrawer({
   onClose,
   onSelectIndex,
 }: MarketBriefDrawerProps) {
+  const { t } = useLanguage();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const isOpen = activeIndex !== null && Boolean(items[activeIndex]);
   const activeItem = isOpen && activeIndex !== null ? items[activeIndex] : null;
@@ -91,7 +94,11 @@ export function MarketBriefDrawer({
             <span aria-hidden="true" className="text-white/30">
               /
             </span>
-            <span>{activeItem?.category ?? ""}</span>
+            <span data-i18n={activeItem ? `updates.cat.${activeItem.category}` : undefined}>
+              {activeItem
+                ? (t(`updates.cat.${activeItem.category}` as TranslationKey) || activeItem.category)
+                : ""}
+            </span>
           </div>
 
           <button
@@ -123,8 +130,11 @@ export function MarketBriefDrawer({
             />
 
             <div>
-              <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
-                Executive Highlights
+              <p
+                data-i18n="updates.highlights"
+                className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums"
+              >
+                {t("updates.highlights")}
               </p>
 
               {highlights.length > 0 ? (
@@ -143,9 +153,11 @@ export function MarketBriefDrawer({
                   ))}
                 </ul>
               ) : (
-                <p className="mt-4 text-sm leading-[1.6] font-normal text-gray-300">
-                  Access the full World Gold Council Gold Focus brief for
-                  detailed market commentary, flow analysis, and macro drivers.
+                <p
+                  data-i18n="updates.fallback"
+                  className="mt-4 text-sm leading-[1.6] font-normal text-gray-300"
+                >
+                  {t("updates.fallback")}
                 </p>
               )}
             </div>
@@ -158,7 +170,7 @@ export function MarketBriefDrawer({
             {total > 1 && activeIndex !== null && (
               <div className="mb-5 flex items-center justify-between border-b border-white/12 pb-4">
                 <span className="font-mono text-[11px] font-normal tracking-[0.16em] text-gray-400 uppercase tabular-nums">
-                  Brief {String(currentNum).padStart(2, "0")} /{" "}
+                  {t("updates.brief")} {String(currentNum).padStart(2, "0")} /{" "}
                   {String(total).padStart(2, "0")}
                 </span>
                 <div className="flex items-center gap-2">
@@ -167,17 +179,17 @@ export function MarketBriefDrawer({
                     onClick={() =>
                       onSelectIndex((activeIndex - 1 + total) % total)
                     }
-                    className="inline-flex h-8 items-center gap-1.5 border border-white/15 px-3 text-[11px] font-medium tracking-[0.14em] text-gray-300 uppercase transition-colors duration-[250ms] ease-out hover:border-[#A8823A] hover:text-white"
+                    className="inline-flex h-10 items-center gap-1.5 border border-white/15 px-3.5 text-[11px] font-medium tracking-[0.14em] text-gray-300 uppercase transition-colors duration-[250ms] ease-out hover:border-[#A8823A] hover:text-white sm:h-8 sm:px-3"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Prev</span>
+                    <span data-i18n="updates.prev">{t("updates.prev")}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => onSelectIndex((activeIndex + 1) % total)}
-                    className="inline-flex h-8 items-center gap-1.5 border border-white/15 px-3 text-[11px] font-medium tracking-[0.14em] text-gray-300 uppercase transition-colors duration-[250ms] ease-out hover:border-[#A8823A] hover:text-white"
+                    className="inline-flex h-10 items-center gap-1.5 border border-white/15 px-3.5 text-[11px] font-medium tracking-[0.14em] text-gray-300 uppercase transition-colors duration-[250ms] ease-out hover:border-[#A8823A] hover:text-white sm:h-8 sm:px-3"
                   >
-                    <span>Next</span>
+                    <span data-i18n="updates.next">{t("updates.next")}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
@@ -190,7 +202,7 @@ export function MarketBriefDrawer({
               rel="noopener noreferrer"
               className="group flex w-full items-center justify-between border border-[#A8823A] bg-[#A8823A] px-5 py-3.5 text-xs font-medium tracking-[0.14em] text-[#050505] uppercase transition-colors duration-[250ms] ease-out hover:border-[#D4B46A] hover:bg-[#D4B46A]"
             >
-              <span>Read Full Report on World Gold Council</span>
+              <span data-i18n="updates.readFull">{t("updates.readFull")}</span>
               <ArrowUpRight
                 className="h-4 w-4 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"

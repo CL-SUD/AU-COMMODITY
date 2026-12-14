@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-serif: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), var(--font-noto-sc), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-archivo), var(--font-noto-sc), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), var(--font-noto-sc), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-ibm-plex-sans), var(--font-noto-sc), ui-sans-serif, system-ui, sans-serif;
 
   --color-navy: #0B1320;
   --color-alabaster: #F5F6F8;

@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { SITE_CONFIG } from "@/config/site";
+import { useLanguage } from "@/i18n/LanguageContext";
+import type { TranslationKey } from "@/i18n/translations";
 import { EditorialLink } from "./EditorialLink";
 import { EditorialReveal } from "./EditorialReveal";
 import { GoldPriceTicker } from "./GoldPriceTicker";
@@ -27,6 +29,7 @@ function getReducedMotionSnapshot() {
 }
 
 export function HeroSection() {
+  const { t } = useLanguage();
   const { hero } = SITE_CONFIG;
   const stages = hero.stages;
 
@@ -166,22 +169,32 @@ export function HeroSection() {
         {/* Not wrapped in a reveal: the headline is the largest paint on
             phones and must show without waiting for JavaScript. */}
         <div>
-          <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums">
-            {hero.eyebrow}
+          <p
+            data-i18n="hero.eyebrow"
+            className="font-mono text-xs font-medium tracking-[0.16em] text-[#D4B46A] uppercase tabular-nums"
+          >
+            {t("hero.eyebrow")}
           </p>
 
-          <h1 className="mt-5 max-w-3xl font-[family-name:var(--font-heading)] text-4xl leading-[1.1] font-medium tracking-[-0.025em] text-white md:text-6xl">
-            {hero.headline}
+          <h1
+            data-i18n="hero.headline"
+            className="mt-5 max-w-3xl font-[family-name:var(--font-heading)] text-4xl leading-[1.1] font-medium tracking-[-0.025em] text-white md:text-6xl"
+          >
+            {t("hero.headline")}
           </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-[1.6] font-normal text-gray-300">
-            {hero.subcopy}
+          <p
+            data-i18n="hero.subcopy"
+            className="mt-6 max-w-2xl text-lg leading-[1.6] font-normal text-gray-300"
+          >
+            {t("hero.subcopy")}
           </p>
 
           <div className="mt-10">
             <EditorialLink
               href={hero.ctaHref}
-              label={hero.ctaLabel}
+              label={t("hero.cta")}
+              dataI18n="hero.cta"
               tone="light"
             />
           </div>
@@ -214,13 +227,14 @@ export function HeroSection() {
                       {stage.index}
                     </span>
                     <span
+                      data-i18n={`hero.stage.${stage.index}`}
                       className={
                         isActive
                           ? "font-medium text-white"
                           : "font-medium text-gray-400 transition-colors duration-[250ms] ease-out group-hover:text-white"
                       }
                     >
-                      {stage.label}
+                      {t(`hero.stage.${stage.index}` as TranslationKey)}
                     </span>
                   </span>
 

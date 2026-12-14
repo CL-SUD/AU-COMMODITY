@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_SC } from "next/font/google";
+import { LanguageProvider } from "@/i18n/LanguageContext";
 import { SITE_CONFIG } from "@/config/site";
 import { withBase } from "@/lib/paths";
 import "./globals.css";
@@ -22,6 +23,14 @@ const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
+const notoSansSc = Noto_Sans_SC({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  preload: false,
+  variable: "--font-noto-sc",
   display: "swap",
 });
 
@@ -48,14 +57,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      className={`${archivo.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} ${notoSansSc.variable}`}
     >
       <body className="min-h-screen bg-white text-[#111827] antialiased selection:bg-[#0B1320] selection:text-white">
         {/* Without JavaScript, show scroll-reveal content straight away. */}
         <noscript>
           <style>{`.reveal,.reveal-item{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );
