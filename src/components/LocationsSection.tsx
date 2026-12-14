@@ -200,10 +200,10 @@ export function LocationsSection() {
   }, [officeOpen]);
 
   const { progress, isMobile } = scrollState;
-  const maxScale = isMobile ? 1.38 : 1.72;
+  const maxScale = isMobile ? 1.45 : 1.62;
   const currentScale = 1 + (maxScale - 1) * progress;
-  const translateX = -3 * progress;
-  const translateY = -1 * progress;
+  const translateX = (isMobile ? -28.5 : -29) * progress;
+  const translateY = (isMobile ? -2 : -5) * progress;
   const invLabelScale = 1 / currentScale;
   const labelOpacity = 0.45 + 0.55 * progress;
   const routeOpacity = 0.06 + 0.62 * progress;
@@ -243,7 +243,7 @@ export function LocationsSection() {
             className="flex h-full w-full items-center justify-center"
             style={{
               transform: `translate(${translateX.toFixed(3)}%, ${translateY.toFixed(3)}%) scale(${currentScale.toFixed(4)})`,
-              transformOrigin: "69% 44%",
+              transformOrigin: "64% 45%",
               willChange: "transform",
               transition: "transform 0.12s linear",
             }}
