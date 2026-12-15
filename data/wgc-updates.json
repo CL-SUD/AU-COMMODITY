@@ -1,8 +1,20 @@
 {
   "source": "World Gold Council — Gold Focus",
   "feedUrl": "https://www.gold.org/goldhub/gold-focus",
-  "updatedAt": "2026-12-14T13:34:03.830Z",
+  "updatedAt": "2026-12-15T01:05:53.612Z",
   "items": [
+    {
+      "title": "China gold market update: Strong wholesale demand in November",
+      "date": "14 DEC 2026",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/12/china-gold-market-update-strong-wholesale-demand-november",
+      "category": "REGIONAL UPDATE",
+      "author": "Ray Jia",
+      "highlights": [
+        "November outflows from Chinese gold ETFs snapped a four-month streak of inflows; mild outflows were seen in the first two weeks of December",
+        "Gold futures trading at the Shanghai Futures Exchange (SHFE) rebounded notably",
+        "Gold withdrawals from the Shanghai Gold Exchange (SGE) recorded their strongest November in five years, supported by robust bullion investment and seasonal strength in jewellery consumption"
+      ]
+    },
     {
       "title": "Weekly Markets Monitor: “False” claims",
       "date": "14 DEC 2026",
@@ -46,18 +58,6 @@
         "Risk-off: Weakness in AI-related assets develops into a broader correction. Growth expectations fall, spreads widen further and investors seek defensive assets.",
         "QT-style environment: Growth remains resilient and inflation reaccelerates, forcing the Fed to become more hawkish again. Yields rise and financial conditions tighten.",
         "QE-style environment: Peak Fed hawkishness is behind us. Inflation moderates, yields decline and risky assets perform well as spreads narrow."
-      ]
-    },
-    {
-      "title": "Central bank gold buying marches on in October",
-      "date": "03 DEC 2026",
-      "url": "https://www.gold.org/goldhub/gold-focus/2026/12/central-bank-gold-buying-marches-october",
-      "category": "CENTRAL BANK BRIEF",
-      "author": "Marissa Salim",
-      "highlights": [
-        "The National Bank of Poland (NBP) continued its gold accumulation streak, with 17t purchased in October. Poland tops the scoreboard when it comes to y-t-d gold purchases, buying 140t so far this year.",
-        "The People’s Bank of China (PBoC) continues its buying streak, purchasing 26t in October. China has added 129t to its gold reserves y-t-d, second to Poland.",
-        "The Central Bank of Uzbekistan bought 7t in October; its y-t-d gold purchases stand at 63t. Uzbekistan’s gold now stands at 91% of total reserves, or about 454t."
       ]
     }
   ]
