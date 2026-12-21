@@ -1,8 +1,19 @@
 {
   "source": "World Gold Council — Gold Focus",
   "feedUrl": "https://www.gold.org/goldhub/gold-focus",
-  "updatedAt": "2026-12-17T12:30:11.239Z",
+  "updatedAt": "2026-12-21T12:41:08.015Z",
   "items": [
+    {
+      "title": "Weekly Markets Monitor: Twice the fun",
+      "date": "21 DEC 2026",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/12/weekly-markets-monitor-twice-fun",
+      "category": "MARKET MONITOR",
+      "highlights": [
+        "Last week’s economic data releases pointed to softer business activity in the US and Europe, alongside continued weakness in China. Monetary policy differed, with rate hikes by the ECB and BoJ, while the BoE kept rates unchanged.",
+        "Global equity markets ended the week mixed, while the US dollar strengthened to a 21-month high. Oil prices and US Treasury yields also rose.",
+        "As we await a slew of data this week, including the all-important PCE inflation numbers in the US - expected to be flat m/m but still tricky and sticky on a year-on-year basis – we also anticipate more timely COMEX futures…"
+      ]
+    },
     {
       "title": "India gold market update: Price dip draws buyers",
       "date": "17 DEC 2026",
@@ -47,17 +58,6 @@
         "In one of the closing episodes of 2026, hosts Joe Cavatoni and John Reade look at gold's recovery after the price dipped below $3,500 at the end of November.",
         "They discuss why growing worries about AI, from volatile tech stocks to threats to banking security and encryption, may be sending investors back to physical gold.",
         "With a December Fed hike all but priced in, they also ask how much of next year's rate path the gold price already reflects."
-      ]
-    },
-    {
-      "title": "Weekly Markets Monitor: From bits to bullion",
-      "date": "07 DEC 2026",
-      "url": "https://www.gold.org/goldhub/gold-focus/2026/12/weekly-markets-monitor-bits-bullion",
-      "category": "MARKET MONITOR",
-      "highlights": [
-        "Equity markets ended the week flat following an AI sell-off towards end of the week, on concerns over OpenAI revenue and Jensen Huang’s Senate hearing.",
-        "Global equity markets were a mixed bag last week. US equities were flat. European and Japanese stocks gained while in Hong Kong, they fell. Bond yields rose, while Brent slid and the dollar ended the week higher.",
-        "Last week saw a possible rotation from crypto to gold, according to Vanda Research, as Bitcoin led a cryptocurrency sell-off following an encryption security scare."
       ]
     }
   ]
