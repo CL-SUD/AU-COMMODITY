@@ -1,8 +1,19 @@
 {
   "source": "World Gold Council — Gold Focus",
   "feedUrl": "https://www.gold.org/goldhub/gold-focus",
-  "updatedAt": "2026-12-21T12:41:08.015Z",
+  "updatedAt": "2026-12-22T12:36:27.191Z",
   "items": [
+    {
+      "title": "Unearthed: Digital Gold, Responsible Supply and What Comes Next ft. David Tait, CEO, World Gold Council",
+      "date": "22 DEC 2026",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/12/unearthed-digital-gold-responsible-supply-and-what-comes-next-ft.-david",
+      "category": "UPSTREAM & SUPPLY",
+      "highlights": [
+        "In this year-end episode of Unearthed, hosts Joe Cavatoni and John Reade are joined by David Tait, CEO of the World Gold Council, to look back on a pivotal year for gold and ahead to 2027.",
+        "David gives his view on how gold performed through a volatile 2026 and why central bank demand has held firm.",
+        "He then turns to the two programmes that have shaped the Council's year."
+      ]
+    },
     {
       "title": "Weekly Markets Monitor: Twice the fun",
       "date": "21 DEC 2026",
@@ -47,17 +58,6 @@
         "Last week was marked by central bank policy action and renewed selling pressure in tech stocks. The Fed raised rates by 25bps and signalled a further 50bps of tightening in 2027.",
         "The Bank of Korea bought physical gold for the first time in 13 years (and domestically produced gold for the first time in 60 years), pushing its official holdings up by 0.35t to 104.75t.",
         "Major global equity markets ended the week lower, while US Treasury yields declined across maturities. The US dollar strengthened and oil prices fell."
-      ]
-    },
-    {
-      "title": "Unearthed: Rates, China and Gold's Road to 2027",
-      "date": "11 DEC 2026",
-      "url": "https://www.gold.org/goldhub/gold-focus/2026/12/unearthed-rates-china-and-golds-road-2027",
-      "category": "MARKET INSIGHT",
-      "highlights": [
-        "In one of the closing episodes of 2026, hosts Joe Cavatoni and John Reade look at gold's recovery after the price dipped below $3,500 at the end of November.",
-        "They discuss why growing worries about AI, from volatile tech stocks to threats to banking security and encryption, may be sending investors back to physical gold.",
-        "With a December Fed hike all but priced in, they also ask how much of next year's rate path the gold price already reflects."
       ]
     }
   ]
